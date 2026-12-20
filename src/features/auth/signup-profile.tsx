@@ -2,9 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
-import { ArrowLeft, Check, Mail, UserRound } from 'lucide-react';
+import { ArrowLeft, Check, UserRound } from 'lucide-react';
 import { Field } from '@/components/ui';
-import { VerificationCodeInput } from '@/components/verification-code-input';
 import { api, ApiError, errorText } from '@/lib/api';
 import { digits } from '@/lib/format';
 
@@ -16,11 +15,6 @@ function validId(id: string) {
   return Number(id[9]) === (sum < 2 ? sum : 11 - sum);
 }
 const messages: Record<string, string> = {
-  email_otp_wrong: 'کد ایمیل درست نیست. دوباره تلاش کنید.',
-  email_otp_locked: 'تعداد تلاش‌ها به پایان رسید. شمارهٔ موبایل را دوباره تأیید کنید.',
-  email_otp_limited: 'تعداد درخواست‌ها زیاد است. یک ساعت دیگر امتحان کنید.',
-  email_failed: 'ارسال ایمیل انجام نشد. تأیید موبایل را از ابتدا انجام دهید.',
-  email_unavailable: 'ارسال ایمیل در دسترس نیست. می‌توانید بدون ایمیل ادامه دهید.',
   signup_conflict:
     'ثبت‌نام با این مشخصات امکان‌پذیر نیست. برای ورود یا ثبت‌نام مجدد به مرحلهٔ اول برگردید.',
   signup_invalid: 'زمان تأیید پایان یافته است. شمارهٔ موبایل را دوباره تأیید کنید.',
@@ -38,9 +32,6 @@ export function SignupProfile({
 }) {
   const router = useRouter();
   const client = useQueryClient();
-  const [email, setEmail] = useState('');
-  const [sent, setSent] = useState(false);
-  const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [expired, setExpired] = useState(false);
@@ -69,21 +60,12 @@ export function SignupProfile({
     setBusy(true);
     setError('');
     try {
-      if (email.trim() && !sent) {
-        await api('/auth/signup/email/send', {
-          method: 'POST',
-          body: { flow, email: email.trim() },
-        });
-        setSent(true);
-        return;
-      }
       await api('/auth/signup/complete', {
         method: 'POST',
         body: {
           flow,
           ...profile,
-          email: email.trim() || null,
-          email_code: sent ? code : undefined,
+          email: read('email') || null,
         },
       });
       await client.invalidateQueries({ queryKey: ['session'] });
@@ -91,10 +73,9 @@ export function SignupProfile({
     } catch (e) {
       if (e instanceof ApiError) {
         if (
-          ['signup_invalid', 'signup_conflict', 'email_failed', 'email_otp_locked'].includes(e.code)
+          ['signup_invalid', 'signup_conflict'].includes(e.code)
         )
           setExpired(true);
-        if (e.code === 'email_already_requested') setSent(true);
         setError(messages[e.code] ?? errorText(e));
       } else setError(errorText(e));
     } finally {
@@ -106,25 +87,17 @@ export function SignupProfile({
     <>
       <div className="mb-5 flex items-center justify-between text-xs text-[var(--accent)]">
         <span className="grid size-12 place-items-center rounded-xl bg-[#ecf8f2]">
-          {sent ? <Mail /> : <UserRound />}
+          <UserRound />
         </span>
         <span className="flex items-center gap-1">
           <Check size={16} />
           <bdi>{phone}</bdi> تأیید شد
         </span>
       </div>
-      <h1>{sent ? 'تأیید ایمیل' : 'مشخصات فردی'}</h1>
-      <p>
-        {sent ? (
-          <>
-            کد ۶ رقمی ارسال‌شده به <bdi className="break-all">{email}</bdi> را وارد کنید.
-          </>
-        ) : (
-          'نام و کد ملی را مطابق کارت ملی وارد کنید.'
-        )}
-      </p>
+      <h1>مشخصات فردی</h1>
+      <p>نام و کد ملی را مطابق کارت ملی وارد کنید.</p>
       <form onSubmit={submit} className="flex flex-col gap-5">
-        <fieldset disabled={busy} hidden={sent} className="min-w-0">
+        <fieldset disabled={busy} className="min-w-0">
           <div className="grid gap-4">
             <div className="grid grid-cols-2 gap-3">
               <Field label="نام">
@@ -158,8 +131,7 @@ export function SignupProfile({
                 dir="ltr"
                 maxLength={254}
                 placeholder="name@example.com"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
+                name="email"
               />
             </Field>
             <Field label="کد معرف (اختیاری)">
@@ -167,19 +139,6 @@ export function SignupProfile({
             </Field>
           </div>
         </fieldset>
-        {sent && (
-          <Field label="کد تأیید ایمیل">
-            <VerificationCodeInput
-              value={code}
-              disabled={busy || expired}
-              invalid={Boolean(error)}
-              onChange={(value) => {
-                setCode(value);
-                setError('');
-              }}
-            />
-          </Field>
-        )}
         {(error || expired) && (
           <p role="alert" className="rounded-lg bg-[#fff1f3] p-3 text-sm text-[var(--error-text)]">
             {error || messages.signup_invalid}
@@ -187,14 +146,10 @@ export function SignupProfile({
         )}
         <button
           type="submit"
-          disabled={busy || expired || (sent && code.length !== 6)}
+          disabled={busy || expired}
           className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 font-bold text-white disabled:opacity-50"
         >
-          {busy
-            ? 'در حال پردازش…'
-            : email.trim() && !sent
-              ? 'ارسال کد تأیید ایمیل'
-              : 'تکمیل ثبت‌نام'}
+          {busy ? 'در حال پردازش…' : 'تکمیل ثبت‌نام'}
           <ArrowLeft size={17} />
         </button>
         <button
@@ -203,7 +158,7 @@ export function SignupProfile({
           disabled={busy}
           onClick={restart}
         >
-          {sent || expired ? 'شروع دوباره با تأیید موبایل' : 'تغییر شمارهٔ موبایل'}
+          {expired ? 'شروع دوباره با تأیید موبایل' : 'تغییر شمارهٔ موبایل'}
         </button>
       </form>
     </>

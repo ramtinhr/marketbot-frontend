@@ -33,7 +33,7 @@ async function handle(request: NextRequest, context: { params: Promise<{ path: s
       upstream.search = '';
       if (!requestBody || requestBody.length > 4096)
         return NextResponse.json({ code: 'bad_request' }, { status: 400 });
-      if (path === 'auth/signup/email/send' || path === 'auth/signup/complete') {
+      if (path === 'auth/signup/complete') {
         const input = JSON.parse(requestBody);
         const [flow, proof] = (jar.get(signupCookie)?.value ?? '').split('.');
         if (!proof || !flow || flow !== input?.flow)
