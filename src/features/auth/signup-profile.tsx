@@ -15,17 +15,20 @@ function validId(id: string) {
   return Number(id[9]) === (sum < 2 ? sum : 11 - sum);
 }
 const messages: Record<string, string> = {
+  referral_invalid: 'کد دعوت معتبر نیست. آن را اصلاح کنید یا خالی بگذارید.',
   signup_conflict:
     'ثبت‌نام با این مشخصات امکان‌پذیر نیست. برای ورود یا ثبت‌نام مجدد به مرحلهٔ اول برگردید.',
   signup_invalid: 'زمان تأیید پایان یافته است. شمارهٔ موبایل را دوباره تأیید کنید.',
 };
 export function SignupProfile({
   flow,
+  referralCode,
   phone,
   destination,
   restart,
 }: {
   flow: string;
+  referralCode: string;
   phone: string;
   destination: string;
   restart: () => void;
@@ -135,7 +138,7 @@ export function SignupProfile({
               />
             </Field>
             <Field label="کد معرف (اختیاری)">
-              <input name="referral_id" dir="ltr" maxLength={128} autoComplete="off" />
+              <input name="referral_id" defaultValue={referralCode} dir="ltr" maxLength={128} autoComplete="off" />
             </Field>
           </div>
         </fieldset>

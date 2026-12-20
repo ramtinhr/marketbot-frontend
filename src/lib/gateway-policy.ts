@@ -6,6 +6,7 @@ export function allowedRoute(method: string, path: string): boolean {
       /^p2p\/(orders|payments|market)$/,
       /^crypto\/(assets|deposits|withdrawals)$/,
       /^me$/,
+      /^referrals$/,
       /^wallet$/,
       /^wallet\/entries$/,
       /^wallet\/charge$/,

@@ -26,7 +26,9 @@ export function Login() {
   const client = useQueryClient();
   const { demo } = useApp();
   const destination = safeNext(params.get('next'));
-  const [signup, setSignup] = useState(false);
+  const ref = params.get('ref') ?? '';
+  const referralCode = /^[A-Za-z0-9_-]{1,128}$/.test(ref) ? ref : '';
+  const [signup, setSignup] = useState(Boolean(referralCode));
   const [flow, setFlow] = useState('');
   const [phone, setPhone] = useState('');
   const [challenge, setChallenge] = useState('');
@@ -146,6 +148,7 @@ export function Login() {
           {flow ? (
             <SignupProfile
               flow={flow}
+              referralCode={referralCode}
               phone={phone}
               destination={destination}
               restart={() => {

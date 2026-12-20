@@ -11,6 +11,7 @@ import {
   ArrowUpLeft,
   ArrowLeftRight,
   Handshake,
+  Gift,
   CircleHelp,
   LayoutDashboard,
   LogOut,
@@ -50,7 +51,10 @@ const navigationGroups = [
   {
     id: 'account',
     label: 'مدیریت حساب',
-    links: [{ href: '/settings', label: 'حساب و امنیت', icon: Settings2 }],
+    links: [
+      { href: '/settings', label: 'حساب و امنیت', icon: Settings2 },
+      { href: '/referrals', label: 'دعوت از دوستان', icon: Gift },
+    ],
   },
 ];
 const links = [overviewLink, ...navigationGroups.flatMap((group) => group.links)];
