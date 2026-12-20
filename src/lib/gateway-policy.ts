@@ -27,7 +27,7 @@ export function allowedRoute(method: string, path: string): boolean {
       /^crypto\/(deposit-address|deposits|withdrawals)$/,
       /^crypto\/withdrawals\/[a-zA-Z0-9-]+\/cancel$/,
       /^auth\/web\/(send|verify)$/,
-      /^auth\/signup\/(phone\/(send|verify)|email\/send|complete)$/,
+      /^auth\/signup\/(phone\/(send|verify)|complete)$/,
       /^auth\/logout$/,
       /^auth\/otp\/(send|verify)$/,
       /^orders$/,
