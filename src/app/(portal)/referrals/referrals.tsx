@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Copy, Gift } from 'lucide-react';
+import { Check, Gift, Link2, Users } from 'lucide-react';
 import { api, errorText } from '@/lib/api';
 import { number } from '@/lib/format';
 
@@ -15,49 +15,130 @@ type Referral = {
   completed_signups: number;
 };
 
+function ReferralCard({ referral }: { referral: Referral }) {
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
+  const { code, label, is_default, signup_goal, completed_signups } = referral;
+  const hasGoal = signup_goal > 0;
+  const progress = Math.min(Math.max(completed_signups, 0), signup_goal);
+
+  async function copyLink() {
+    const link = new URL('/login', window.location.origin);
+    link.searchParams.set('ref', code);
+    try {
+      await navigator.clipboard.writeText(link.href);
+      setCopyStatus('copied');
+    } catch {
+      setCopyStatus('error');
+    }
+  }
+
+  return (
+    <article className="min-w-0 overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">
+      <div className="p-5 sm:p-7">
+        <h2 className="mb-4 text-sm font-bold text-slate-700">
+          {label ?? (is_default ? 'کد دعوت اصلی' : 'کد دعوت')}
+        </h2>
+        <div className="grid items-center gap-3 rounded-2xl border border-dashed border-emerald-300 bg-[var(--accent-soft)] p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:p-4">
+          <code
+            dir="ltr"
+            className="block min-w-0 cursor-text select-all text-center font-mono text-2xl font-bold tracking-wider break-all text-emerald-950 sm:text-start sm:text-3xl"
+          >
+            {code}
+          </code>
+          <button
+            type="button"
+            onClick={() => void copyLink()}
+            className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--accent-dark)] px-4 py-2 text-sm font-bold whitespace-nowrap text-white transition-colors hover:bg-emerald-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+          >
+            {copyStatus === 'copied' ? <Check size={17} aria-hidden /> : <Link2 size={17} aria-hidden />}
+            {copyStatus === 'copied' ? 'لینک کپی شد' : 'کپی لینک دعوت'}
+          </button>
+        </div>
+        <p role="status" className={copyStatus === 'error' ? 'mt-3 text-xs text-[var(--error-text)]' : 'sr-only'}>
+          {copyStatus === 'copied' && 'لینک دعوت کپی شد.'}
+          {copyStatus === 'error' && 'کپی خودکار انجام نشد. می‌توانید کد دعوت را انتخاب و کپی کنید.'}
+        </p>
+      </div>
+      <div className="border-t border-slate-100 bg-slate-50/70 px-5 py-4 sm:px-7">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
+          <p className="flex items-center gap-2 font-medium text-slate-600">
+            <Users size={16} className="text-[var(--accent-dark)]" aria-hidden />
+            ثبت‌نام‌های تکمیل‌شده
+          </p>
+          <p className="text-slate-600">
+            <strong className="font-bold text-slate-900">{number(completed_signups)}</strong>
+            {hasGoal && <> از {number(signup_goal)}</>}
+          </p>
+        </div>
+        {hasGoal && (
+          <progress
+            aria-label="پیشرفت هدف ثبت‌نام"
+            className="mt-3 block h-1.5 w-full appearance-none overflow-hidden rounded-full bg-slate-200 [&::-moz-progress-bar]:rounded-full [&::-moz-progress-bar]:bg-[var(--accent)] [&::-webkit-progress-bar]:bg-slate-200 [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-[var(--accent)]"
+            value={progress}
+            max={signup_goal}
+          />
+        )}
+      </div>
+    </article>
+  );
+}
+
 export function Referrals() {
   const query = useQuery({
     queryKey: ['customer-referrals'],
     queryFn: ({ signal }) => api<{ referrals: Referral[] }>('/referrals', { signal }),
   });
-  const [feedback, setFeedback] = useState('');
-  async function copy(code: string) {
-    const link = new URL('/login', window.location.origin);
-    link.searchParams.set('ref', code);
-    try {
-      await navigator.clipboard.writeText(link.href);
-      setFeedback('لینک دعوت کپی شد.');
-    } catch {
-      setFeedback('کپی خودکار انجام نشد. می‌توانید کد دعوت را انتخاب و کپی کنید.');
-    }
-  }
+  const referrals = query.data?.referrals;
 
   return (
-    <section className="mx-auto max-w-4xl space-y-5">
-      <header className="space-y-2">
-        <Gift className="text-[var(--accent)]" aria-hidden />
-        <h1 className="text-2xl font-bold">دعوت از دوستان</h1>
-        <p className="text-sm text-slate-500">لینک دعوت را به اشتراک بگذارید و ثبت‌نام‌های تکمیل‌شده را دنبال کنید.</p>
+    <section className="mx-auto max-w-5xl space-y-5">
+      <header className="relative isolate overflow-hidden rounded-3xl bg-[#102e2a] px-5 py-7 text-white sm:px-9 sm:py-10">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,#176351,transparent_72%)]"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-22 -left-15 -z-10 hidden size-80 rounded-full border border-emerald-100/15 shadow-[0_0_0_30px_#d1fae50b,0_0_0_60px_#d1fae509] sm:block"
+        />
+        <div className="mb-4 flex size-11 items-center justify-center rounded-xl border border-emerald-100/15 bg-emerald-100/10 text-emerald-200">
+          <Gift size={21} aria-hidden />
+        </div>
+        <h1 className="text-2xl font-extrabold sm:text-3xl">دعوت از دوستان</h1>
+        <p className="mt-2 max-w-md text-sm leading-7 text-emerald-50/85">
+          لینک دعوتتان را برای دوستانتان بفرستید و ثبت‌نام‌های تکمیل‌شده را همین‌جا ببینید.
+        </p>
       </header>
-      {query.isPending && <p role="status">در حال بارگیری کدهای دعوت…</p>}
-      {query.isError && <p role="alert">{errorText(query.error)} <button type="button" onClick={() => void query.refetch()}>تلاش دوباره</button></p>}
-      {query.data?.referrals.length === 0 && <p>کد دعوتی برای این حساب پیدا نشد.</p>}
-      <p role="status" className="text-sm text-[var(--accent)]">{feedback}</p>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {query.data?.referrals.map((referral) => (
-          <article key={referral.id} className="space-y-4 rounded-xl border border-slate-200 bg-white p-5">
-            <h2 className="font-bold">{referral.label ?? (referral.is_default ? 'کد دعوت اصلی' : 'کد دعوت')}</h2>
-            <code dir="ltr" className="block break-all rounded-lg bg-slate-50 p-3 text-center">{referral.code}</code>
-            <div className="space-y-2 text-sm">
-              <p>{number(referral.completed_signups)} از {number(referral.signup_goal)} ثبت‌نام تکمیل شده</p>
-              <progress aria-label="پیشرفت هدف ثبت‌نام" className="block h-2 w-full accent-[var(--accent)]" value={Math.min(referral.completed_signups, referral.signup_goal)} max={referral.signup_goal} />
-            </div>
-            <button type="button" onClick={() => void copy(referral.code)} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold">
-              <Copy size={16} aria-hidden /> کپی لینک دعوت
-            </button>
-          </article>
-        ))}
-      </div>
+
+      {query.isPending && (
+        <div role="status" className="rounded-3xl border border-slate-200 bg-white p-5 text-slate-600 sm:p-7">
+          <p>در حال بارگیری کدهای دعوت…</p>
+          <div aria-hidden className="mt-4 h-16 rounded-2xl bg-slate-100 motion-safe:animate-pulse" />
+        </div>
+      )}
+      {query.isError && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-100 bg-white p-5">
+          <p role="alert" className="text-[var(--error-text)]">{errorText(query.error)}</p>
+          <button
+            type="button"
+            onClick={() => void query.refetch()}
+            disabled={query.isFetching}
+            className="min-h-11 cursor-pointer rounded-xl bg-[var(--accent-soft)] px-4 font-bold text-[var(--accent-dark)] hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 disabled:cursor-default disabled:opacity-60"
+          >
+            تلاش دوباره
+          </button>
+        </div>
+      )}
+      {!query.isError && referrals?.length === 0 && (
+        <p className="rounded-3xl border border-slate-200 bg-white p-6 text-slate-600">
+          کد دعوتی برای این حساب پیدا نشد.
+        </p>
+      )}
+      {referrals && referrals.length > 0 && (
+        <div className={referrals.length > 1 ? 'grid gap-4 lg:grid-cols-2' : undefined}>
+          {referrals.map((referral) => <ReferralCard key={referral.id} referral={referral} />)}
+        </div>
+      )}
     </section>
   );
 }
