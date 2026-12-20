@@ -27,6 +27,16 @@ const mock = http.createServer(async (req, res) => {
     res.end(JSON.stringify({ challenge_id: 'test-challenge', resend_in: 60, expires_in: 120 }));
     return;
   }
+  if (req.url === '/v1/auth/signup/phone/verify') {
+    res.end(JSON.stringify({ signup_token: 'a'.repeat(43) }));
+    return;
+  }
+  if (req.url === '/v1/auth/signup/complete') {
+    assert.equal(JSON.parse(body).signup_token, 'a'.repeat(43));
+    res.writeHead(201);
+    res.end(JSON.stringify({ token }));
+    return;
+  }
   if (req.url === '/v1/auth/web/verify') {
     res.end(
       JSON.stringify({
@@ -190,6 +200,19 @@ try {
   assert.equal((await proxy.json()).code, 'api_unavailable');
   const send = await post('/auth/web/send', { phone: '09121234567' });
   assert.equal(send.status, 200);
+  const proof = await post('/auth/signup/phone/verify', { code: '123456' });
+  const result = await proof.json();
+  assert.ok(result.flow);
+  assert.equal(result.signup_token, undefined);
+  const proofCookie = proof.headers.get('set-cookie');
+  assert.match(proofCookie, /HttpOnly/i);
+  assert.match(proofCookie, /SameSite=strict/i);
+  const signupHeaders = { Cookie: proofCookie.split(';')[0] };
+  assert.equal((await post('/auth/signup/complete', { flow: 'wrong' }, signupHeaders)).status, 400);
+  const signup = await post('/auth/signup/complete', { flow: result.flow }, signupHeaders);
+  assert.equal(signup.status, 201);
+  assert.equal((await signup.json()).token, undefined);
+  assert.match(signup.headers.get('set-cookie'), /marketbot_customer_session=/);
   const verify = await post('/auth/web/verify', { challenge_id: 'test-challenge', code: '123456' });
   assert.equal(verify.status, 200);
   assert.equal(

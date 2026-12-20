@@ -19,14 +19,29 @@ async function handle(request: NextRequest, context: { params: Promise<{ path: s
     return NextResponse.json({ code: 'api_unavailable' }, { status: 503 });
   const jar = await cookies();
   const token = jar.get(cookieName)?.value;
-  if (!path.startsWith('auth/web/') && !path.startsWith('market/') && !token)
+  const signup = path.startsWith('auth/signup/');
+  const signupCookie = 'marketbot_signup';
+  if (!signup && !path.startsWith('auth/web/') && !path.startsWith('market/') && !token)
     return NextResponse.json({ code: 'unauthorized' }, { status: 401 });
   const upstream = new URL(`/v1/${path}`, process.env.MARKETBOT_API_URL);
   upstream.search = request.nextUrl.search;
   const clientIp =
     process.env.MARKETBOT_TRUST_INGRESS === 'true' ? request.headers.get('x-real-ip') : null;
   try {
-    const requestBody = request.method === 'GET' ? undefined : (await request.text()) || undefined;
+    let requestBody = request.method === 'GET' ? undefined : (await request.text()) || undefined;
+    if (signup) {
+      upstream.search = '';
+      if (!requestBody || requestBody.length > 4096)
+        return NextResponse.json({ code: 'bad_request' }, { status: 400 });
+      if (path === 'auth/signup/email/send' || path === 'auth/signup/complete') {
+        const input = JSON.parse(requestBody);
+        const [flow, proof] = (jar.get(signupCookie)?.value ?? '').split('.');
+        if (!proof || !flow || flow !== input?.flow)
+          return NextResponse.json({ code: 'signup_invalid' }, { status: 400 });
+        delete input.flow;
+        requestBody = JSON.stringify({ ...input, signup_token: proof });
+      }
+    }
     const response = await fetch(upstream, {
       method: request.method,
       cache: 'no-store',
@@ -77,7 +92,25 @@ async function handle(request: NextRequest, context: { params: Promise<{ path: s
         },
       );
     }
-    if (path === 'auth/web/verify' && response.ok && body?.token) {
+    if (path === 'auth/signup/phone/verify' && response.ok) {
+      if (!/^[A-Za-z0-9_-]{43}$/.test(body?.signup_token ?? ''))
+        return NextResponse.json({ code: 'api_unavailable' }, { status: 502 });
+      const flow = crypto.randomUUID();
+      jar.set(signupCookie, flow + '.' + body.signup_token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'strict',
+        path: '/api/gateway/auth/signup',
+        maxAge: 600,
+      });
+      return NextResponse.json(
+        { flow, expires_in: 600 },
+        { headers: { 'Cache-Control': 'no-store' } },
+      );
+    }
+    if ((path === 'auth/web/verify' || path === 'auth/signup/complete') && response.ok) {
+      if (!body?.token) return NextResponse.json({ code: 'api_unavailable' }, { status: 502 });
+      if (jar.has(signupCookie)) jar.delete({ name: signupCookie, path: '/api/gateway/auth/signup' });
       jar.set(cookieName, body.token, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',

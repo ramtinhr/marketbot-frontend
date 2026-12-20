@@ -14,17 +14,20 @@ import {
   Smartphone,
   Wallet,
 } from 'lucide-react';
-import { api, errorText } from '@/lib/api';
+import { ApiError, api, errorText } from '@/lib/api';
 import { digits, number } from '@/lib/format';
 import { safeNext } from '@/lib/validation';
 import { useApp } from '@/providers/app-provider';
 import { Field } from '@/components/ui';
+import { SignupProfile } from './signup-profile';
 export function Login() {
   const router = useRouter();
   const params = useSearchParams();
   const client = useQueryClient();
   const { demo } = useApp();
   const destination = safeNext(params.get('next'));
+  const [signup, setSignup] = useState(false);
+  const [flow, setFlow] = useState('');
   const [phone, setPhone] = useState('');
   const [challenge, setChallenge] = useState('');
   const [code, setCode] = useState('');
@@ -47,10 +50,13 @@ export function Login() {
     setBusy(true);
     setError('');
     try {
-      const result = await api<{ challenge_id: string; resend_in: number }>('/auth/web/send', {
-        method: 'POST',
-        body: { phone },
-      });
+      const result = await api<{ challenge_id: string; resend_in: number }>(
+        signup ? '/auth/signup/phone/send' : '/auth/web/send',
+        {
+          method: 'POST',
+          body: { phone },
+        },
+      );
       setChallenge(result.challenge_id);
       setCode('');
       setNow(Date.now());
@@ -72,14 +78,31 @@ export function Login() {
     setBusy(true);
     setError('');
     try {
-      await api('/auth/web/verify', {
-        method: 'POST',
-        body: { challenge_id: challenge, code: completedCode },
-      });
+      const result = await api<{ flow: string }>(
+        signup ? '/auth/signup/phone/verify' : '/auth/web/verify',
+        {
+          method: 'POST',
+          body: { challenge_id: challenge, code: completedCode },
+        },
+      );
+      if (signup) {
+        setFlow(result.flow);
+        setCode('');
+        return;
+      }
       await client.invalidateQueries({ queryKey: ['session'] });
       router.replace(destination);
     } catch (e) {
-      setError(errorText(e));
+      if (e instanceof ApiError && ['signup_required', 'account_exists'].includes(e.code)) {
+        setSignup(e.code === 'signup_required');
+        setChallenge('');
+        setCode('');
+        setError(
+          e.code === 'signup_required'
+            ? 'برای این شماره حسابی پیدا نشد. ثبت‌نام را ادامه دهید.'
+            : 'این شماره قبلاً ثبت شده است. وارد شوید.',
+        );
+      } else setError(errorText(e));
     } finally {
       verifying.current = false;
       setBusy(false);
@@ -120,109 +143,165 @@ export function Login() {
           data-ui="login-form-wrap"
           className="[max-width:350px] [width:100%] mt-auto mr-auto [margin-bottom:auto] ml-auto [padding-top:70px] [padding-right:0] [padding-bottom:70px] [padding-left:0] [@media(width<=800px)]:[max-width:360px] [@media(width<=640px)]:[padding-top:60px] [@media(width<=640px)]:[padding-bottom:60px] [&_h1]:[font-size:25px] [&_h1]:[letter-spacing:-0.7px] [&_>_p]:[font-size:var(--text-sm)] [&_>_p]:[color:#66758a] [&_>_p]:[margin-top:10px] [&_>_p]:[margin-right:0] [&_>_p]:[margin-bottom:31px] [&_>_p]:[margin-left:0] [&_>_p]:[line-height:2] [&_[data-ui~='field']_>_input]:[font-size:var(--text-base)] [&_[data-ui~='field']_>_input]:[padding-top:13px] [&_[data-ui~='field']_>_input]:[padding-right:15px] [&_[data-ui~='field']_>_input]:[padding-bottom:13px] [&_[data-ui~='field']_>_input]:[padding-left:15px] [&_[data-ui~='button']]:[min-height:45px] [&_[data-ui~='button']_svg]:mr-auto"
         >
-          <span
-            data-ui="login-symbol"
-            className="[width:49px] [height:49px] grid place-items-center [background:#ecf8f2] [border-top-width:1px] [border-top-style:solid] [border-top-color:#dcefe4] [border-right-width:1px] [border-right-style:solid] [border-right-color:#dcefe4] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:#dcefe4] [border-left-width:1px] [border-left-style:solid] [border-left-color:#dcefe4] [color:var(--accent)] [border-radius:13px] [margin-bottom:22px]"
-          >
-            <Smartphone size={25} />
-          </span>
-          <h1>{challenge ? 'تأیید شمارهٔ موبایل' : 'به پارس کریپتو اکسچنج خوش آمدید'}</h1>
-          <p>
-            {challenge
-              ? `کد ۶ رقمی ارسال‌شده به ${phone} را وارد کنید.`
-              : 'با شمارهٔ موبایل خود وارد فضای معاملات شوید.'}
-          </p>
-          <form
-            noValidate
-            data-ui="form-stack"
-            className="flex flex-col [gap:19px]"
-            onSubmit={submit}
-          >
-            {challenge ? (
-              <>
-                <Field label="کد تأیید">
-                  <VerificationCodeInput
-                    key={challenge}
-                    value={code}
-                    disabled={busy}
-                    invalid={Boolean(error)}
-                    describedBy={error ? 'login-error' : undefined}
-                    onChange={(normalized) => {
-                      setCode(normalized);
-                      setError('');
-                      if (normalized.length === 6) void verify(normalized);
-                    }}
-                  />
-                </Field>
-                <div data-ui="otp-links" className="flex items-center justify-between">
+          {flow ? (
+            <SignupProfile
+              flow={flow}
+              phone={phone}
+              destination={destination}
+              restart={() => {
+                setFlow('');
+                setChallenge('');
+                setCode('');
+                setError('');
+              }}
+            />
+          ) : (
+            <>
+              <span
+                data-ui="login-symbol"
+                className="[width:49px] [height:49px] grid place-items-center [background:#ecf8f2] [border-top-width:1px] [border-top-style:solid] [border-top-color:#dcefe4] [border-right-width:1px] [border-right-style:solid] [border-right-color:#dcefe4] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:#dcefe4] [border-left-width:1px] [border-left-style:solid] [border-left-color:#dcefe4] [color:var(--accent)] [border-radius:13px] [margin-bottom:22px]"
+              >
+                <Smartphone size={25} />
+              </span>
+              <h1>
+                {challenge
+                  ? 'تأیید شمارهٔ موبایل'
+                  : signup
+                    ? 'ساخت حساب کاربری'
+                    : 'به پارس کریپتو اکسچنج خوش آمدید'}
+              </h1>
+              <p>
+                {challenge
+                  ? `کد ۶ رقمی ارسال‌شده به ${phone} را وارد کنید.`
+                  : signup
+                    ? 'برای ثبت‌نام، شمارهٔ موبایل خود را وارد کنید.'
+                    : 'با شمارهٔ موبایل خود وارد فضای معاملات شوید.'}
+              </p>
+              <form
+                noValidate
+                data-ui="form-stack"
+                className="flex flex-col [gap:19px]"
+                onSubmit={submit}
+              >
+                {challenge ? (
+                  <>
+                    <Field label="کد تأیید">
+                      <VerificationCodeInput
+                        key={challenge}
+                        value={code}
+                        disabled={busy}
+                        invalid={Boolean(error)}
+                        describedBy={error ? 'login-error' : undefined}
+                        onChange={(normalized) => {
+                          setCode(normalized);
+                          setError('');
+                          if (normalized.length === 6) void verify(normalized);
+                        }}
+                      />
+                    </Field>
+                    <div data-ui="otp-links" className="flex items-center justify-between">
+                      <button
+                        type="button"
+                        data-ui="text-link"
+                        className="[font-size:var(--text-xs)] [color:var(--accent)] inline-flex items-center [gap:5px] font-semibold [padding-top:0] [padding-right:0] [padding-bottom:0] [padding-left:0] [&:hover]:[color:var(--accent-dark)]"
+                        disabled={busy}
+                        onClick={() => {
+                          setChallenge('');
+                          setCode('');
+                          setError('');
+                        }}
+                      >
+                        <ChevronRight size={14} />
+                        تغییر شماره
+                      </button>
+                      <button
+                        type="button"
+                        data-ui="text-link"
+                        className="[font-size:var(--text-xs)] [color:var(--accent)] inline-flex items-center [gap:5px] font-semibold [padding-top:0] [padding-right:0] [padding-bottom:0] [padding-left:0] [&:hover]:[color:var(--accent-dark)]"
+                        disabled={wait > 0 || busy}
+                        onClick={send}
+                      >
+                        {wait > 0 ? `ارسال دوباره تا ${number(wait)} ثانیه` : 'ارسال دوبارهٔ کد'}
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <Field label="شمارهٔ موبایل">
+                    <input
+                      type="tel"
+                      disabled={busy}
+                      dir="ltr"
+                      inputMode="numeric"
+                      autoComplete="tel"
+                      placeholder="09121234567"
+                      required
+                      minLength={11}
+                      maxLength={11}
+                      pattern="09[0-9]{9}"
+                      value={phone}
+                      onChange={(e) => {
+                        setResendAt(0);
+                        setError('');
+                        setPhone(
+                          digits(e.target.value)
+                            .replace(/[^0-9]/g, '')
+                            .slice(0, 11),
+                        );
+                      }}
+                    />
+                  </Field>
+                )}
+                {error && (
+                  <p
+                    id="login-error"
+                    data-ui="inline-error"
+                    className="[font-size:var(--text-xs)] [color:var(--error-text)] [background:#fff1f3] [padding-top:10px] [padding-right:12px] [padding-bottom:10px] [padding-left:12px] [border-radius:7px] [line-height:1.9] [&_[data-ui~='text-link']]:[color:var(--error-text)]"
+                    role="alert"
+                  >
+                    {error}
+                  </p>
+                )}
+                <button
+                  data-ui="button primary full"
+                  className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--accent)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--accent-dark)] [&[data-ui~='secondary']]:[background:#fff] [&[data-ui~='secondary']]:[border-top-color:#e4e9ef] [&[data-ui~='secondary']]:[border-right-color:#e4e9ef] [&[data-ui~='secondary']]:[border-bottom-color:#e4e9ef] [&[data-ui~='secondary']]:[border-left-color:#e4e9ef] [&[data-ui~='secondary']]:[color:#657183] [&[data-ui~='secondary']:hover]:[background:#f6f8fa] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
+                  disabled={
+                    busy || (!challenge && wait > 0) || (Boolean(challenge) && code.length !== 6)
+                  }
+                  type="submit"
+                >
+                  {!challenge && wait > 0
+                    ? `دریافت کد تا ${number(wait)} ثانیه`
+                    : busy
+                      ? 'در حال پردازش…'
+                      : challenge
+                        ? signup
+                          ? 'تأیید و ادامه'
+                          : 'تأیید و ورود'
+                        : signup
+                          ? 'دریافت کد تأیید'
+                          : 'دریافت کد ورود'}
+                  <ArrowLeft size={17} />
+                </button>
+              </form>
+
+              {!challenge && !demo && (
+                <div className="mt-6 text-center text-sm text-slate-500">
+                  {signup ? 'حساب کاربری دارید؟ ' : 'هنوز حساب ندارید؟ '}
                   <button
                     type="button"
-                    data-ui="text-link"
-                    className="[font-size:var(--text-xs)] [color:var(--accent)] inline-flex items-center [gap:5px] font-semibold [padding-top:0] [padding-right:0] [padding-bottom:0] [padding-left:0] [&:hover]:[color:var(--accent-dark)]"
                     disabled={busy}
+                    className="font-bold text-[var(--accent)]"
                     onClick={() => {
-                      setChallenge('');
-                      setCode('');
+                      setSignup(!signup);
                       setError('');
                     }}
                   >
-                    <ChevronRight size={14} />
-                    تغییر شماره
-                  </button>
-                  <button
-                    type="button"
-                    data-ui="text-link"
-                    className="[font-size:var(--text-xs)] [color:var(--accent)] inline-flex items-center [gap:5px] font-semibold [padding-top:0] [padding-right:0] [padding-bottom:0] [padding-left:0] [&:hover]:[color:var(--accent-dark)]"
-                    disabled={wait > 0 || busy}
-                    onClick={send}
-                  >
-                    {wait > 0 ? `ارسال دوباره تا ${number(wait)} ثانیه` : 'ارسال دوبارهٔ کد'}
+                    {signup ? 'ورود' : 'ثبت‌نام'}
                   </button>
                 </div>
-              </>
-            ) : (
-              <Field label="شمارهٔ موبایل">
-                <input
-                  type="tel"
-                  dir="ltr"
-                  inputMode="numeric"
-                  autoComplete="tel"
-                  placeholder="09121234567"
-                  required
-                  minLength={11}
-                  maxLength={11}
-                  pattern="09[0-9]{9}"
-                  value={phone}
-                  onChange={(e) =>
-                    setPhone(
-                      digits(e.target.value)
-                        .replace(/[^0-9]/g, '')
-                        .slice(0, 11),
-                    )
-                  }
-                />
-              </Field>
-            )}
-            {error && (
-              <p
-                id="login-error"
-                data-ui="inline-error"
-                className="[font-size:var(--text-xs)] [color:var(--error-text)] [background:#fff1f3] [padding-top:10px] [padding-right:12px] [padding-bottom:10px] [padding-left:12px] [border-radius:7px] [line-height:1.9] [&_[data-ui~='text-link']]:[color:var(--error-text)]"
-                role="alert"
-              >
-                {error}
-              </p>
-            )}
-            <button
-              data-ui="button primary full"
-              className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--accent)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--accent-dark)] [&[data-ui~='secondary']]:[background:#fff] [&[data-ui~='secondary']]:[border-top-color:#e4e9ef] [&[data-ui~='secondary']]:[border-right-color:#e4e9ef] [&[data-ui~='secondary']]:[border-bottom-color:#e4e9ef] [&[data-ui~='secondary']]:[border-left-color:#e4e9ef] [&[data-ui~='secondary']]:[color:#657183] [&[data-ui~='secondary']:hover]:[background:#f6f8fa] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
-              disabled={busy || (Boolean(challenge) && code.length !== 6)}
-              type="submit"
-            >
-              {busy ? 'در حال پردازش…' : challenge ? 'تأیید و ورود' : 'دریافت کد ورود'}
-              <ArrowLeft size={17} />
-            </button>
-          </form>
+              )}
+            </>
+          )}
           <div
             data-ui="login-security"
             className="flex items-center justify-center [gap:7px] [color:#66758a] [font-size:var(--text-xs)] [margin-top:23px]"
