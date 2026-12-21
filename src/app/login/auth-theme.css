@@ -1,0 +1,41 @@
+[data-ui='login-layout'] {
+  --auth-story: light-dark(#12382f, #102a26);
+  --auth-highlight: #93ebcd;
+  --auth-text: #f0fbf7;
+  --auth-muted: color-mix(in srgb, var(--auth-text) 76%, var(--auth-story));
+  --auth-border: color-mix(in srgb, var(--auth-highlight) 28%, var(--auth-story));
+}
+[data-design='classic'] [data-ui='login-layout'] {
+  --auth-story: light-dark(#192b44, #101d31);
+  --auth-highlight: #f5d490;
+}
+[data-design='classic'] [data-ui='login-form-wrap'] h1 {
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: 12px;
+}
+[data-design='aurora'] [data-ui='login-layout'] {
+  --auth-story: light-dark(#27204b, #1a1637);
+  --auth-highlight: #dfccff;
+}
+[data-design='aurora'] [data-ui='login-story'] {
+  background-image: radial-gradient(ellipse at 18% 20%, #7d58ba45, transparent 70%);
+}
+[data-design='aurora'] [data-ui='login-form-side'] {
+  background: radial-gradient(ellipse at 75% 20%, var(--accent-soft), transparent 60%);
+}
+[data-design='compact'] [data-ui='login-layout'] {
+  --auth-story: light-dark(#0e2943, #0b1c2f);
+  --auth-highlight: #9ddfff;
+}
+[data-ui='login-form-wrap'] :is([data-ui~='button'], [data-ui='field'] > input),
+[data-ui='login-layout'] [data-ui='brand-mark'] {
+  border-radius: var(--radius);
+}
+[data-design='compact'] [data-ui='login-form-wrap'] {
+  padding-block: 36px;
+}
+@media (min-width: 801px) {
+  [data-design='compact'] [data-ui='login-layout'] {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}

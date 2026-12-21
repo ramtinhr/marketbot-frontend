@@ -28,7 +28,7 @@ const pages = [
     href: '/settings',
     keywords: 'settings security',
   },
-  { label: 'همتا به همتا', detail: 'خرید و فروش مستقیم', href: '/p2p', keywords: 'p2p' },
+  { label: 'حساب گردان بازار', detail: 'خرید و فروش مستقیم', href: '/p2p', keywords: 'p2p' },
 ];
 const normalize = (value: string) =>
   value

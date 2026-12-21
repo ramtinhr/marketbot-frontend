@@ -89,7 +89,7 @@ export function SignupProfile({
   return (
     <>
       <div className="mb-5 flex items-center justify-between text-xs text-[var(--accent)]">
-        <span className="grid size-12 place-items-center rounded-xl bg-[#ecf8f2]">
+        <span className="grid size-12 place-items-center rounded-xl bg-[var(--accent-soft)]">
           <UserRound />
         </span>
         <span className="flex items-center gap-1">
@@ -143,14 +143,14 @@ export function SignupProfile({
           </div>
         </fieldset>
         {(error || expired) && (
-          <p role="alert" className="rounded-lg bg-[#fff1f3] p-3 text-sm text-[var(--error-text)]">
+          <p role="alert" className="rounded-lg bg-[var(--negative-soft)] p-3 text-sm text-[var(--error-text)]">
             {error || messages.signup_invalid}
           </p>
         )}
         <button
           type="submit"
           disabled={busy || expired}
-          className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 font-bold text-white disabled:opacity-50"
+          className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[var(--action)] px-4 font-bold text-white disabled:opacity-50"
         >
           {busy ? 'در حال پردازش…' : 'تکمیل ثبت‌نام'}
           <ArrowLeft size={17} />

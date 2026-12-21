@@ -45,7 +45,7 @@ const navigationGroups = [
     label: 'دارایی و پرداخت',
     links: [
       { href: '/wallet', label: 'کیف پول', icon: Wallet },
-      { href: '/p2p', label: 'همتا به همتا', icon: Handshake },
+      { href: '/p2p', label: 'حساب گردان بازار', icon: Handshake },
       { href: '/bank-accounts', label: 'حساب‌های بانکی', icon: Landmark },
     ],
   },
