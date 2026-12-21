@@ -50,12 +50,6 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
   );
   const symbols = useSymbols();
   const auction = useAuction(symbol);
-  const availability = useResource(
-    'pair-' + symbol,
-    '/trade/pairs?symbol=' + symbol,
-    { symbol, can_buy: true, can_sell: true },
-    10000,
-  );
   const pro = initialPro;
   const [view, setView] = useState<'both' | 'asks' | 'bids'>('both');
   const [history, setHistory] = useState(false);
@@ -335,17 +329,6 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
                 wallet={wallet.data}
                 price={prices[direction]}
                 setPrice={(value) => setPrices((old) => ({ ...old, [direction]: value }))}
-                unavailable={
-                  type === 'auction'
-                    ? ''
-                    : availability.isPending
-                      ? 'در حال بررسی موجودی بازار…'
-                      : availability.isError || availability.data?.symbol !== symbol
-                        ? 'بررسی موجودی بازار ممکن نیست.'
-                        : availability.data[direction === 'buy' ? 'can_buy' : 'can_sell'] === true
-                          ? ''
-                          : 'موجودی تأمین‌کنندگان برای این سمت بازار کافی نیست.'
-                }
                 disabled={
                   (type === 'auction'
                     ? auction.isPending || !!auction.error
@@ -403,7 +386,6 @@ function Ticket({
   wallet,
   price,
   setPrice,
-  unavailable,
   disabled,
   pro,
 }: {
@@ -416,7 +398,6 @@ function Ticket({
   wallet: Wallet | undefined;
   price: string;
   setPrice: (value: string) => void;
-  unavailable: string;
   disabled: boolean;
   pro: boolean;
 }) {
@@ -429,6 +410,22 @@ function Ticket({
   const [formError, setFormError] = useState('');
   const reference = side === 'buy' ? depth?.asks[0]?.price : depth?.bids[0]?.price;
   const quantityValue = parseDecimal(quantity, 8);
+  const availability = useResource(
+    `pair-${symbol}-${quantityValue ?? 'any'}`,
+    `/trade/pairs?symbol=${symbol}${quantityValue ? `&quantity=${quantityValue}` : ''}`,
+    { symbol, can_buy: true, can_sell: true },
+    5000,
+  );
+  const unavailable =
+    type === 'auction'
+      ? ''
+      : availability.isPending
+        ? 'در حال بررسی موجودی تأمین‌کنندگان…'
+        : availability.isError || availability.data?.symbol !== symbol
+          ? 'بررسی موجودی تأمین‌کنندگان ممکن نیست.'
+          : availability.data[side === 'buy' ? 'can_buy' : 'can_sell'] === true
+            ? ''
+            : 'موجودی تأمین‌کنندگان برای این مقدار سفارش کافی نیست.';
   const priceValue = parseDecimal(price, 8);
   const effectivePrice =
     type === 'market'
@@ -700,6 +697,18 @@ function Ticket({
             onClick={async () => {
               setBusy(true);
               try {
+                if (disabled || unavailable) return;
+                if (!demo && type !== 'auction') {
+                  const fresh = await availability.refetch();
+                  if (fresh.isError || fresh.data?.symbol !== symbol) {
+                    notify('بررسی موجودی تأمین‌کنندگان ممکن نیست.', true);
+                    return;
+                  }
+                  if (fresh.data[side === 'buy' ? 'can_buy' : 'can_sell'] !== true) {
+                    notify('موجودی تأمین‌کنندگان برای این مقدار سفارش کافی نیست.', true);
+                    return;
+                  }
+                }
                 if (demo) {
                   const o: Order = {
                     id: `demo-${Date.now()}`,
