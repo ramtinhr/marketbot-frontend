@@ -13,6 +13,7 @@ export function allowedRoute(method: string, path: string): boolean {
       /^wallet\/withdrawals$/,
       /^bank-accounts$/,
       /^market\/symbols$/,
+      /^trade\/pairs$/,
       /^market\/[A-Z0-9_]+$/,
       /^orders$/,
       /^trades$/,

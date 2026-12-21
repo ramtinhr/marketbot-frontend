@@ -8,6 +8,7 @@ test('customer gateway allows documented operations and excludes admin and arbit
     ['POST', 'auth/web/send'],
     ['POST', 'auth/web/verify'],
     ['GET', 'market/USDT_IRT'],
+    ['GET', 'trade/pairs'],
     ['POST', 'orders/0a0b-1/cancel'],
     ['DELETE', 'bank-accounts/123'],
   ])

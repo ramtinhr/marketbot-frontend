@@ -1,0 +1,186 @@
+.modes {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  color: #66758a;
+  font-size: 13px;
+}
+.modes button {
+  padding: 7px 2px;
+  border-bottom: 3px solid transparent;
+}
+.modes [aria-pressed='true'] {
+  color: #1e2329;
+  font-weight: 700;
+  border-color: #f0b90b;
+}
+.terminal {
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.terminal [data-ui='trading-market-header'] {
+  margin-bottom: 4px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 8px;
+  gap: 18px;
+}
+.terminal [data-ui='trading-grid'] {
+  display: grid;
+  grid-template-columns: minmax(260px, 290px) minmax(0, 1fr) minmax(250px, 280px);
+  grid-template-rows: 480px auto auto;
+  grid-template-areas: 'book chart trades' 'book form assets' 'orders orders orders';
+  gap: 4px;
+  align-items: stretch;
+}
+.terminal [data-ui='trading-grid'] > section {
+  min-width: 0;
+  background: white;
+  border: none;
+  border-radius: 8px;
+  margin: 0;
+  padding: 12px 14px;
+  font-size: 12px;
+}
+.terminal [data-ui~='orderbook'] {
+  grid-area: book;
+}
+.terminal [data-ui~='order-entry'] {
+  grid-area: form;
+}
+.terminal [data-ui~='trading-orders'] {
+  grid-area: orders;
+}
+.terminal [data-ui='panel-title'] {
+  padding: 0 0 12px;
+}
+.terminal h2 {
+  font-size: 14px;
+  font-weight: 700;
+}
+.terminal [data-ui~='book-levels'] {
+  padding: 0;
+}
+.terminal [data-ui~='book-levels'] button {
+  padding: 3px 6px;
+}
+.terminal [data-ui~='order-type-tabs'] button[data-ui~='active'] {
+  border-color: #f0b90b;
+  color: #1e2329;
+}
+.forms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.forms form {
+  min-width: 0;
+}
+.forms form > button:first-child {
+  color: #966d00;
+  margin-bottom: 8px;
+}
+.forms form button[type='submit'] {
+  background: #029b69;
+  color: white;
+}
+.forms form:last-child button[type='submit'] {
+  background: #f6465d;
+}
+.forms form button:disabled {
+  opacity: 0.5;
+}
+.notice {
+  color: #a24537;
+  margin-top: 8px;
+  font-size: 12px;
+}
+.chart {
+  grid-area: chart;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.chart .modes {
+  gap: 10px;
+  font-size: 12px;
+}
+.plot {
+  flex: 1;
+  min-height: 0;
+}
+.chart small {
+  color: #66758a;
+  margin-top: 6px;
+}
+.trades {
+  grid-area: trades;
+  overflow: auto;
+  max-height: 480px;
+}
+.trades > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
+  padding: 4px 0;
+}
+.trades > div:first-of-type {
+  color: #66758a;
+  margin-block: 8px;
+}
+.assets {
+  grid-area: assets;
+}
+.assets > div {
+  border-top: 1px solid #edf0f3;
+  padding-block: 16px;
+  margin-top: 12px;
+}
+.assets p {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: #66758a;
+}
+@container (max-width:1040px) {
+  .terminal [data-ui='trading-grid'] {
+    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-rows: 460px auto auto auto;
+    grid-template-areas: 'book chart' 'book form' 'trades assets' 'orders orders';
+  }
+}
+@container (max-width:760px) {
+  .terminal [data-ui='trading-grid'] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 380px;
+    grid-template-areas: 'chart' 'book' 'form' 'trades' 'assets' 'orders';
+  }
+  .terminal [data-ui~='orderbook'] {
+    max-height: 440px;
+    overflow: auto;
+  }
+}
+@container (max-width:480px) {
+  .forms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.terminal [data-ui='book-columns'],
+.terminal [data-ui~='book-levels'] button {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: start;
+  font-size: 11px;
+  gap: 4px;
+  padding-inline: 2px;
+}
+.terminal [data-ui~='book-levels'] bdi {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.slider {
+  width: 100%;
+  accent-color: #f0b90b;
+}
