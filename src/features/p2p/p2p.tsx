@@ -287,7 +287,7 @@ export function P2PPage() {
   return (
     <>
       <PageHeading
-        title="همتا به همتا"
+        title="حساب گردان بازار"
         description="دریافت ریال در حساب بانکی یا پرداخت ریال و دریافت معادل آن در کیف پول؛ با ثبت فیش و تأیید دریافت وجه."
       />
       {error && (
@@ -299,7 +299,7 @@ export function P2PPage() {
           {error}
         </p>
       )}
-      <nav className={styles.navigation} aria-label="بخش‌های همتا به همتا">
+      <nav className={styles.navigation} aria-label="بخش‌های حساب گردان بازار">
         {(
           [
             ['market', 'بازار درخواست‌ها'],

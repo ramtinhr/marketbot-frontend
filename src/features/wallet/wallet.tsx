@@ -16,6 +16,7 @@ import { CryptoDepositHistory, CryptoWithdrawalHistory } from './crypto-history'
 import { useCryptoAssets } from '@/lib/use-data';
 import { sumDecimals } from '@/lib/crypto-funding';
 import { PaymentHistory } from './payment-history';
+import { AssetAllocation } from './asset-allocation';
 import { WalletActions } from './wallet-actions';
 export function WalletPage() {
   const params = useSearchParams();
@@ -116,7 +117,7 @@ export function WalletPage() {
             data-ui="button secondary"
             className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--action)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--action-hover)] [&[data-ui~='secondary']]:[background:var(--surface)] [&[data-ui~='secondary']]:[border-top-color:var(--line)] [&[data-ui~='secondary']]:[border-right-color:var(--line)] [&[data-ui~='secondary']]:[border-bottom-color:var(--line)] [&[data-ui~='secondary']]:[border-left-color:var(--line)] [&[data-ui~='secondary']]:[color:var(--subtle)] [&[data-ui~='secondary']:hover]:[background:var(--soft)] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
           >
-            همتا به همتا
+            حساب گردان بازار
           </Link>
           <button
             data-ui="button primary"
@@ -136,6 +137,15 @@ export function WalletPage() {
           </button>
         </div>
       </Panel>
+      {tab === 'assets' && (
+        <AssetAllocation
+          wallet={wallet.data}
+          hidden={!show}
+          loading={wallet.isPending}
+          error={wallet.error}
+          retry={() => void wallet.refetch()}
+        />
+      )}
       <Panel>
         <div
           data-ui="table-toolbar"

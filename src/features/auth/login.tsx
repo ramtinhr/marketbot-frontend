@@ -118,7 +118,7 @@ export function Login() {
   return (
     <div
       data-ui="login-layout"
-      className="[min-height:100vh] grid [grid-template-columns:1fr_1fr] [background:white] [@media(width<=800px)]:[grid-template-columns:1fr]"
+      className="[min-height:100vh] grid [grid-template-columns:1fr_1fr] [background:var(--surface)] [@media(width<=800px)]:[grid-template-columns:1fr]"
     >
       <div
         data-ui="login-form-side"
@@ -127,11 +127,11 @@ export function Login() {
         <Link
           href="/login"
           data-ui="brand"
-          className="flex items-center [gap:11px] [padding-top:0] [padding-right:14px] [padding-bottom:0] [padding-left:14px] [font-size:16px] [font-weight:850] [letter-spacing:-0.5px] [color:#1c3431] [line-height:1.5] [@media(width<=1250px)]:[padding-right:10px] [@media(width<=1250px)]:[padding-left:10px] [@media(width<=1250px)]:[font-size:15px] [&_small]:block [&_small]:[letter-spacing:2.7px] [&_small]:[font-size:var(--text-xs)] [&_small]:font-semibold [&_small]:[color:#9aa3af] [&_small]:[margin-top:2px]"
+          className="flex items-center [gap:11px] [padding-top:0] [padding-right:14px] [padding-bottom:0] [padding-left:14px] [font-size:16px] [font-weight:850] [letter-spacing:-0.5px] [color:var(--text)] [line-height:1.5] [@media(width<=1250px)]:[padding-right:10px] [@media(width<=1250px)]:[padding-left:10px] [@media(width<=1250px)]:[font-size:15px] [&_small]:block [&_small]:[letter-spacing:2.7px] [&_small]:[font-size:var(--text-xs)] [&_small]:font-semibold [&_small]:[color:var(--muted)] [&_small]:[margin-top:2px]"
         >
           <span
             data-ui="brand-mark"
-            className="[width:37px] [height:37px] [border-radius:11px] [background:var(--accent)] [color:white] grid place-items-center [box-shadow:0_5px_12px_#079a7c15] [@media(width<=1000px)]:[width:32px] [@media(width<=1000px)]:[height:32px]"
+            className="[width:37px] [height:37px] [border-radius:11px] [background:var(--action)] [color:white] grid place-items-center [box-shadow:0_5px_12px_#079a7c15] [@media(width<=1000px)]:[width:32px] [@media(width<=1000px)]:[height:32px]"
           >
             <span dir="ltr" className="text-xs font-extrabold tracking-tight">
               PCE
@@ -143,7 +143,7 @@ export function Login() {
         </Link>
         <div
           data-ui="login-form-wrap"
-          className="[max-width:350px] [width:100%] mt-auto mr-auto [margin-bottom:auto] ml-auto [padding-top:70px] [padding-right:0] [padding-bottom:70px] [padding-left:0] [@media(width<=800px)]:[max-width:360px] [@media(width<=640px)]:[padding-top:60px] [@media(width<=640px)]:[padding-bottom:60px] [&_h1]:[font-size:25px] [&_h1]:[letter-spacing:-0.7px] [&_>_p]:[font-size:var(--text-sm)] [&_>_p]:[color:#66758a] [&_>_p]:[margin-top:10px] [&_>_p]:[margin-right:0] [&_>_p]:[margin-bottom:31px] [&_>_p]:[margin-left:0] [&_>_p]:[line-height:2] [&_[data-ui~='field']_>_input]:[font-size:var(--text-base)] [&_[data-ui~='field']_>_input]:[padding-top:13px] [&_[data-ui~='field']_>_input]:[padding-right:15px] [&_[data-ui~='field']_>_input]:[padding-bottom:13px] [&_[data-ui~='field']_>_input]:[padding-left:15px] [&_[data-ui~='button']]:[min-height:45px] [&_[data-ui~='button']_svg]:mr-auto"
+          className="[max-width:350px] [width:100%] mt-auto mr-auto [margin-bottom:auto] ml-auto [padding-top:70px] [padding-right:0] [padding-bottom:70px] [padding-left:0] [@media(width<=800px)]:[max-width:360px] [@media(width<=640px)]:[padding-top:60px] [@media(width<=640px)]:[padding-bottom:60px] [&_h1]:[font-size:25px] [&_h1]:[letter-spacing:-0.7px] [&_>_p]:[font-size:var(--text-sm)] [&_>_p]:[color:var(--muted)] [&_>_p]:[margin-top:10px] [&_>_p]:[margin-right:0] [&_>_p]:[margin-bottom:31px] [&_>_p]:[margin-left:0] [&_>_p]:[line-height:2] [&_[data-ui~='field']_>_input]:[font-size:var(--text-base)] [&_[data-ui~='field']_>_input]:[padding-top:13px] [&_[data-ui~='field']_>_input]:[padding-right:15px] [&_[data-ui~='field']_>_input]:[padding-bottom:13px] [&_[data-ui~='field']_>_input]:[padding-left:15px] [&_[data-ui~='button']]:[min-height:45px] [&_[data-ui~='button']_svg]:mr-auto"
         >
           {flow ? (
             <SignupProfile
@@ -162,7 +162,7 @@ export function Login() {
             <>
               <span
                 data-ui="login-symbol"
-                className="[width:49px] [height:49px] grid place-items-center [background:#ecf8f2] [border-top-width:1px] [border-top-style:solid] [border-top-color:#dcefe4] [border-right-width:1px] [border-right-style:solid] [border-right-color:#dcefe4] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:#dcefe4] [border-left-width:1px] [border-left-style:solid] [border-left-color:#dcefe4] [color:var(--accent)] [border-radius:13px] [margin-bottom:22px]"
+                className="[width:49px] [height:49px] grid place-items-center [background:var(--accent-soft)] [border-top-width:1px] [border-top-style:solid] [border-top-color:var(--line)] [border-right-width:1px] [border-right-style:solid] [border-right-color:var(--line)] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:var(--line)] [border-left-width:1px] [border-left-style:solid] [border-left-color:var(--line)] [color:var(--accent)] [border-radius:13px] [margin-bottom:22px]"
               >
                 <Smartphone size={25} />
               </span>
@@ -258,7 +258,7 @@ export function Login() {
                   <p
                     id="login-error"
                     data-ui="inline-error"
-                    className="[font-size:var(--text-xs)] [color:var(--error-text)] [background:#fff1f3] [padding-top:10px] [padding-right:12px] [padding-bottom:10px] [padding-left:12px] [border-radius:7px] [line-height:1.9] [&_[data-ui~='text-link']]:[color:var(--error-text)]"
+                    className="[font-size:var(--text-xs)] [color:var(--error-text)] [background:var(--negative-soft)] [padding-top:10px] [padding-right:12px] [padding-bottom:10px] [padding-left:12px] [border-radius:7px] [line-height:1.9] [&_[data-ui~='text-link']]:[color:var(--error-text)]"
                     role="alert"
                   >
                     {error}
@@ -266,7 +266,7 @@ export function Login() {
                 )}
                 <button
                   data-ui="button primary full"
-                  className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--accent)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--accent-dark)] [&[data-ui~='secondary']]:[background:#fff] [&[data-ui~='secondary']]:[border-top-color:#e4e9ef] [&[data-ui~='secondary']]:[border-right-color:#e4e9ef] [&[data-ui~='secondary']]:[border-bottom-color:#e4e9ef] [&[data-ui~='secondary']]:[border-left-color:#e4e9ef] [&[data-ui~='secondary']]:[color:#657183] [&[data-ui~='secondary']:hover]:[background:#f6f8fa] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
+                  className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--action)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--action-hover)] [&[data-ui~='secondary']]:[background:var(--surface)] [&[data-ui~='secondary']]:[border-top-color:var(--line)] [&[data-ui~='secondary']]:[border-right-color:var(--line)] [&[data-ui~='secondary']]:[border-bottom-color:var(--line)] [&[data-ui~='secondary']]:[border-left-color:var(--line)] [&[data-ui~='secondary']]:[color:var(--subtle)] [&[data-ui~='secondary']:hover]:[background:var(--soft)] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
                   disabled={
                     busy || (!challenge && wait > 0) || (Boolean(challenge) && code.length !== 6)
                   }
@@ -288,7 +288,7 @@ export function Login() {
               </form>
 
               {!challenge && !demo && (
-                <div className="mt-6 text-center text-sm text-slate-500">
+                <div className="mt-6 text-center text-sm text-[var(--muted)]">
                   {signup ? 'حساب کاربری دارید؟ ' : 'هنوز حساب ندارید؟ '}
                   <button
                     type="button"
@@ -307,7 +307,7 @@ export function Login() {
           )}
           <div
             data-ui="login-security"
-            className="flex items-center justify-center [gap:7px] [color:#66758a] [font-size:var(--text-xs)] [margin-top:23px]"
+            className="flex items-center justify-center [gap:7px] [color:var(--muted)] [font-size:var(--text-xs)] [margin-top:23px]"
           >
             <ShieldCheck size={17} />
             <span>ورود با کد یک‌بارمصرف، بدون نیاز به رمز عبور</span>
@@ -315,12 +315,12 @@ export function Login() {
           {demo && (
             <div
               data-ui="login-demo"
-              className="[margin-top:25px] [border-top-width:1px] [border-top-style:solid] [border-top-color:var(--line)] [padding-top:20px] [&_p]:[font-size:var(--text-xs)] [&_p]:[color:#97a3ae] [&_p]:[margin-bottom:10px]"
+              className="[margin-top:25px] [border-top-width:1px] [border-top-style:solid] [border-top-color:var(--line)] [padding-top:20px] [&_p]:[font-size:var(--text-xs)] [&_p]:[color:var(--muted)] [&_p]:[margin-bottom:10px]"
             >
               <p>محیط نمایشی فعال است. برای دیدن طراحی بدون ورود:</p>
               <Link
                 data-ui="button secondary full"
-                className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--accent)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--accent-dark)] [&[data-ui~='secondary']]:[background:#fff] [&[data-ui~='secondary']]:[border-top-color:#e4e9ef] [&[data-ui~='secondary']]:[border-right-color:#e4e9ef] [&[data-ui~='secondary']]:[border-bottom-color:#e4e9ef] [&[data-ui~='secondary']]:[border-left-color:#e4e9ef] [&[data-ui~='secondary']]:[color:#657183] [&[data-ui~='secondary']:hover]:[background:#f6f8fa] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
+                className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--action)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--action-hover)] [&[data-ui~='secondary']]:[background:var(--surface)] [&[data-ui~='secondary']]:[border-top-color:var(--line)] [&[data-ui~='secondary']]:[border-right-color:var(--line)] [&[data-ui~='secondary']]:[border-bottom-color:var(--line)] [&[data-ui~='secondary']]:[border-left-color:var(--line)] [&[data-ui~='secondary']]:[color:var(--subtle)] [&[data-ui~='secondary']:hover]:[background:var(--soft)] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
                 href="/"
               >
                 مشاهدهٔ پنل نمونه
@@ -330,14 +330,14 @@ export function Login() {
         </div>
         <footer
           data-ui="login-footer"
-          className="text-center [color:#66758a] [font-size:var(--text-xs)]"
+          className="text-center [color:var(--muted)] [font-size:var(--text-xs)]"
         >
           پارس کریپتو اکسچنج · کیف پول و بازار معاملات
         </footer>
       </div>
       <aside
         data-ui="login-story"
-        className="relative overflow-hidden [background:#12382f] [color:#e5f4ec] flex flex-col justify-center [padding-top:65px] [padding-right:70px] [padding-bottom:65px] [padding-left:70px] [@media(width<=800px)]:hidden [@media(width<=1000px)]:[padding-top:40px] [@media(width<=1000px)]:[padding-right:30px] [@media(width<=1000px)]:[padding-bottom:40px] [@media(width<=1000px)]:[padding-left:30px] [@media(width>1000px)]:[@media(width<=1250px)]:[padding-top:50px] [@media(width>1000px)]:[@media(width<=1250px)]:[padding-right:40px] [@media(width>1000px)]:[@media(width<=1250px)]:[padding-bottom:50px] [@media(width>1000px)]:[@media(width<=1250px)]:[padding-left:40px] [&:before]:[content:''] [&:before]:absolute [&:before]:[width:750px] [&:before]:[height:750px] [&:before]:[top:-460px] [&:before]:[left:-250px] [&:before]:[background:radial-gradient(circle,_#3a98745e,_transparent_65%)] [&:before]:pointer-events-none"
+        className="relative overflow-hidden [background:var(--auth-story)] [color:var(--auth-text)] flex flex-col justify-center [padding-top:65px] [padding-right:70px] [padding-bottom:65px] [padding-left:70px] [@media(width<=800px)]:hidden [@media(width<=1000px)]:[padding-top:40px] [@media(width<=1000px)]:[padding-right:30px] [@media(width<=1000px)]:[padding-bottom:40px] [@media(width<=1000px)]:[padding-left:30px] [@media(width>1000px)]:[@media(width<=1250px)]:[padding-top:50px] [@media(width>1000px)]:[@media(width<=1250px)]:[padding-right:40px] [@media(width>1000px)]:[@media(width<=1250px)]:[padding-bottom:50px] [@media(width>1000px)]:[@media(width<=1250px)]:[padding-left:40px] [&:before]:[content:''] [&:before]:absolute [&:before]:[width:750px] [&:before]:[height:750px] [&:before]:[top:-460px] [&:before]:[left:-250px] [&:before]:[background:radial-gradient(circle,_var(--auth-border),_transparent_65%)] [&:before]:pointer-events-none"
       >
         <div
           data-ui="story-grid"
@@ -345,11 +345,11 @@ export function Login() {
         />
         <div
           data-ui="story-content"
-          className="relative [max-width:440px] mt-auto mr-auto [margin-bottom:auto] ml-auto [&_h2]:[font-size:42px] [&_h2]:[line-height:1.8] [&_h2]:font-bold [&_h2]:[letter-spacing:-1px] [&_h2]:[margin-top:19px] [&_h2]:[margin-right:0] [&_h2]:[margin-bottom:14px] [&_h2]:[margin-left:0] [&_>_p]:[font-size:var(--text-sm)] [&_>_p]:[line-height:2.4] [&_>_p]:[color:#81a998] [@media(width<=1000px)]:[&_h2]:[font-size:29px] [@media(width>1000px)]:[@media(width<=1250px)]:[&_h2]:[font-size:35px] [@media(width<=1000px)]:[&_>_p]:[font-size:var(--text-xs)]"
+          className="relative [max-width:440px] mt-auto mr-auto [margin-bottom:auto] ml-auto [&_h2]:[font-size:42px] [&_h2]:[line-height:1.8] [&_h2]:font-bold [&_h2]:[letter-spacing:-1px] [&_h2]:[margin-top:19px] [&_h2]:[margin-right:0] [&_h2]:[margin-bottom:14px] [&_h2]:[margin-left:0] [&_>_p]:[font-size:var(--text-sm)] [&_>_p]:[line-height:2.4] [&_>_p]:[color:var(--auth-muted)] [@media(width<=1000px)]:[&_h2]:[font-size:29px] [@media(width>1000px)]:[@media(width<=1250px)]:[&_h2]:[font-size:35px] [@media(width<=1000px)]:[&_>_p]:[font-size:var(--text-xs)]"
         >
           <span
             data-ui="story-eyebrow"
-            className="[font-size:var(--text-xs)] [color:#9ec9b5] [letter-spacing:0.2px]"
+            className="[font-size:var(--text-xs)] [color:var(--auth-muted)] [letter-spacing:0.2px]"
           >
             یک فضای روشن برای تصمیم‌های بهتر
           </span>
@@ -365,11 +365,11 @@ export function Login() {
           </p>
           <div
             data-ui="story-portfolio"
-            className="flex items-center [gap:13px] [padding-top:21px] [padding-right:18px] [padding-bottom:21px] [padding-left:18px] [background:#ffffff08] [border-top-width:1px] [border-top-style:solid] [border-top-color:#ffffff10] [border-right-width:1px] [border-right-style:solid] [border-right-color:#ffffff10] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:#ffffff10] [border-left-width:1px] [border-left-style:solid] [border-left-color:#ffffff10] [border-radius:13px] [margin-top:45px] [@media(width<=1000px)]:[padding-top:18px] [@media(width<=1000px)]:[padding-right:13px] [@media(width<=1000px)]:[padding-bottom:18px] [@media(width<=1000px)]:[padding-left:13px] [&_>_div]:flex [&_>_div]:flex-col [&_>_div]:[gap:6px] [&_>_div_>_span]:[font-size:var(--text-xs)] [&_>_div_>_span]:[color:#89b09d] [&_strong]:[font-size:var(--text-xs)] [&_strong]:font-medium [&_strong]:[letter-spacing:0.2px]"
+            className="flex items-center [gap:13px] [padding-top:21px] [padding-right:18px] [padding-bottom:21px] [padding-left:18px] [background:#ffffff08] [border-top-width:1px] [border-top-style:solid] [border-top-color:#ffffff10] [border-right-width:1px] [border-right-style:solid] [border-right-color:#ffffff10] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:#ffffff10] [border-left-width:1px] [border-left-style:solid] [border-left-color:#ffffff10] [border-radius:13px] [margin-top:45px] [@media(width<=1000px)]:[padding-top:18px] [@media(width<=1000px)]:[padding-right:13px] [@media(width<=1000px)]:[padding-bottom:18px] [@media(width<=1000px)]:[padding-left:13px] [&_>_div]:flex [&_>_div]:flex-col [&_>_div]:[gap:6px] [&_>_div_>_span]:[font-size:var(--text-xs)] [&_>_div_>_span]:[color:var(--auth-muted)] [&_strong]:[font-size:var(--text-xs)] [&_strong]:font-medium [&_strong]:[letter-spacing:0.2px]"
           >
             <span
               data-ui="story-wallet-icon"
-              className="[width:40px] [height:40px] [background:#ffffff0b] [border-radius:10px] grid place-items-center [color:#9fd7bb]"
+              className="[width:40px] [height:40px] [background:#ffffff0b] [border-radius:10px] grid place-items-center [color:var(--auth-highlight)]"
             >
               <Wallet size={21} />
             </span>
@@ -379,7 +379,7 @@ export function Login() {
             </div>
             <span
               data-ui="story-check"
-              className="mr-auto [width:26px] [height:26px] [border-radius:50%] [background:#a4d8bf1c] grid place-items-center [color:#91d5b4]"
+              className="mr-auto [width:26px] [height:26px] [border-radius:50%] [background:#a4d8bf1c] grid place-items-center [color:var(--auth-highlight)]"
             >
               <Check size={18} />
             </span>
@@ -392,8 +392,8 @@ export function Login() {
             <svg viewBox="0 0 480 140" fill="none">
               <defs>
                 <linearGradient id="story-fill" x1="0" y1="0" x2="0" y2="1">
-                  <stop stopColor="#6ce6bc" stopOpacity=".3" />
-                  <stop offset="1" stopColor="#6ce6bc" stopOpacity="0" />
+                  <stop stopColor="var(--auth-highlight)" stopOpacity=".3" />
+                  <stop offset="1" stopColor="var(--auth-highlight)" stopOpacity="0" />
                 </linearGradient>
               </defs>
               <path
@@ -402,14 +402,14 @@ export function Login() {
               />
               <path
                 d="M0 120L25 115L40 122L65 100L85 108L110 85L135 95L150 82L175 89L195 60L225 75L250 43L280 55L300 30L325 40L345 26L370 33L400 15L430 23L455 5L480 12"
-                stroke="#82ebc8"
+                stroke="var(--auth-highlight)"
                 strokeWidth="2.5"
               />
             </svg>
           </div>
           <div
             data-ui="story-feature-row"
-            className="flex [gap:25px] [font-size:var(--text-xs)] [color:#90b4a1] [margin-top:30px] [@media(width<=1000px)]:[gap:15px] [&_>_span]:flex [&_>_span]:items-center [&_>_span]:[gap:6px]"
+            className="flex [gap:25px] [font-size:var(--text-xs)] [color:var(--auth-muted)] [margin-top:30px] [@media(width<=1000px)]:[gap:15px] [&_>_span]:flex [&_>_span]:items-center [&_>_span]:[gap:6px]"
           >
             <span>
               <Check size={15} />
@@ -423,11 +423,11 @@ export function Login() {
         </div>
         <div
           data-ui="story-footer"
-          className="relative flex items-center justify-center [gap:10px] [font-size:var(--text-xs)] [color:#719e88] [margin-top:50px] [&_[data-ui~='brand-mark']]:[width:25px] [&_[data-ui~='brand-mark']]:[height:25px] [&_[data-ui~='brand-mark']]:[font-size:var(--text-xs)] [&_[data-ui~='brand-mark']]:[background:#356d55]"
+          className="relative flex items-center justify-center [gap:10px] [font-size:var(--text-xs)] [color:var(--auth-muted)] [margin-top:50px] [&_[data-ui~='brand-mark']]:[width:25px] [&_[data-ui~='brand-mark']]:[height:25px] [&_[data-ui~='brand-mark']]:[font-size:var(--text-xs)] [&_[data-ui~='brand-mark']]:[background:var(--auth-border)]"
         >
           <span
             data-ui="brand-mark"
-            className="[width:37px] [height:37px] [border-radius:11px] [background:var(--accent)] [color:white] grid place-items-center [box-shadow:0_5px_12px_#079a7c15] [@media(width<=1000px)]:[width:32px] [@media(width<=1000px)]:[height:32px]"
+            className="[width:37px] [height:37px] [border-radius:11px] [background:var(--action)] [color:white] grid place-items-center [box-shadow:0_5px_12px_#079a7c15] [@media(width<=1000px)]:[width:32px] [@media(width<=1000px)]:[height:32px]"
           >
             <ChartNoAxesCombined size={18} />
           </span>
