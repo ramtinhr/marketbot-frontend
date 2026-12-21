@@ -11,7 +11,7 @@ import { ui } from '@/lib/ui-styles';
 import Link from 'next/link';
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { ArrowLeftRight, Info } from 'lucide-react';
+import { ArrowLeftRight, ChartCandlestick, ChartNoAxesCombined, Info } from 'lucide-react';
 import {
   useMarket,
   useOrders,
@@ -110,19 +110,31 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
       })) ?? [];
   return (
     <div className={pro ? styles.terminal : undefined}>
-      <div className={styles.modes}>
-        {[false, true].map((value) => (
-          <button
-            key={String(value)}
-            aria-pressed={pro === value}
-            onClick={() => {
-              setPro(value);
-              window.history.replaceState(null, '', location.pathname + (value ? '?mode=pro' : ''));
-            }}
-          >
-            {value ? 'حرفه‌ای' : 'ساده'}
-          </button>
-        ))}
+      <div className={styles.modeSwitch} role="radiogroup" aria-label="نمای معامله" data-pro={pro}>
+        {[false, true].map((value) => {
+          const Icon = value ? ChartCandlestick : ChartNoAxesCombined;
+          return (
+            <label key={String(value)}>
+              <input
+                type="radio"
+                name="trading-mode"
+                value={value ? 'pro' : 'simple'}
+                checked={pro === value}
+                onChange={() => {
+                  setPro(value);
+                  const url = new URL(window.location.href);
+                  if (value) url.searchParams.set('mode', 'pro');
+                  else url.searchParams.delete('mode');
+                  window.history.replaceState(null, '', url);
+                }}
+              />
+              <span>
+                <Icon size={19} strokeWidth={2} aria-hidden="true" />
+                {value ? 'حرفه‌ای' : 'ساده'}
+              </span>
+            </label>
+          );
+        })}
       </div>
       <div
         data-ui="trading-market-header"
