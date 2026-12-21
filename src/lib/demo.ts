@@ -121,3 +121,26 @@ export function demoAuction(symbol: string): Auction {
     trades: [],
   };
 }
+
+export function demoCandles(symbol: string, step: number) {
+  const { summary } = demoMarket(symbol);
+  const price = summary!.close;
+  const end = Math.floor(Date.now() / 1000 / step) * step;
+  const value = (i: number) =>
+    price * (1 + 0.009 * Math.sin(i / 11) + 0.004 * Math.sin(i / 3) + 0.002 * Math.sin(i * 1.7));
+  return {
+    summary,
+    candles: Array.from({ length: 160 }, (_, i) => {
+      const open = value(i - 160),
+        close = value(i - 159);
+      return {
+        time: end + (i - 159) * step,
+        open,
+        close,
+        high: Math.max(open, close) + price * 0.001,
+        low: Math.min(open, close) - price * 0.001,
+        volume: 12 + ((i * 37) % 85),
+      };
+    }),
+  };
+}
