@@ -11,7 +11,7 @@ import { ui } from '@/lib/ui-styles';
 import Link from 'next/link';
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { ArrowLeftRight, ChartCandlestick, ChartNoAxesCombined, Info } from 'lucide-react';
+import { ArrowLeftRight, Info } from 'lucide-react';
 import {
   useMarket,
   useOrders,
@@ -56,7 +56,7 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
     { symbol, can_buy: true, can_sell: true },
     10000,
   );
-  const [pro, setPro] = useState(initialPro);
+  const pro = initialPro;
   const [view, setView] = useState<'both' | 'asks' | 'bids'>('both');
   const [history, setHistory] = useState(false);
   const [prices, setPrices] = useState({ buy: '', sell: '' });
@@ -110,32 +110,6 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
       })) ?? [];
   return (
     <div className={pro ? styles.terminal : undefined}>
-      <div className={styles.modeSwitch} role="radiogroup" aria-label="نمای معامله" data-pro={pro}>
-        {[false, true].map((value) => {
-          const Icon = value ? ChartCandlestick : ChartNoAxesCombined;
-          return (
-            <label key={String(value)}>
-              <input
-                type="radio"
-                name="trading-mode"
-                value={value ? 'pro' : 'simple'}
-                checked={pro === value}
-                onChange={() => {
-                  setPro(value);
-                  const url = new URL(window.location.href);
-                  if (value) url.searchParams.set('mode', 'pro');
-                  else url.searchParams.delete('mode');
-                  window.history.replaceState(null, '', url);
-                }}
-              />
-              <span>
-                <Icon size={19} strokeWidth={2} aria-hidden="true" />
-                {value ? 'حرفه‌ای' : 'ساده'}
-              </span>
-            </label>
-          );
-        })}
-      </div>
       <div
         data-ui="trading-market-header"
         className="flex items-center [gap:30px] [background:var(--surface)] [border-top-width:1px] [border-top-style:solid] [border-top-color:var(--line)] [border-right-width:1px] [border-right-style:solid] [border-right-color:var(--line)] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:var(--line)] [border-left-width:1px] [border-left-style:solid] [border-left-color:var(--line)] [border-radius:12px] [padding-top:18px] [padding-right:22px] [padding-bottom:18px] [padding-left:22px] [margin-bottom:20px] flex-wrap [@media(width<=640px)]:[gap:16px] [@media(width<=640px)]:[padding-top:17px] [@media(width<=640px)]:[padding-right:17px] [@media(width<=640px)]:[padding-bottom:17px] [@media(width<=640px)]:[padding-left:17px] [@media(width<=640px)]:justify-between [@media(width>640px)]:[@media(width<=1000px)]:[gap:15px] [@media(width>1000px)]:[@media(width<=1250px)]:[gap:20px]"

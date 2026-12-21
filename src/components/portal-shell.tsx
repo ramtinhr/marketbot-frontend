@@ -5,8 +5,9 @@ import Link from 'next/link';
 import { HeaderSearch } from './header-search';
 import { AppearancePicker } from './appearance';
 import { NavigationLink } from './navigation-link';
+import { TradingNavigation } from './trading-navigation';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useState, useRef, type ReactNode } from 'react';
+import { useEffect, useState, useRef, Suspense, type ReactNode } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   ArrowUpLeft,
@@ -153,11 +154,11 @@ export function PortalShell({ children }: { children: ReactNode }) {
           href="/dashboard"
           data-ui="brand"
           aria-label="پارس کریپتو اکسچنج"
-          className="flex items-center [gap:11px] [padding-top:0] [padding-right:14px] [padding-bottom:0] [padding-left:14px] [font-size:16px] [font-weight:850] [letter-spacing:-0.5px] [color:var(--text)] [line-height:1.5] [@media(width<=1250px)]:[padding-right:10px] [@media(width<=1250px)]:[padding-left:10px] [@media(width<=1250px)]:[font-size:15px] [&_small]:block [&_small]:[letter-spacing:2.7px] [&_small]:[font-size:var(--text-xs)] [&_small]:font-semibold [&_small]:[color:var(--muted)] [&_small]:[margin-top:2px]"
+          className="flex items-center [gap:11px] [padding-top:0] [padding-right:6px] [padding-bottom:0] [padding-left:6px] [font-size:16px] [font-weight:850] [letter-spacing:-0.5px] [color:var(--text)] [line-height:1.5] [@media(width<=1250px)]:[padding-right:0] [@media(width<=1250px)]:[padding-left:0] [@media(width<=1250px)]:[font-size:15px] [&_small]:block [&_small]:[letter-spacing:2.7px] [&_small]:[font-size:var(--text-xs)] [&_small]:font-semibold [&_small]:[color:var(--muted)] [&_small]:[margin-top:2px]"
         >
           <span
             data-ui="brand-mark"
-            className="[width:37px] [height:37px] [border-radius:11px] [background:var(--action)] [color:white] grid place-items-center [box-shadow:0_5px_12px_#079a7c15] [@media(width<=1000px)]:[width:32px] [@media(width<=1000px)]:[height:32px]"
+            className="shrink-0 [width:37px] [height:37px] [border-radius:11px] [background:var(--action)] [color:white] grid place-items-center [box-shadow:0_5px_12px_#079a7c15] [@media(width<=1000px)]:[width:32px] [@media(width<=1000px)]:[height:32px]"
           >
             <svg
               data-ui="compact-logo"
@@ -177,7 +178,7 @@ export function PortalShell({ children }: { children: ReactNode }) {
               PCE
             </span>
           </span>
-          <span data-ui="brand-name">
+          <span data-ui="brand-name" className="whitespace-nowrap text-xs">
             پارس کریپتو اکسچنج<small>PCE</small>
           </span>
         </Link>
@@ -210,6 +211,17 @@ export function PortalShell({ children }: { children: ReactNode }) {
               <ul className="m-0 list-none border-s border-[var(--line)] ps-1">
                 {group.links.map(({ href, label, icon: Icon }) => {
                   const active = isCurrentPage(pathname, href);
+                  if (href === '/trade/USDT_IRT')
+                    return (
+                      <li key={href}>
+                        <Suspense fallback={null}>
+                          <TradingNavigation
+                            key={pathname.startsWith('/trade/') ? 'trade' : 'other'}
+                            onNavigate={() => setMobile(false)}
+                          />
+                        </Suspense>
+                      </li>
+                    );
                   return (
                     <li key={href}>
                       <NavigationLink
