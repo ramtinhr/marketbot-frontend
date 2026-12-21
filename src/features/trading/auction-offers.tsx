@@ -33,12 +33,12 @@ export function AuctionOffers({
         {offers.map((offer) => {
           const own = orders.some((o) => o.id === offer.id);
           return (
-            <div key={offer.id} className="rounded-lg border border-slate-200 p-4 space-y-2">
+            <div key={offer.id} className="rounded-lg border border-[var(--line)] p-4 space-y-2">
               <p>
                 {offer.side === 'buy' ? 'خرید' : 'فروش'} {number(offer.remaining, 8)}{' '}
                 {symbol.split('_')[0]} · <Money value={offer.price} />
               </p>
-              {offer.description && <p className="text-sm text-slate-500">{offer.description}</p>}
+              {offer.description && <p className="text-sm text-[var(--subtle)]">{offer.description}</p>}
               {own ? (
                 <span>آگهی من · برای حذف از فهرست سفارش‌های باز استفاده کنید.</span>
               ) : (

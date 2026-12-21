@@ -7,7 +7,7 @@
   max-width: 100%;
   min-height: 44px;
   padding: 10px 14px;
-  border: 1px solid #dce4eb;
+  border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
   color: var(--text);
@@ -19,8 +19,8 @@
     background 150ms;
 }
 .trigger:hover:not(:disabled) {
-  border-color: #a8bdb7;
-  background: #fbfdfc;
+  border-color: var(--line);
+  background: var(--soft);
 }
 .trigger:focus-visible,
 .trigger[data-state='open'] {
@@ -31,7 +31,7 @@
 .trigger:disabled {
   opacity: 0.55;
   cursor: not-allowed;
-  background: #f4f6f8;
+  background: var(--soft);
 }
 .value {
   min-width: 0;
@@ -55,7 +55,7 @@
   max-height: min(320px, var(--radix-select-content-available-height));
   overflow: hidden;
   padding: 5px;
-  border: 1px solid #dfe8e5;
+  border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface);
   box-shadow:
@@ -91,8 +91,8 @@
   font-weight: 600;
 }
 .option[data-highlighted] {
-  background: #f0f5f3;
-  box-shadow: inset 0 0 0 1px #dbe9e3;
+  background: var(--soft);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 .option[data-disabled] {
   opacity: 0.45;
@@ -114,7 +114,7 @@
 :global([data-ui~='field']) > .trigger {
   width: 100%;
   min-height: 50px;
-  background: #fbfcfd;
+  background: var(--soft);
 }
 @keyframes appear {
   from {

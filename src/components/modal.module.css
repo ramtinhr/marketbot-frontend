@@ -18,7 +18,7 @@
   max-height: min(880px, calc(100dvh - 64px));
   transform: translate(-50%, -50%);
   overflow: hidden;
-  border: 1px solid #e3e9ee;
+  border: 1px solid var(--line);
   border-radius: 24px;
   background: var(--surface);
   box-shadow: 0 32px 100px rgb(13 33 49 / 24%);
@@ -40,7 +40,7 @@
   gap: 24px;
   padding: 28px 32px 24px;
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(120deg, #fff 35%, #f2faf7);
+  background: linear-gradient(120deg, var(--surface) 35%, var(--tint));
 }
 .heading {
   min-width: 0;
@@ -64,16 +64,16 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border: 1px solid #e3e9ee;
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
   color: var(--subtle);
   transition:
     background 150ms,
     color 150ms;
 }
 .close:hover {
-  background: #f0f4f6;
+  background: var(--soft);
   color: var(--text);
 }
 .body {
@@ -82,7 +82,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: #cbd5df transparent;
+  scrollbar-color: var(--line) transparent;
 }
 .body [data-ui~='field'] {
   gap: 9px;
@@ -91,8 +91,8 @@
 .body [data-ui~='field'] > :is(input, select, textarea) {
   min-height: 50px;
   border-radius: 12px;
-  border-color: #dce4eb;
-  background: #fbfcfd;
+  border-color: var(--line);
+  background: var(--soft);
   transition:
     border-color 150ms,
     box-shadow 150ms,
@@ -101,7 +101,7 @@
 .body [data-ui~='field'] > :is(input, select, textarea):focus-visible {
   outline: none;
   border-color: var(--accent);
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 0 0 3px rgb(7 154 124 / 12%);
 }
 .close:focus-visible,
@@ -113,7 +113,7 @@
 .body [data-ui~='form-note'] {
   margin-top: 0;
   padding: 14px 16px;
-  border: 1px solid #e5edf1;
+  border: 1px solid var(--line);
   border-radius: 12px;
   line-height: 1.9;
 }
@@ -121,7 +121,7 @@
   padding: 4px 18px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #f8fafb;
+  background: var(--soft);
 }
 .body [data-ui~='review-list'] > div {
   font-size: var(--text-sm);

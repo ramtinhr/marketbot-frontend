@@ -62,7 +62,7 @@ export function Markets() {
         >
           <div
             data-ui="tabs"
-            className="flex [gap:23px] items-center [align-self:stretch] [@media(width<=640px)]:[gap:20px] [@media(width<=640px)]:[max-width:100%] [@media(width<=640px)]:[overflow-x:auto] [&_>_button]:flex [&_>_button]:items-center [&_>_button]:justify-center [&_>_button]:[gap:6px] [&_>_button]:[border-bottom-width:2px] [&_>_button]:[border-bottom-style:solid] [&_>_button]:[border-bottom-color:transparent] [&_>_button]:[padding-top:12px] [&_>_button]:[padding-right:0] [&_>_button]:[padding-bottom:12px] [&_>_button]:[padding-left:0] [&_>_button]:[font-size:var(--text-sm)] [&_>_button]:[color:#93a0ae] [&_>_button]:whitespace-nowrap [&_>_button[data-ui~='active']]:[color:var(--accent)] [&_>_button[data-ui~='active']]:[border-bottom-color:var(--accent)] [&_>_button[data-ui~='active']]:font-semibold [@media(width<=640px)]:[&_>_button]:[padding-top:13px] [@media(width<=640px)]:[&_>_button]:[padding-bottom:13px]"
+            className="flex [gap:23px] items-center [align-self:stretch] [@media(width<=640px)]:[gap:20px] [@media(width<=640px)]:[max-width:100%] [@media(width<=640px)]:[overflow-x:auto] [&_>_button]:flex [&_>_button]:items-center [&_>_button]:justify-center [&_>_button]:[gap:6px] [&_>_button]:[border-bottom-width:2px] [&_>_button]:[border-bottom-style:solid] [&_>_button]:[border-bottom-color:transparent] [&_>_button]:[padding-top:12px] [&_>_button]:[padding-right:0] [&_>_button]:[padding-bottom:12px] [&_>_button]:[padding-left:0] [&_>_button]:[font-size:var(--text-sm)] [&_>_button]:[color:var(--muted)] [&_>_button]:whitespace-nowrap [&_>_button[data-ui~='active']]:[color:var(--accent)] [&_>_button[data-ui~='active']]:[border-bottom-color:var(--accent)] [&_>_button[data-ui~='active']]:font-semibold [@media(width<=640px)]:[&_>_button]:[padding-top:13px] [@media(width<=640px)]:[&_>_button]:[padding-bottom:13px]"
           >
             <button {...ui(tab === 'all' ? 'active' : '')} onClick={() => setTab('all')}>
               همهٔ بازارها
@@ -77,11 +77,11 @@ export function Markets() {
           </div>
           <div
             data-ui="table-filters"
-            className="flex [gap:12px] items-center [@media(width<=640px)]:[gap:8px] [@media(width<=640px)]:[width:100%] [@media(width<=640px)]:justify-between [@media(width<=640px)]:flex-wrap [&_select]:[font-size:var(--text-sm)] [&_select]:[border-top-color:#e8edf2] [&_select]:[border-right-color:#e8edf2] [&_select]:[border-bottom-color:#e8edf2] [&_select]:[border-left-color:#e8edf2] [&_select]:[background:#fff] [&_select]:[padding-top:7px] [&_select]:[padding-right:9px] [&_select]:[padding-bottom:7px] [&_select]:[padding-left:9px] [&_[data-ui~='checkbox-label']]:[color:#66758a] [@media(width<=640px)]:[&_[data-ui~='search-field']]:[flex:1] [@media(width<=640px)]:[&_[data-ui~='search-field']]:min-w-0 [@media(width<=640px)]:[&_[data-ui~='checkbox-label']]:[font-size:var(--text-xs)] [@media(width<=640px)]:[&_[data-ui~='checkbox-label']]:whitespace-nowrap"
+            className="flex [gap:12px] items-center [@media(width<=640px)]:[gap:8px] [@media(width<=640px)]:[width:100%] [@media(width<=640px)]:justify-between [@media(width<=640px)]:flex-wrap [&_select]:[font-size:var(--text-sm)] [&_select]:[border-top-color:var(--line)] [&_select]:[border-right-color:var(--line)] [&_select]:[border-bottom-color:var(--line)] [&_select]:[border-left-color:var(--line)] [&_select]:[background:var(--surface)] [&_select]:[padding-top:7px] [&_select]:[padding-right:9px] [&_select]:[padding-bottom:7px] [&_select]:[padding-left:9px] [&_[data-ui~='checkbox-label']]:[color:var(--muted)] [@media(width<=640px)]:[&_[data-ui~='search-field']]:[flex:1] [@media(width<=640px)]:[&_[data-ui~='search-field']]:min-w-0 [@media(width<=640px)]:[&_[data-ui~='checkbox-label']]:[font-size:var(--text-xs)] [@media(width<=640px)]:[&_[data-ui~='checkbox-label']]:whitespace-nowrap"
           >
             <label
               data-ui="search-field"
-              className="flex items-center [gap:8px] [border-top-width:1px] [border-top-style:solid] [border-top-color:#e8edf2] [border-right-width:1px] [border-right-style:solid] [border-right-color:#e8edf2] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:#e8edf2] [border-left-width:1px] [border-left-style:solid] [border-left-color:#e8edf2] [border-radius:7px] [padding-top:6px] [padding-right:10px] [padding-bottom:6px] [padding-left:10px] [color:#a0aab5] [&_input]:[border-top-width:0] [&_input]:[border-top-style:none] [&_input]:[border-top-color:currentColor] [&_input]:[border-right-width:0] [&_input]:[border-right-style:none] [&_input]:[border-right-color:currentColor] [&_input]:[border-bottom-width:0] [&_input]:[border-bottom-style:none] [&_input]:[border-bottom-color:currentColor] [&_input]:[border-left-width:0] [&_input]:[border-left-style:none] [&_input]:[border-left-color:currentColor] [&_input]:[background:none] [&_input]:[font-size:var(--text-sm)] [&_input]:[width:155px] [&_input]:[padding-top:2px] [&_input]:[padding-right:2px] [&_input]:[padding-bottom:2px] [&_input]:[padding-left:2px] [&_input::placeholder]:[color:#a2acb8] [@media(width<=640px)]:[&_input]:[font-size:var(--text-base)] [@media(width<=640px)]:[&_input]:[width:100%] [@media(width<=640px)]:[&_input]:min-w-0"
+              className="flex items-center [gap:8px] [border-top-width:1px] [border-top-style:solid] [border-top-color:var(--line)] [border-right-width:1px] [border-right-style:solid] [border-right-color:var(--line)] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:var(--line)] [border-left-width:1px] [border-left-style:solid] [border-left-color:var(--line)] [border-radius:7px] [padding-top:6px] [padding-right:10px] [padding-bottom:6px] [padding-left:10px] [color:var(--muted)] [&_input]:[border-top-width:0] [&_input]:[border-top-style:none] [&_input]:[border-top-color:currentColor] [&_input]:[border-right-width:0] [&_input]:[border-right-style:none] [&_input]:[border-right-color:currentColor] [&_input]:[border-bottom-width:0] [&_input]:[border-bottom-style:none] [&_input]:[border-bottom-color:currentColor] [&_input]:[border-left-width:0] [&_input]:[border-left-style:none] [&_input]:[border-left-color:currentColor] [&_input]:[background:none] [&_input]:[font-size:var(--text-sm)] [&_input]:[width:155px] [&_input]:[padding-top:2px] [&_input]:[padding-right:2px] [&_input]:[padding-bottom:2px] [&_input]:[padding-left:2px] [&_input::placeholder]:[color:var(--muted)] [@media(width<=640px)]:[&_input]:[font-size:var(--text-base)] [@media(width<=640px)]:[&_input]:[width:100%] [@media(width<=640px)]:[&_input]:min-w-0"
             >
               <Search size={16} />
               <input
@@ -112,7 +112,7 @@ export function Markets() {
         {tab === 'favorites' && (
           <p
             data-ui="table-note"
-            className="[padding-top:15px] [padding-right:22px] [padding-bottom:15px] [padding-left:22px] [color:#66758a] [font-size:var(--text-xs)] [border-top-width:1px] [border-top-style:solid] [border-top-color:var(--line)]"
+            className="[padding-top:15px] [padding-right:22px] [padding-bottom:15px] [padding-left:22px] [color:var(--muted)] [font-size:var(--text-xs)] [border-top-width:1px] [border-top-style:solid] [border-top-color:var(--line)]"
           >
             با انتخاب ستاره کنار نام ارز، بازار را به فهرست شخصی خود اضافه کنید.
           </p>
@@ -120,7 +120,7 @@ export function Markets() {
       </Panel>
       <div
         data-ui="info-line"
-        className="flex items-center [gap:7px] [color:#66758a] [margin-top:18px] [margin-right:3px] [margin-bottom:18px] [margin-left:3px] [font-size:var(--text-xs)]"
+        className="flex items-center [gap:7px] [color:var(--muted)] [margin-top:18px] [margin-right:3px] [margin-bottom:18px] [margin-left:3px] [font-size:var(--text-xs)]"
       >
         <Activity size={15} />
         <span>قیمت‌ها به تومان هستند و به‌صورت زنده به‌روزرسانی می‌شوند.</span>

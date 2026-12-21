@@ -3,6 +3,7 @@ import { ui } from '@/lib/ui-styles';
 
 import Link from 'next/link';
 import { HeaderSearch } from './header-search';
+import { AppearancePicker } from './appearance';
 import { NavigationLink } from './navigation-link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, useRef, type ReactNode } from 'react';
@@ -124,10 +125,10 @@ export function PortalShell({ children }: { children: ReactNode }) {
     [user.first_name, user.last_name].filter(Boolean).join(' ') || 'کاربر پارس کریپتو اکسچنج';
   const title = links.find((link) => isCurrentPage(pathname, link.href))?.label ?? 'پنل کاربری';
   return (
-    <div data-ui="portal" className="[min-height:100vh] [overflow-x:clip]">
+    <div data-ui="portal" className="relative [min-height:100vh] [overflow-x:clip]">
       <a
         data-ui="skip-link"
-        className="fixed [top:-50px] [right:20px] [background:var(--accent)] [color:#fff] [padding-top:10px] [padding-right:10px] [padding-bottom:10px] [padding-left:10px] [z-index:100] [&:focus]:[top:10px]"
+        className="fixed [top:-50px] [right:20px] [background:var(--action)] [color:#fff] [padding-top:10px] [padding-right:10px] [padding-bottom:10px] [padding-left:10px] [z-index:100] [&:focus]:[top:10px]"
         href="#main-content"
       >
         رفتن به محتوای اصلی
@@ -151,11 +152,11 @@ export function PortalShell({ children }: { children: ReactNode }) {
         <Link
           href="/dashboard"
           data-ui="brand"
-          className="flex items-center [gap:11px] [padding-top:0] [padding-right:14px] [padding-bottom:0] [padding-left:14px] [font-size:16px] [font-weight:850] [letter-spacing:-0.5px] [color:#1c3431] [line-height:1.5] [@media(width<=1250px)]:[padding-right:10px] [@media(width<=1250px)]:[padding-left:10px] [@media(width<=1250px)]:[font-size:15px] [&_small]:block [&_small]:[letter-spacing:2.7px] [&_small]:[font-size:var(--text-xs)] [&_small]:font-semibold [&_small]:[color:#9aa3af] [&_small]:[margin-top:2px]"
+          className="flex items-center [gap:11px] [padding-top:0] [padding-right:14px] [padding-bottom:0] [padding-left:14px] [font-size:16px] [font-weight:850] [letter-spacing:-0.5px] [color:var(--text)] [line-height:1.5] [@media(width<=1250px)]:[padding-right:10px] [@media(width<=1250px)]:[padding-left:10px] [@media(width<=1250px)]:[font-size:15px] [&_small]:block [&_small]:[letter-spacing:2.7px] [&_small]:[font-size:var(--text-xs)] [&_small]:font-semibold [&_small]:[color:var(--muted)] [&_small]:[margin-top:2px]"
         >
           <span
             data-ui="brand-mark"
-            className="[width:37px] [height:37px] [border-radius:11px] [background:var(--accent)] [color:white] grid place-items-center [box-shadow:0_5px_12px_#079a7c15] [@media(width<=1000px)]:[width:32px] [@media(width<=1000px)]:[height:32px]"
+            className="[width:37px] [height:37px] [border-radius:11px] [background:var(--action)] [color:white] grid place-items-center [box-shadow:0_5px_12px_#079a7c15] [@media(width<=1000px)]:[width:32px] [@media(width<=1000px)]:[height:32px]"
           >
             <span dir="ltr" className="text-xs font-extrabold tracking-tight">
               PCE
@@ -167,7 +168,7 @@ export function PortalShell({ children }: { children: ReactNode }) {
         </Link>
         <button
           data-ui="icon-button mobile-close"
-          className="hidden items-center justify-center [width:30px] [height:30px] [border-radius:7px] [color:#8d99a7] [padding-top:0] [padding-right:0] [padding-bottom:0] [padding-left:0] [@media(width<=800px)]:flex [@media(width<=800px)]:absolute [@media(width<=800px)]:[top:30px] [@media(width<=800px)]:[left:10px] [@media(width<=640px)]:[min-width:44px] [@media(width<=640px)]:[min-height:44px] [@media(width>640px)]:[@media(width<=800px)]:[min-width:34px] [@media(width>640px)]:[@media(width<=800px)]:[min-height:34px] [&:hover]:[background:#f3f6f7] [&:hover]:[color:var(--text)]"
+          className="hidden items-center justify-center [width:30px] [height:30px] [border-radius:7px] [color:var(--muted)] [padding-top:0] [padding-right:0] [padding-bottom:0] [padding-left:0] [@media(width<=800px)]:flex [@media(width<=800px)]:absolute [@media(width<=800px)]:[top:30px] [@media(width<=800px)]:[left:10px] [@media(width<=640px)]:[min-width:44px] [@media(width<=640px)]:[min-height:44px] [@media(width>640px)]:[@media(width<=800px)]:[min-width:34px] [@media(width>640px)]:[@media(width<=800px)]:[min-height:34px] [&:hover]:[background:var(--soft)] [&:hover]:[color:var(--text)]"
           aria-label="بستن فهرست"
           onClick={() => setMobile(false)}
         >
@@ -187,11 +188,11 @@ export function PortalShell({ children }: { children: ReactNode }) {
               <p
                 id={`nav-${group.id}`}
                 data-ui="nav-caption"
-                className="mb-2 px-3 text-[length:var(--text-xs)] font-semibold text-[#66758a]"
+                className="mb-2 px-3 text-[length:var(--text-xs)] font-semibold text-[var(--muted)]"
               >
                 {group.label}
               </p>
-              <ul className="m-0 list-none border-s border-[#e9edf2] ps-1">
+              <ul className="m-0 list-none border-s border-[var(--line)] ps-1">
                 {group.links.map(({ href, label, icon: Icon }) => {
                   const active = isCurrentPage(pathname, href);
                   return (
@@ -207,7 +208,7 @@ export function PortalShell({ children }: { children: ReactNode }) {
                           <span
                             data-ui="nav-count"
                             aria-label={`${count} سفارش فعال`}
-                            className="ms-auto min-w-5 rounded-md bg-[#f0f3f7] px-1 text-center text-[length:var(--text-xs)] text-[#66758a]"
+                            className="ms-auto min-w-5 rounded-md bg-[var(--soft)] px-1 text-center text-[length:var(--text-xs)] text-[var(--muted)]"
                           >
                             {count.toLocaleString('fa-IR')}
                           </span>
@@ -223,7 +224,7 @@ export function PortalShell({ children }: { children: ReactNode }) {
         <div data-ui="sidebar-bottom" className="mt-auto [padding-top:34px]">
           <div
             data-ui="help-card"
-            className="[border-top-width:1px] [border-top-style:solid] [border-top-color:#edf1f3] [border-right-width:1px] [border-right-style:solid] [border-right-color:#edf1f3] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:#edf1f3] [border-left-width:1px] [border-left-style:solid] [border-left-color:#edf1f3] [border-radius:11px] [background:linear-gradient(135deg,_#fbfdfc,_#f7faf9)] [padding-top:16px] [padding-right:14px] [padding-bottom:16px] [padding-left:14px] [margin-bottom:24px] [@media(width<=1250px)]:[padding-top:13px] [@media(width<=1250px)]:[padding-right:11px] [@media(width<=1250px)]:[padding-bottom:13px] [@media(width<=1250px)]:[padding-left:11px] [&_strong]:[font-size:var(--text-sm)] [&_p]:[font-size:var(--text-xs)] [&_p]:[color:#66758a] [&_p]:[margin-top:7px] [&_p]:[margin-right:0] [&_p]:[margin-bottom:12px] [&_p]:[margin-left:0] [&_p]:[line-height:1.9] [&_a]:flex [&_a]:items-center [&_a]:justify-between [&_a]:[font-size:var(--text-xs)] [&_a]:[color:#66758a] [&_a]:font-semibold"
+            className="[border-top-width:1px] [border-top-style:solid] [border-top-color:var(--line)] [border-right-width:1px] [border-right-style:solid] [border-right-color:var(--line)] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:var(--line)] [border-left-width:1px] [border-left-style:solid] [border-left-color:var(--line)] [border-radius:11px] [background:linear-gradient(120deg,_var(--surface),_var(--tint))] [padding-top:16px] [padding-right:14px] [padding-bottom:16px] [padding-left:14px] [margin-bottom:24px] [@media(width<=1250px)]:[padding-top:13px] [@media(width<=1250px)]:[padding-right:11px] [@media(width<=1250px)]:[padding-bottom:13px] [@media(width<=1250px)]:[padding-left:11px] [&_strong]:[font-size:var(--text-sm)] [&_p]:[font-size:var(--text-xs)] [&_p]:[color:var(--muted)] [&_p]:[margin-top:7px] [&_p]:[margin-right:0] [&_p]:[margin-bottom:12px] [&_p]:[margin-left:0] [&_p]:[line-height:1.9] [&_a]:flex [&_a]:items-center [&_a]:justify-between [&_a]:[font-size:var(--text-xs)] [&_a]:[color:var(--muted)] [&_a]:font-semibold"
           >
             <span data-ui="help-icon" className="block [color:var(--accent)] [margin-bottom:9px]">
               <ShieldCheck size={21} />
@@ -236,12 +237,12 @@ export function PortalShell({ children }: { children: ReactNode }) {
           </div>
           <button
             data-ui="sidebar-profile"
-            className="[width:calc(100%_+_36px)] [margin-right:-18px] [margin-left:-18px] flex items-center [gap:9px] [padding-top:17px] [padding-right:23px] [padding-bottom:17px] [padding-left:23px] [border-top-width:1px] [border-top-style:solid] [border-top-color:var(--line)] text-right [@media(width<=1250px)]:[width:calc(100%_+_26px)] [@media(width<=1250px)]:[margin-right:-13px] [@media(width<=1250px)]:[margin-left:-13px] [@media(width<=1250px)]:[padding-right:17px] [@media(width<=1250px)]:[padding-left:17px] [&_>_span:nth-child(2)]:flex [&_>_span:nth-child(2)]:flex-col [&_>_span:nth-child(2)]:[flex:1] [&_strong]:[font-size:var(--text-sm)] [&_small]:[font-size:var(--text-xs)] [&_small]:[color:#66758a] [&_small]:[margin-top:2px] [&_>_svg]:[color:#9aa5b2]"
+            className="[width:calc(100%_+_36px)] [margin-right:-18px] [margin-left:-18px] flex items-center [gap:9px] [padding-top:17px] [padding-right:23px] [padding-bottom:17px] [padding-left:23px] [border-top-width:1px] [border-top-style:solid] [border-top-color:var(--line)] text-right [@media(width<=1250px)]:[width:calc(100%_+_26px)] [@media(width<=1250px)]:[margin-right:-13px] [@media(width<=1250px)]:[margin-left:-13px] [@media(width<=1250px)]:[padding-right:17px] [@media(width<=1250px)]:[padding-left:17px] [&_>_span:nth-child(2)]:flex [&_>_span:nth-child(2)]:flex-col [&_>_span:nth-child(2)]:[flex:1] [&_strong]:[font-size:var(--text-sm)] [&_small]:[font-size:var(--text-xs)] [&_small]:[color:var(--muted)] [&_small]:[margin-top:2px] [&_>_svg]:[color:var(--muted)]"
             onClick={() => setLogout(true)}
           >
             <span
               data-ui="avatar"
-              className="inline-grid place-items-center shrink-0 [width:35px] [height:35px] [border-radius:50%] [font-size:var(--text-base)] font-semibold [color:#437169] [background:#e6efec] [border-top-width:3px] [border-top-style:solid] [border-top-color:white] [border-right-width:3px] [border-right-style:solid] [border-right-color:white] [border-bottom-width:3px] [border-bottom-style:solid] [border-bottom-color:white] [border-left-width:3px] [border-left-style:solid] [border-left-color:white] [box-shadow:0_0_0_1px_#e7eeeb] [&[data-ui~='small']]:[width:31px] [&[data-ui~='small']]:[height:31px] [&[data-ui~='small']]:[font-size:var(--text-sm)] [&[data-ui~='large']]:[width:56px] [&[data-ui~='large']]:[height:56px] [&[data-ui~='large']]:[font-size:25px]"
+              className="inline-grid place-items-center shrink-0 [width:35px] [height:35px] [border-radius:50%] [font-size:var(--text-base)] font-semibold [color:var(--accent-dark)] [background:var(--accent-soft)] [border-top-width:3px] [border-top-style:solid] [border-top-color:white] [border-right-width:3px] [border-right-style:solid] [border-right-color:white] [border-bottom-width:3px] [border-bottom-style:solid] [border-bottom-color:white] [border-left-width:3px] [border-left-style:solid] [border-left-color:white] [box-shadow:0_0_0_1px_#e7eeeb] [&[data-ui~='small']]:[width:31px] [&[data-ui~='small']]:[height:31px] [&[data-ui~='small']]:[font-size:var(--text-sm)] [&[data-ui~='large']]:[width:56px] [&[data-ui~='large']]:[height:56px] [&[data-ui~='large']]:[font-size:25px]"
             >
               {name.charAt(0)}
             </span>
@@ -259,22 +260,22 @@ export function PortalShell({ children }: { children: ReactNode }) {
       >
         <header
           data-ui="topbar"
-          className="[height:78px] [@media(width<=640px)]:flex-wrap [@media(width<=640px)]:[height:auto] [@media(width<=640px)]:[padding-top:10px] [@media(width<=640px)]:[padding-bottom:12px] [@media(width<=640px)]:[row-gap:8px] [background:#fff] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:#edf0f3] flex items-center justify-between [padding-top:0] [padding-right:34px] [padding-bottom:0] [padding-left:34px] [gap:24px] [@media(640px<width<=800px)]:[height:67px] [@media(width<=640px)]:[padding-right:16px] [@media(width<=640px)]:[padding-left:16px] [@media(width>640px)]:[@media(width<=1000px)]:[padding-right:20px] [@media(width>640px)]:[@media(width<=1000px)]:[padding-left:20px] [@media(width>1000px)]:[@media(width<=1250px)]:[padding-right:24px] [@media(width>1000px)]:[@media(width<=1250px)]:[padding-left:24px] [@media(width>1650px)]:[padding-right:44px] [@media(width>1650px)]:[padding-left:44px]"
+          className="[height:78px] [@media(width<=640px)]:flex-wrap [@media(width<=640px)]:[height:auto] [@media(width<=640px)]:[padding-top:10px] [@media(width<=640px)]:[padding-bottom:12px] [@media(width<=640px)]:[row-gap:8px] [background:var(--surface)] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:var(--line)] flex items-center justify-between [padding-top:0] [padding-right:34px] [padding-bottom:0] [padding-left:34px] [gap:24px] [@media(640px<width<=800px)]:[height:67px] [@media(width<=640px)]:[padding-right:16px] [@media(width<=640px)]:[padding-left:16px] [@media(width>640px)]:[@media(width<=1000px)]:[padding-right:20px] [@media(width>640px)]:[@media(width<=1000px)]:[padding-left:20px] [@media(width>1000px)]:[@media(width<=1250px)]:[padding-right:24px] [@media(width>1000px)]:[@media(width<=1250px)]:[padding-left:24px] [@media(width>1650px)]:[padding-right:44px] [@media(width>1650px)]:[padding-left:44px]"
         >
           <div
             data-ui="breadcrumb"
-            className="flex shrink-0 items-center [gap:14px] [font-size:var(--text-sm)] [color:#66758a] [@media(width<=800px)]:[gap:11px] [&_strong]:font-medium [&_strong]:[color:#566273]"
+            className="flex shrink-0 items-center [gap:14px] [font-size:var(--text-sm)] [color:var(--muted)] [@media(width<=800px)]:[gap:11px] [&_strong]:font-medium [&_strong]:[color:var(--subtle)]"
           >
             <button
               data-ui="icon-button mobile-menu"
-              className="hidden items-center justify-center [width:30px] [height:30px] [border-radius:7px] [color:#8d99a7] [padding-top:0] [padding-right:0] [padding-bottom:0] [padding-left:0] [@media(width<=800px)]:flex [@media(width<=640px)]:[min-width:44px] [@media(width<=640px)]:[min-height:44px] [@media(width>640px)]:[@media(width<=800px)]:[min-width:34px] [@media(width>640px)]:[@media(width<=800px)]:[min-height:34px] [&:hover]:[background:#f3f6f7] [&:hover]:[color:var(--text)]"
+              className="hidden items-center justify-center [width:30px] [height:30px] [border-radius:7px] [color:var(--muted)] [padding-top:0] [padding-right:0] [padding-bottom:0] [padding-left:0] [@media(width<=800px)]:flex [@media(width<=640px)]:[min-width:44px] [@media(width<=640px)]:[min-height:44px] [@media(width>640px)]:[@media(width<=800px)]:[min-width:34px] [@media(width>640px)]:[@media(width<=800px)]:[min-height:34px] [&:hover]:[background:var(--soft)] [&:hover]:[color:var(--text)]"
               aria-label="باز کردن فهرست"
               onClick={() => setMobile(true)}
             >
               <Menu size={22} />
             </button>
             <span>پنل کاربری</span>
-            <span data-ui="breadcrumb-divider" className="[font-size:17px] [color:#d5dbe3]">
+            <span data-ui="breadcrumb-divider" className="[font-size:17px] [color:var(--muted)]">
               /
             </span>
             <strong>{title}</strong>
@@ -284,21 +285,22 @@ export function PortalShell({ children }: { children: ReactNode }) {
             data-ui="topbar-actions"
             className="flex shrink-0 items-center [gap:17px] [@media(width<=640px)]:[gap:10px] [@media(width>640px)]:[@media(width<=1000px)]:[gap:11px] [@media(width<=640px)]:[&_>_[data-ui~='icon-button']]:hidden"
           >
+            <AppearancePicker />
             <span
               data-ui="topbar-divider"
-              className="[height:20px] [border-left-width:1px] [border-left-style:solid] [border-left-color:#e9edf2] [@media(width<=640px)]:hidden"
+              className="[height:20px] [border-left-width:1px] [border-left-style:solid] [border-left-color:var(--line)] [@media(width<=640px)]:hidden"
             />
             <Link
               href="/settings"
               data-ui="icon-button"
-              className="inline-flex items-center justify-center [width:30px] [height:30px] [border-radius:7px] [color:#8d99a7] [padding-top:0] [padding-right:0] [padding-bottom:0] [padding-left:0] [@media(width<=640px)]:[min-width:44px] [@media(width<=640px)]:[min-height:44px] [@media(width>640px)]:[@media(width<=800px)]:[min-width:34px] [@media(width>640px)]:[@media(width<=800px)]:[min-height:34px] [&:hover]:[background:#f3f6f7] [&:hover]:[color:var(--text)]"
+              className="inline-flex items-center justify-center [width:30px] [height:30px] [border-radius:7px] [color:var(--muted)] [padding-top:0] [padding-right:0] [padding-bottom:0] [padding-left:0] [@media(width<=640px)]:[min-width:44px] [@media(width<=640px)]:[min-height:44px] [@media(width>640px)]:[@media(width<=800px)]:[min-width:34px] [@media(width>640px)]:[@media(width<=800px)]:[min-height:34px] [&:hover]:[background:var(--soft)] [&:hover]:[color:var(--text)]"
               aria-label="راهنمای حساب"
             >
               <CircleHelp size={19} />
             </Link>
             <span
               data-ui="avatar small"
-              className="inline-grid place-items-center shrink-0 [width:35px] [height:35px] [border-radius:50%] [font-size:var(--text-base)] font-semibold [color:#437169] [background:#e6efec] [border-top-width:3px] [border-top-style:solid] [border-top-color:white] [border-right-width:3px] [border-right-style:solid] [border-right-color:white] [border-bottom-width:3px] [border-bottom-style:solid] [border-bottom-color:white] [border-left-width:3px] [border-left-style:solid] [border-left-color:white] [box-shadow:0_0_0_1px_#e7eeeb] [&[data-ui~='small']]:[width:31px] [&[data-ui~='small']]:[height:31px] [&[data-ui~='small']]:[font-size:var(--text-sm)] [&[data-ui~='large']]:[width:56px] [&[data-ui~='large']]:[height:56px] [&[data-ui~='large']]:[font-size:25px]"
+              className="inline-grid place-items-center shrink-0 [width:35px] [height:35px] [border-radius:50%] [font-size:var(--text-base)] font-semibold [color:var(--accent-dark)] [background:var(--accent-soft)] [border-top-width:3px] [border-top-style:solid] [border-top-color:white] [border-right-width:3px] [border-right-style:solid] [border-right-color:white] [border-bottom-width:3px] [border-bottom-style:solid] [border-bottom-color:white] [border-left-width:3px] [border-left-style:solid] [border-left-color:white] [box-shadow:0_0_0_1px_#e7eeeb] [&[data-ui~='small']]:[width:31px] [&[data-ui~='small']]:[height:31px] [&[data-ui~='small']]:[font-size:var(--text-sm)] [&[data-ui~='large']]:[width:56px] [&[data-ui~='large']]:[height:56px] [&[data-ui~='large']]:[font-size:25px]"
               title={name}
             >
               {name.charAt(0)}
@@ -308,7 +310,7 @@ export function PortalShell({ children }: { children: ReactNode }) {
         {demo && (
           <div
             data-ui="demo-banner"
-            className="[min-height:37px] flex items-center justify-between [gap:12px] [padding-top:6px] [padding-right:34px] [padding-bottom:6px] [padding-left:34px] [background:#edf6f2] [color:#536f63] [font-size:var(--text-xs)] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:#e1eee7] [@media(width<=800px)]:[padding-top:7px] [@media(width<=800px)]:[padding-bottom:7px] [@media(width<=640px)]:[padding-right:16px] [@media(width<=640px)]:[padding-left:16px] [@media(width>640px)]:[@media(width<=800px)]:[padding-right:20px] [@media(width>640px)]:[@media(width<=800px)]:[padding-left:20px] [@media(width>800px)]:[@media(width<=1250px)]:[padding-right:24px] [@media(width>800px)]:[@media(width<=1250px)]:[padding-left:24px] [&_>_span]:flex [&_>_span]:items-center [&_>_span]:[gap:6px] [&_a]:flex [&_a]:items-center [&_a]:[gap:6px] [@media(width<=800px)]:[&_>_a]:hidden"
+            className="[min-height:37px] flex items-center justify-between [gap:12px] [padding-top:6px] [padding-right:34px] [padding-bottom:6px] [padding-left:34px] [background:var(--accent-soft)] [color:var(--subtle)] [font-size:var(--text-xs)] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:var(--line)] [@media(width<=800px)]:[padding-top:7px] [@media(width<=800px)]:[padding-bottom:7px] [@media(width<=640px)]:[padding-right:16px] [@media(width<=640px)]:[padding-left:16px] [@media(width>640px)]:[@media(width<=800px)]:[padding-right:20px] [@media(width>640px)]:[@media(width<=800px)]:[padding-left:20px] [@media(width>800px)]:[@media(width<=1250px)]:[padding-right:24px] [@media(width>800px)]:[@media(width<=1250px)]:[padding-left:24px] [&_>_span]:flex [&_>_span]:items-center [&_>_span]:[gap:6px] [&_a]:flex [&_a]:items-center [&_a]:[gap:6px] [@media(width<=800px)]:[&_>_a]:hidden"
           >
             <span>
               <span
@@ -330,7 +332,7 @@ export function PortalShell({ children }: { children: ReactNode }) {
           {children}
           <footer
             data-ui="footer"
-            className="flex items-center justify-between [padding-top:26px] [padding-right:2px] [padding-bottom:26px] [padding-left:2px] [font-size:var(--text-xs)] [color:#66758a] [gap:15px] [@media(width<=640px)]:[padding-top:23px] [@media(width<=640px)]:[padding-bottom:23px] [@media(width<=640px)]:[gap:9px] [@media(width<=640px)]:flex-wrap [&_>_span:last-child]:flex [&_>_span:last-child]:items-center [&_>_span:last-child]:[gap:5px] [@media(width<=640px)]:[&_svg]:[width:11px] [@media(width<=640px)]:[&_svg]:[height:11px]"
+            className="flex items-center justify-between [padding-top:26px] [padding-right:2px] [padding-bottom:26px] [padding-left:2px] [font-size:var(--text-xs)] [color:var(--muted)] [gap:15px] [@media(width<=640px)]:[padding-top:23px] [@media(width<=640px)]:[padding-bottom:23px] [@media(width<=640px)]:[gap:9px] [@media(width<=640px)]:flex-wrap [&_>_span:last-child]:flex [&_>_span:last-child]:items-center [&_>_span:last-child]:[gap:5px] [@media(width<=640px)]:[&_svg]:[width:11px] [@media(width<=640px)]:[&_svg]:[height:11px]"
           >
             <span>پارس کریپتو اکسچنج · فضای معاملات شما</span>
             <span>
@@ -352,14 +354,14 @@ export function PortalShell({ children }: { children: ReactNode }) {
         >
           <button
             data-ui="button secondary"
-            className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--accent)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--accent-dark)] [&[data-ui~='secondary']]:[background:#fff] [&[data-ui~='secondary']]:[border-top-color:#e4e9ef] [&[data-ui~='secondary']]:[border-right-color:#e4e9ef] [&[data-ui~='secondary']]:[border-bottom-color:#e4e9ef] [&[data-ui~='secondary']]:[border-left-color:#e4e9ef] [&[data-ui~='secondary']]:[color:#657183] [&[data-ui~='secondary']:hover]:[background:#f6f8fa] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
+            className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--action)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--action-hover)] [&[data-ui~='secondary']]:[background:var(--surface)] [&[data-ui~='secondary']]:[border-top-color:var(--line)] [&[data-ui~='secondary']]:[border-right-color:var(--line)] [&[data-ui~='secondary']]:[border-bottom-color:var(--line)] [&[data-ui~='secondary']]:[border-left-color:var(--line)] [&[data-ui~='secondary']]:[color:var(--subtle)] [&[data-ui~='secondary']:hover]:[background:var(--soft)] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
             onClick={() => setLogout(false)}
           >
             انصراف
           </button>
           <button
             data-ui="button danger"
-            className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--accent)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--accent-dark)] [&[data-ui~='secondary']]:[background:#fff] [&[data-ui~='secondary']]:[border-top-color:#e4e9ef] [&[data-ui~='secondary']]:[border-right-color:#e4e9ef] [&[data-ui~='secondary']]:[border-bottom-color:#e4e9ef] [&[data-ui~='secondary']]:[border-left-color:#e4e9ef] [&[data-ui~='secondary']]:[color:#657183] [&[data-ui~='secondary']:hover]:[background:#f6f8fa] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
+            className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--action)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--action-hover)] [&[data-ui~='secondary']]:[background:var(--surface)] [&[data-ui~='secondary']]:[border-top-color:var(--line)] [&[data-ui~='secondary']]:[border-right-color:var(--line)] [&[data-ui~='secondary']]:[border-bottom-color:var(--line)] [&[data-ui~='secondary']]:[border-left-color:var(--line)] [&[data-ui~='secondary']]:[color:var(--subtle)] [&[data-ui~='secondary']:hover]:[background:var(--soft)] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
             disabled={busy}
             onClick={async () => {
               setBusy(true);

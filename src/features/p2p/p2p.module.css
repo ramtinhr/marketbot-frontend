@@ -4,9 +4,9 @@
   overflow-x: auto;
   padding: 6px;
   margin-bottom: 24px;
-  border: 1px solid #e4e9ef;
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
 }
 .navigation button {
   flex: 1;
@@ -18,7 +18,7 @@
   font-weight: 600;
 }
 .navigation button[aria-pressed='true'] {
-  background: #e7f7f2;
+  background: var(--accent-soft);
   color: var(--accent-dark);
 }
 .guide {
@@ -28,7 +28,7 @@
   padding: 20px;
   margin-bottom: 24px;
   border-radius: 12px;
-  background: #eff9f6;
+  background: var(--accent-soft);
   color: var(--accent-dark);
 }
 .guide p {
@@ -42,7 +42,7 @@
   flex-wrap: wrap;
   gap: 16px;
   padding: 0 24px 24px;
-  border-bottom: 1px solid #edf0f3;
+  border-bottom: 1px solid var(--line);
 }
 .filters > :first-child {
   flex: 1;
@@ -71,9 +71,9 @@
   flex-direction: column;
   gap: 18px;
   padding: 20px;
-  border: 1px solid #e4e9ef;
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: #fff;
+  background: var(--surface);
 }
 .offerTop {
   display: flex;
@@ -83,8 +83,8 @@
   flex-wrap: wrap;
 }
 .available {
-  color: #08755e;
-  background: #e9f8f2;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
   font-size: 11px;
   border-radius: 20px;
   padding: 5px 10px;
@@ -107,16 +107,16 @@
   font-weight: 600;
 }
 .primary {
-  background: var(--accent);
+  background: var(--action);
   color: #fff;
 }
 .primary:hover {
-  background: var(--accent-dark);
+  background: var(--action-hover);
 }
 .secondary {
-  border: 1px solid #e4e9ef;
-  color: #566273;
-  background: white;
+  border: 1px solid var(--line);
+  color: var(--subtle);
+  background: var(--surface);
 }
 .primary:disabled,
 .secondary:disabled {

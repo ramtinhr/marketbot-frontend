@@ -138,11 +138,11 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
       </div>
       <div
         data-ui="trading-market-header"
-        className="flex items-center [gap:30px] [background:white] [border-top-width:1px] [border-top-style:solid] [border-top-color:#e9edf2] [border-right-width:1px] [border-right-style:solid] [border-right-color:#e9edf2] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:#e9edf2] [border-left-width:1px] [border-left-style:solid] [border-left-color:#e9edf2] [border-radius:12px] [padding-top:18px] [padding-right:22px] [padding-bottom:18px] [padding-left:22px] [margin-bottom:20px] flex-wrap [@media(width<=640px)]:[gap:16px] [@media(width<=640px)]:[padding-top:17px] [@media(width<=640px)]:[padding-right:17px] [@media(width<=640px)]:[padding-bottom:17px] [@media(width<=640px)]:[padding-left:17px] [@media(width<=640px)]:justify-between [@media(width>640px)]:[@media(width<=1000px)]:[gap:15px] [@media(width>1000px)]:[@media(width<=1250px)]:[gap:20px]"
+        className="flex items-center [gap:30px] [background:var(--surface)] [border-top-width:1px] [border-top-style:solid] [border-top-color:var(--line)] [border-right-width:1px] [border-right-style:solid] [border-right-color:var(--line)] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:var(--line)] [border-left-width:1px] [border-left-style:solid] [border-left-color:var(--line)] [border-radius:12px] [padding-top:18px] [padding-right:22px] [padding-bottom:18px] [padding-left:22px] [margin-bottom:20px] flex-wrap [@media(width<=640px)]:[gap:16px] [@media(width<=640px)]:[padding-top:17px] [@media(width<=640px)]:[padding-right:17px] [@media(width<=640px)]:[padding-bottom:17px] [@media(width<=640px)]:[padding-left:17px] [@media(width<=640px)]:justify-between [@media(width>640px)]:[@media(width<=1000px)]:[gap:15px] [@media(width>1000px)]:[@media(width<=1250px)]:[gap:20px]"
       >
         <div
           data-ui="pair-selector"
-          className="flex items-center [gap:16px] [@media(width<=640px)]:[width:100%] [@media(width<=640px)]:justify-between [&_select]:[font-size:var(--text-xs)] [&_select]:[direction:ltr] [&_select]:[border-top-width:0] [&_select]:[border-top-style:none] [&_select]:[border-top-color:currentColor] [&_select]:[border-right-width:0] [&_select]:[border-right-style:none] [&_select]:[border-right-color:currentColor] [&_select]:[border-bottom-width:0] [&_select]:[border-bottom-style:none] [&_select]:[border-bottom-color:currentColor] [&_select]:[border-left-width:0] [&_select]:[border-left-style:none] [&_select]:[border-left-color:currentColor] [&_select]:[padding-top:0] [&_select]:[padding-right:0] [&_select]:[padding-bottom:0] [&_select]:[padding-left:0] [&_select]:[color:#8794a4] [@media(width<=640px)]:[&_[data-ui~='pair-divider']]:hidden"
+          className="flex items-center [gap:16px] [@media(width<=640px)]:[width:100%] [@media(width<=640px)]:justify-between [&_select]:[font-size:var(--text-xs)] [&_select]:[direction:ltr] [&_select]:[border-top-width:0] [&_select]:[border-top-style:none] [&_select]:[border-top-color:currentColor] [&_select]:[border-right-width:0] [&_select]:[border-right-style:none] [&_select]:[border-right-color:currentColor] [&_select]:[border-bottom-width:0] [&_select]:[border-bottom-style:none] [&_select]:[border-bottom-color:currentColor] [&_select]:[border-left-width:0] [&_select]:[border-left-style:none] [&_select]:[border-left-color:currentColor] [&_select]:[padding-top:0] [&_select]:[padding-right:0] [&_select]:[padding-bottom:0] [&_select]:[padding-left:0] [&_select]:[color:var(--muted)] [@media(width<=640px)]:[&_[data-ui~='pair-divider']]:hidden"
         >
           <AssetLabel asset={base} />
           <span
@@ -163,28 +163,28 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
         </div>
         <div
           data-ui="market-stat primary-stat"
-          className="flex flex-row [gap:10px] items-center ml-auto [@media(width<=640px)]:[margin-left:0] [@media(width<=640px)]:[width:100%] [@media(width<=640px)]:[margin-top:0] [@media(width<=640px)]:[margin-right:0] [@media(width<=640px)]:[margin-bottom:0] [@media(width<=640px)]:[border-bottom-width:1px] [@media(width<=640px)]:[border-bottom-style:solid] [@media(width<=640px)]:[border-bottom-color:var(--line)] [@media(width<=640px)]:[padding-bottom:15px] [@media(width<=640px)]:justify-between [&_>_span]:[font-size:var(--text-xs)] [&_>_span]:[color:#66758a] [&_>_strong]:[font-size:22px] [&_>_strong]:font-semibold [&_[data-ui~='money']_small]:[font-size:var(--text-xs)]"
+          className="flex flex-row [gap:10px] items-center ml-auto [@media(width<=640px)]:[margin-left:0] [@media(width<=640px)]:[width:100%] [@media(width<=640px)]:[margin-top:0] [@media(width<=640px)]:[margin-right:0] [@media(width<=640px)]:[margin-bottom:0] [@media(width<=640px)]:[border-bottom-width:1px] [@media(width<=640px)]:[border-bottom-style:solid] [@media(width<=640px)]:[border-bottom-color:var(--line)] [@media(width<=640px)]:[padding-bottom:15px] [@media(width<=640px)]:justify-between [&_>_span]:[font-size:var(--text-xs)] [&_>_span]:[color:var(--muted)] [&_>_strong]:[font-size:22px] [&_>_strong]:font-semibold [&_[data-ui~='money']_small]:[font-size:var(--text-xs)]"
         >
           <strong>{summary ? <Money value={summary.close} decimals={digits} /> : '—'}</strong>
           {summary && <Change value={summary.change_pct} />}
         </div>
         <div
           data-ui="market-stat"
-          className="flex flex-col [gap:5px] [&_>_span]:[font-size:var(--text-xs)] [&_>_span]:[color:#66758a] [&_>_strong]:[font-size:var(--text-sm)] [&_>_strong]:font-semibold"
+          className="flex flex-col [gap:5px] [&_>_span]:[font-size:var(--text-xs)] [&_>_span]:[color:var(--muted)] [&_>_strong]:[font-size:var(--text-sm)] [&_>_strong]:font-semibold"
         >
           <span>بالاترین ۲۴ ساعت</span>
           <strong>{summary ? number(summary.high, digits) : '—'}</strong>
         </div>
         <div
           data-ui="market-stat"
-          className="flex flex-col [gap:5px] [&_>_span]:[font-size:var(--text-xs)] [&_>_span]:[color:#66758a] [&_>_strong]:[font-size:var(--text-sm)] [&_>_strong]:font-semibold"
+          className="flex flex-col [gap:5px] [&_>_span]:[font-size:var(--text-xs)] [&_>_span]:[color:var(--muted)] [&_>_strong]:[font-size:var(--text-sm)] [&_>_strong]:font-semibold"
         >
           <span>پایین‌ترین ۲۴ ساعت</span>
           <strong>{summary ? number(summary.low, digits) : '—'}</strong>
         </div>
         <div
           data-ui="market-stat"
-          className="flex flex-col [gap:5px] [&_>_span]:[font-size:var(--text-xs)] [&_>_span]:[color:#66758a] [&_>_strong]:[font-size:var(--text-sm)] [&_>_strong]:font-semibold"
+          className="flex flex-col [gap:5px] [&_>_span]:[font-size:var(--text-xs)] [&_>_span]:[color:var(--muted)] [&_>_strong]:[font-size:var(--text-sm)] [&_>_strong]:font-semibold"
         >
           <span>حجم ۲۴ ساعت ({base})</span>
           <strong>{summary ? number(summary.volume, 2) : '—'}</strong>
@@ -208,7 +208,7 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
               action={
                 <span
                   data-ui="subtle-badge"
-                  className="[font-size:var(--text-xs)] [color:#9ba5b2] [padding-top:4px] [padding-right:7px] [padding-bottom:4px] [padding-left:7px] [background:#f6f8fa] [border-radius:5px] [direction:ltr]"
+                  className="[font-size:var(--text-xs)] [color:var(--muted)] [padding-top:4px] [padding-right:7px] [padding-bottom:4px] [padding-left:7px] [background:var(--soft)] [border-radius:5px] [direction:ltr]"
                 >
                   {symbol.replace('_', ' / ')}
                 </span>
@@ -245,7 +245,7 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
           )}
           <div
             data-ui="book-columns"
-            className="flex justify-between [font-size:var(--text-xs)] [color:#66758a] [padding-top:0] [padding-right:17px] [padding-bottom:12px] [padding-left:17px]"
+            className="flex justify-between [font-size:var(--text-xs)] [color:var(--muted)] [padding-top:0] [padding-right:17px] [padding-bottom:12px] [padding-left:17px]"
           >
             <span>قیمت (تومان)</span>
             <span>مقدار ({base})</span>
@@ -259,7 +259,7 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
           >
             <div
               data-ui="book-levels sell"
-              className="flex flex-col [gap:1px] [padding-right:8px] [padding-left:8px] [&_>_button]:flex [&_>_button]:justify-between [&_>_button]:[gap:10px] [&_>_button]:[font-size:var(--text-xs)] [&_>_button]:[padding-top:6px] [&_>_button]:[padding-right:9px] [&_>_button]:[padding-bottom:6px] [&_>_button]:[padding-left:9px] [&_>_button]:[background-position:left] [&_>_button]:[background-repeat:no-repeat] [&_>_button]:[border-radius:2px] [&[data-ui~='sell']_>_button]:[background-image:linear-gradient(#fdf1f2,_#fdf1f2)] [&[data-ui~='buy']_>_button]:[background-image:linear-gradient(#edf9f4,_#edf9f4)] [&[data-ui~='sell']_>_button_>_bdi:first-child]:[color:#b6495e] [&[data-ui~='buy']_>_button_>_bdi:first-child]:[color:#087d64] [&_>_button_>_bdi:last-child]:[color:#67768a]"
+              className="flex flex-col [gap:1px] [padding-right:8px] [padding-left:8px] [&_>_button]:flex [&_>_button]:justify-between [&_>_button]:[gap:10px] [&_>_button]:[font-size:var(--text-xs)] [&_>_button]:[padding-top:6px] [&_>_button]:[padding-right:9px] [&_>_button]:[padding-bottom:6px] [&_>_button]:[padding-left:9px] [&_>_button]:[background-position:left] [&_>_button]:[background-repeat:no-repeat] [&_>_button]:[border-radius:2px] [&[data-ui~='sell']_>_button]:[background-image:linear-gradient(var(--negative-soft),_var(--negative-soft))] [&[data-ui~='buy']_>_button]:[background-image:linear-gradient(var(--positive-soft),_var(--positive-soft))] [&[data-ui~='sell']_>_button_>_bdi:first-child]:[color:var(--negative)] [&[data-ui~='buy']_>_button_>_bdi:first-child]:[color:var(--positive)] [&_>_button_>_bdi:last-child]:[color:var(--muted)]"
             >
               {asks.reverse().map((l, i) => (
                 <button
@@ -298,7 +298,7 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
             </div>
             <div
               data-ui="book-levels buy"
-              className="flex flex-col [gap:1px] [padding-right:8px] [padding-left:8px] [&_>_button]:flex [&_>_button]:justify-between [&_>_button]:[gap:10px] [&_>_button]:[font-size:var(--text-xs)] [&_>_button]:[padding-top:6px] [&_>_button]:[padding-right:9px] [&_>_button]:[padding-bottom:6px] [&_>_button]:[padding-left:9px] [&_>_button]:[background-position:left] [&_>_button]:[background-repeat:no-repeat] [&_>_button]:[border-radius:2px] [&[data-ui~='sell']_>_button]:[background-image:linear-gradient(#fdf1f2,_#fdf1f2)] [&[data-ui~='buy']_>_button]:[background-image:linear-gradient(#edf9f4,_#edf9f4)] [&[data-ui~='sell']_>_button_>_bdi:first-child]:[color:#b6495e] [&[data-ui~='buy']_>_button_>_bdi:first-child]:[color:#087d64] [&_>_button_>_bdi:last-child]:[color:#67768a]"
+              className="flex flex-col [gap:1px] [padding-right:8px] [padding-left:8px] [&_>_button]:flex [&_>_button]:justify-between [&_>_button]:[gap:10px] [&_>_button]:[font-size:var(--text-xs)] [&_>_button]:[padding-top:6px] [&_>_button]:[padding-right:9px] [&_>_button]:[padding-bottom:6px] [&_>_button]:[padding-left:9px] [&_>_button]:[background-position:left] [&_>_button]:[background-repeat:no-repeat] [&_>_button]:[border-radius:2px] [&[data-ui~='sell']_>_button]:[background-image:linear-gradient(var(--negative-soft),_var(--negative-soft))] [&[data-ui~='buy']_>_button]:[background-image:linear-gradient(var(--positive-soft),_var(--positive-soft))] [&[data-ui~='sell']_>_button_>_bdi:first-child]:[color:var(--negative)] [&[data-ui~='buy']_>_button_>_bdi:first-child]:[color:var(--positive)] [&_>_button_>_bdi:last-child]:[color:var(--muted)]"
             >
               {bids.map((l, i) => (
                 <button
@@ -327,7 +327,7 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
           {!pro && (
             <div
               data-ui="side-switch"
-              className="grid [grid-template-columns:1fr_1fr] [gap:4px] [background:#f5f7f9] [padding-top:4px] [padding-right:4px] [padding-bottom:4px] [padding-left:4px] [border-radius:8px] [&_button]:[font-size:var(--text-sm)] [&_button]:[padding-top:8px] [&_button]:[padding-right:4px] [&_button]:[padding-bottom:8px] [&_button]:[padding-left:4px] [&_button]:[color:#8c9aaa] [&_button]:[border-radius:6px] [&_[data-ui~='active'][data-ui~='buy']]:[background:#fff] [&_[data-ui~='active'][data-ui~='buy']]:[box-shadow:0_1px_5px_#15293d10] [&_[data-ui~='active'][data-ui~='buy']]:[color:var(--accent)] [&_[data-ui~='active'][data-ui~='sell']]:[background:#fff] [&_[data-ui~='active'][data-ui~='sell']]:[color:var(--red)] [&_[data-ui~='active'][data-ui~='sell']]:[box-shadow:0_1px_5px_#15293d10]"
+              className="grid [grid-template-columns:1fr_1fr] [gap:4px] [background:var(--soft)] [padding-top:4px] [padding-right:4px] [padding-bottom:4px] [padding-left:4px] [border-radius:8px] [&_button]:[font-size:var(--text-sm)] [&_button]:[padding-top:8px] [&_button]:[padding-right:4px] [&_button]:[padding-bottom:8px] [&_button]:[padding-left:4px] [&_button]:[color:var(--muted)] [&_button]:[border-radius:6px] [&_[data-ui~='active'][data-ui~='buy']]:[background:var(--surface)] [&_[data-ui~='active'][data-ui~='buy']]:[box-shadow:0_1px_5px_#15293d10] [&_[data-ui~='active'][data-ui~='buy']]:[color:var(--accent)] [&_[data-ui~='active'][data-ui~='sell']]:[background:var(--surface)] [&_[data-ui~='active'][data-ui~='sell']]:[color:var(--red)] [&_[data-ui~='active'][data-ui~='sell']]:[box-shadow:0_1px_5px_#15293d10]"
             >
               <button {...ui(side === 'buy' ? 'active buy' : '')} onClick={() => setSide('buy')}>
                 خرید {assetName(base)}
@@ -339,7 +339,7 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
           )}
           <div
             data-ui="tabs order-type-tabs"
-            className="flex [gap:20px] items-center [align-self:stretch] [margin-top:9px] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:var(--line)] justify-center [@media(width<=640px)]:[gap:30px] [@media(width<=640px)]:[max-width:100%] [@media(width<=640px)]:[overflow-x:auto] [&_>_button]:flex [&_>_button]:items-center [&_>_button]:justify-center [&_>_button]:[gap:6px] [&_>_button]:[border-bottom-width:2px] [&_>_button]:[border-bottom-style:solid] [&_>_button]:[border-bottom-color:transparent] [&_>_button]:[padding-top:12px] [&_>_button]:[padding-right:0] [&_>_button]:[padding-bottom:12px] [&_>_button]:[padding-left:0] [&_>_button]:[font-size:var(--text-sm)] [&_>_button]:[color:#93a0ae] [&_>_button]:whitespace-nowrap [&_>_button[data-ui~='active']]:[color:var(--accent)] [&_>_button[data-ui~='active']]:[border-bottom-color:var(--accent)] [&_>_button[data-ui~='active']]:font-semibold [@media(width<=640px)]:[&_>_button]:[padding-top:13px] [@media(width<=640px)]:[&_>_button]:[padding-bottom:13px] [&_button]:[font-size:var(--text-sm)]"
+            className="flex [gap:20px] items-center [align-self:stretch] [margin-top:9px] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:var(--line)] justify-center [@media(width<=640px)]:[gap:30px] [@media(width<=640px)]:[max-width:100%] [@media(width<=640px)]:[overflow-x:auto] [&_>_button]:flex [&_>_button]:items-center [&_>_button]:justify-center [&_>_button]:[gap:6px] [&_>_button]:[border-bottom-width:2px] [&_>_button]:[border-bottom-style:solid] [&_>_button]:[border-bottom-color:transparent] [&_>_button]:[padding-top:12px] [&_>_button]:[padding-right:0] [&_>_button]:[padding-bottom:12px] [&_>_button]:[padding-left:0] [&_>_button]:[font-size:var(--text-sm)] [&_>_button]:[color:var(--muted)] [&_>_button]:whitespace-nowrap [&_>_button[data-ui~='active']]:[color:var(--accent)] [&_>_button[data-ui~='active']]:[border-bottom-color:var(--accent)] [&_>_button[data-ui~='active']]:font-semibold [@media(width<=640px)]:[&_>_button]:[padding-top:13px] [@media(width<=640px)]:[&_>_button]:[padding-bottom:13px] [&_button]:[font-size:var(--text-sm)]"
           >
             {(['limit', 'market', 'auction'] as const).map((t) => (
               <button key={t} {...ui(type === t ? 'active' : '')} onClick={() => setType(t)}>
@@ -526,7 +526,7 @@ function Ticket({
         )}
         <div
           data-ui="available-row"
-          className="flex justify-between [gap:5px] [margin-top:21px] [margin-right:0] [margin-bottom:16px] [margin-left:0] [font-size:var(--text-xs)] [color:#66758a] [&_strong]:font-semibold [&_strong]:[color:#6f7f90] [&_small]:[font-size:var(--text-xs)] [&_small]:[color:#66758a]"
+          className="flex justify-between [gap:5px] [margin-top:21px] [margin-right:0] [margin-bottom:16px] [margin-left:0] [font-size:var(--text-xs)] [color:var(--muted)] [&_strong]:font-semibold [&_strong]:[color:var(--muted)] [&_small]:[font-size:var(--text-xs)] [&_small]:[color:var(--muted)]"
         >
           <span>موجودی قابل استفاده</span>
           <strong>
@@ -538,7 +538,7 @@ function Ticket({
           <Field label="قیمت واحد">
             <div
               data-ui="input-unit"
-              className="flex items-center [border-top-width:1px] [border-top-style:solid] [border-top-color:#e3e9ef] [border-right-width:1px] [border-right-style:solid] [border-right-color:#e3e9ef] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:#e3e9ef] [border-left-width:1px] [border-left-style:solid] [border-left-color:#e3e9ef] [border-radius:8px] overflow-hidden [&:focus-within]:[border-top-color:var(--accent)] [&:focus-within]:[border-right-color:var(--accent)] [&:focus-within]:[border-bottom-color:var(--accent)] [&:focus-within]:[border-left-color:var(--accent)] [&:focus-within]:[box-shadow:0_0_0_3px_#079a7c0c] [&_input]:[width:100%] [&_input]:min-w-0 [&_input]:[padding-top:10px] [&_input]:[padding-right:12px] [&_input]:[padding-bottom:10px] [&_input]:[padding-left:12px] [&_input]:[border-top-width:0] [&_input]:[border-top-style:none] [&_input]:[border-top-color:currentColor] [&_input]:[border-right-width:0] [&_input]:[border-right-style:none] [&_input]:[border-right-color:currentColor] [&_input]:[border-bottom-width:0] [&_input]:[border-bottom-style:none] [&_input]:[border-bottom-color:currentColor] [&_input]:[border-left-width:0] [&_input]:[border-left-style:none] [&_input]:[border-left-color:currentColor] [&_input]:[background:none] [&_input]:[order:2] [&_input]:[font-size:var(--text-sm)] [&_span]:[font-size:var(--text-xs)] [&_span]:[color:#66758a] [&_span]:[padding-right:11px] [&_span]:[order:1] [@media(width<=640px)]:[&_input]:[font-size:var(--text-base)]"
+              className="flex items-center [border-top-width:1px] [border-top-style:solid] [border-top-color:var(--line)] [border-right-width:1px] [border-right-style:solid] [border-right-color:var(--line)] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:var(--line)] [border-left-width:1px] [border-left-style:solid] [border-left-color:var(--line)] [border-radius:8px] overflow-hidden [&:focus-within]:[border-top-color:var(--accent)] [&:focus-within]:[border-right-color:var(--accent)] [&:focus-within]:[border-bottom-color:var(--accent)] [&:focus-within]:[border-left-color:var(--accent)] [&:focus-within]:[box-shadow:0_0_0_3px_#079a7c0c] [&_input]:[width:100%] [&_input]:min-w-0 [&_input]:[padding-top:10px] [&_input]:[padding-right:12px] [&_input]:[padding-bottom:10px] [&_input]:[padding-left:12px] [&_input]:[border-top-width:0] [&_input]:[border-top-style:none] [&_input]:[border-top-color:currentColor] [&_input]:[border-right-width:0] [&_input]:[border-right-style:none] [&_input]:[border-right-color:currentColor] [&_input]:[border-bottom-width:0] [&_input]:[border-bottom-style:none] [&_input]:[border-bottom-color:currentColor] [&_input]:[border-left-width:0] [&_input]:[border-left-style:none] [&_input]:[border-left-color:currentColor] [&_input]:[background:none] [&_input]:[order:2] [&_input]:[font-size:var(--text-sm)] [&_span]:[font-size:var(--text-xs)] [&_span]:[color:var(--muted)] [&_span]:[padding-right:11px] [&_span]:[order:1] [@media(width<=640px)]:[&_input]:[font-size:var(--text-base)]"
             >
               <input
                 dir="ltr"
@@ -561,7 +561,7 @@ function Ticket({
         ) : (
           <div
             data-ui="market-price-notice"
-            className="flex [gap:8px] items-center [padding-top:12px] [padding-right:12px] [padding-bottom:12px] [padding-left:12px] [background:#f6f9fb] [border-radius:8px] [font-size:var(--text-xs)] [color:#8e9cac] [margin-bottom:16px]"
+            className="flex [gap:8px] items-center [padding-top:12px] [padding-right:12px] [padding-bottom:12px] [padding-left:12px] [background:var(--soft)] [border-radius:8px] [font-size:var(--text-xs)] [color:var(--muted)] [margin-bottom:16px]"
           >
             <Info size={16} />
             سفارش با قیمت موجود در دفتر سفارش اجرا می‌شود.
@@ -570,7 +570,7 @@ function Ticket({
         <Field label="مقدار">
           <div
             data-ui="input-unit"
-            className="flex items-center [border-top-width:1px] [border-top-style:solid] [border-top-color:#e3e9ef] [border-right-width:1px] [border-right-style:solid] [border-right-color:#e3e9ef] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:#e3e9ef] [border-left-width:1px] [border-left-style:solid] [border-left-color:#e3e9ef] [border-radius:8px] overflow-hidden [&:focus-within]:[border-top-color:var(--accent)] [&:focus-within]:[border-right-color:var(--accent)] [&:focus-within]:[border-bottom-color:var(--accent)] [&:focus-within]:[border-left-color:var(--accent)] [&:focus-within]:[box-shadow:0_0_0_3px_#079a7c0c] [&_input]:[width:100%] [&_input]:min-w-0 [&_input]:[padding-top:10px] [&_input]:[padding-right:12px] [&_input]:[padding-bottom:10px] [&_input]:[padding-left:12px] [&_input]:[border-top-width:0] [&_input]:[border-top-style:none] [&_input]:[border-top-color:currentColor] [&_input]:[border-right-width:0] [&_input]:[border-right-style:none] [&_input]:[border-right-color:currentColor] [&_input]:[border-bottom-width:0] [&_input]:[border-bottom-style:none] [&_input]:[border-bottom-color:currentColor] [&_input]:[border-left-width:0] [&_input]:[border-left-style:none] [&_input]:[border-left-color:currentColor] [&_input]:[background:none] [&_input]:[order:2] [&_input]:[font-size:var(--text-sm)] [&_span]:[font-size:var(--text-xs)] [&_span]:[color:#66758a] [&_span]:[padding-right:11px] [&_span]:[order:1] [@media(width<=640px)]:[&_input]:[font-size:var(--text-base)]"
+            className="flex items-center [border-top-width:1px] [border-top-style:solid] [border-top-color:var(--line)] [border-right-width:1px] [border-right-style:solid] [border-right-color:var(--line)] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:var(--line)] [border-left-width:1px] [border-left-style:solid] [border-left-color:var(--line)] [border-radius:8px] overflow-hidden [&:focus-within]:[border-top-color:var(--accent)] [&:focus-within]:[border-right-color:var(--accent)] [&:focus-within]:[border-bottom-color:var(--accent)] [&:focus-within]:[border-left-color:var(--accent)] [&:focus-within]:[box-shadow:0_0_0_3px_#079a7c0c] [&_input]:[width:100%] [&_input]:min-w-0 [&_input]:[padding-top:10px] [&_input]:[padding-right:12px] [&_input]:[padding-bottom:10px] [&_input]:[padding-left:12px] [&_input]:[border-top-width:0] [&_input]:[border-top-style:none] [&_input]:[border-top-color:currentColor] [&_input]:[border-right-width:0] [&_input]:[border-right-style:none] [&_input]:[border-right-color:currentColor] [&_input]:[border-bottom-width:0] [&_input]:[border-bottom-style:none] [&_input]:[border-bottom-color:currentColor] [&_input]:[border-left-width:0] [&_input]:[border-left-style:none] [&_input]:[border-left-color:currentColor] [&_input]:[background:none] [&_input]:[order:2] [&_input]:[font-size:var(--text-sm)] [&_span]:[font-size:var(--text-xs)] [&_span]:[color:var(--muted)] [&_span]:[padding-right:11px] [&_span]:[order:1] [@media(width<=640px)]:[&_input]:[font-size:var(--text-base)]"
           >
             <input
               dir="ltr"
@@ -602,7 +602,7 @@ function Ticket({
         )}
         <div
           data-ui="amount-presets"
-          className="grid [grid-template-columns:repeat(4,_1fr)] [gap:5px] [margin-top:-6px] [margin-bottom:20px] [&_button]:[background:#f7f9fb] [&_button]:[color:#95a1b0] [&_button]:[font-size:var(--text-xs)] [&_button]:[border-radius:4px] [&_button]:[padding-top:4px] [&_button]:[padding-right:0] [&_button]:[padding-bottom:4px] [&_button]:[padding-left:0] [&_button:hover]:[color:var(--accent)] [&_button:hover]:[background:var(--accent-soft)]"
+          className="grid [grid-template-columns:repeat(4,_1fr)] [gap:5px] [margin-top:-6px] [margin-bottom:20px] [&_button]:[background:var(--soft)] [&_button]:[color:var(--muted)] [&_button]:[font-size:var(--text-xs)] [&_button]:[border-radius:4px] [&_button]:[padding-top:4px] [&_button]:[padding-right:0] [&_button]:[padding-bottom:4px] [&_button]:[padding-left:0] [&_button:hover]:[color:var(--accent)] [&_button:hover]:[background:var(--accent-soft)]"
         >
           {[25, 50, 75, 100].map((p) => (
             <button key={p} type="button" onClick={() => allocate(p)}>
@@ -621,7 +621,7 @@ function Ticket({
         )}
         <div
           data-ui="order-summary"
-          className="flex justify-between [gap:5px] [padding-top:17px] [border-top-width:1px] [border-top-style:solid] [border-top-color:var(--line)] [font-size:var(--text-xs)] [color:#8d9aa9] [&_[data-ui~='money']]:[font-size:var(--text-sm)] [&_[data-ui~='money']]:font-semibold [&_[data-ui~='money']]:[color:#596c7e] [&_small]:[font-size:var(--text-xs)]"
+          className="flex justify-between [gap:5px] [padding-top:17px] [border-top-width:1px] [border-top-style:solid] [border-top-color:var(--line)] [font-size:var(--text-xs)] [color:var(--muted)] [&_[data-ui~='money']]:[font-size:var(--text-sm)] [&_[data-ui~='money']]:font-semibold [&_[data-ui~='money']]:[color:var(--subtle)] [&_small]:[font-size:var(--text-xs)]"
         >
           <span>ارزش تقریبی سفارش</span>
           <strong>
@@ -630,14 +630,14 @@ function Ticket({
         </div>
         <p
           data-ui="order-disclaimer"
-          className="[font-size:var(--text-xs)] [color:#66758a] [margin-top:12px] [margin-right:0] [margin-bottom:20px] [margin-left:0] [line-height:1.9]"
+          className="[font-size:var(--text-xs)] [color:var(--muted)] [margin-top:12px] [margin-right:0] [margin-bottom:20px] [margin-left:0] [line-height:1.9]"
         >
           مبلغ نهایی بر اساس اجرای واقعی سفارش تعیین می‌شود.
         </p>
         {formError && (
           <p
             data-ui="inline-error"
-            className="[font-size:var(--text-xs)] [color:var(--error-text)] [background:#fff1f3] [padding-top:10px] [padding-right:12px] [padding-bottom:10px] [padding-left:12px] [border-radius:7px] [line-height:1.9] [&_[data-ui~='text-link']]:[color:var(--error-text)]"
+            className="[font-size:var(--text-xs)] [color:var(--error-text)] [background:var(--negative-soft)] [padding-top:10px] [padding-right:12px] [padding-bottom:10px] [padding-left:12px] [border-radius:7px] [line-height:1.9] [&_[data-ui~='text-link']]:[color:var(--error-text)]"
             role="alert"
           >
             {formError}
@@ -657,7 +657,7 @@ function Ticket({
         )}
         <Link
           data-ui="fund-wallet-link"
-          className="[font-size:var(--text-xs)] [color:#66758a] block text-center [margin-top:13px]"
+          className="[font-size:var(--text-xs)] [color:var(--muted)] block text-center [margin-top:13px]"
           href="/wallet?action=deposit"
         >
           افزایش موجودی کیف پول
@@ -671,7 +671,7 @@ function Ticket({
       >
         <div
           data-ui="review-list"
-          className="flex flex-col [&_>_div]:flex [&_>_div]:justify-between [&_>_div]:[gap:15px] [&_>_div]:[padding-top:15px] [&_>_div]:[padding-right:0] [&_>_div]:[padding-bottom:15px] [&_>_div]:[padding-left:0] [&_>_div]:[border-bottom-width:1px] [&_>_div]:[border-bottom-style:solid] [&_>_div]:[border-bottom-color:var(--line)] [&_>_div]:[font-size:var(--text-xs)] [&_>_div_>_span]:[color:#94a0ad] [&_strong]:[font-size:var(--text-xs)] [&_strong]:font-semibold"
+          className="flex flex-col [&_>_div]:flex [&_>_div]:justify-between [&_>_div]:[gap:15px] [&_>_div]:[padding-top:15px] [&_>_div]:[padding-right:0] [&_>_div]:[padding-bottom:15px] [&_>_div]:[padding-left:0] [&_>_div]:[border-bottom-width:1px] [&_>_div]:[border-bottom-style:solid] [&_>_div]:[border-bottom-color:var(--line)] [&_>_div]:[font-size:var(--text-xs)] [&_>_div_>_span]:[color:var(--muted)] [&_strong]:[font-size:var(--text-xs)] [&_strong]:font-semibold"
         >
           <div>
             <span>بازار</span>
@@ -703,7 +703,7 @@ function Ticket({
         {demo && (
           <p
             data-ui="demo-notice"
-            className="[background:#f5f8fa] [border-radius:7px] [padding-top:11px] [padding-right:11px] [padding-bottom:11px] [padding-left:11px] [font-size:var(--text-xs)] [color:#66758a] [margin-top:14px]"
+            className="[background:var(--soft)] [border-radius:7px] [padding-top:11px] [padding-right:11px] [padding-bottom:11px] [padding-left:11px] [font-size:var(--text-xs)] [color:var(--muted)] [margin-top:14px]"
           >
             این سفارش فقط در محیط نمایشی ثبت می‌شود.
           </p>
@@ -714,14 +714,14 @@ function Ticket({
         >
           <button
             data-ui="button secondary"
-            className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--accent)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--accent-dark)] [&[data-ui~='secondary']]:[background:#fff] [&[data-ui~='secondary']]:[border-top-color:#e4e9ef] [&[data-ui~='secondary']]:[border-right-color:#e4e9ef] [&[data-ui~='secondary']]:[border-bottom-color:#e4e9ef] [&[data-ui~='secondary']]:[border-left-color:#e4e9ef] [&[data-ui~='secondary']]:[color:#657183] [&[data-ui~='secondary']:hover]:[background:#f6f8fa] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
+            className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--action)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--action-hover)] [&[data-ui~='secondary']]:[background:var(--surface)] [&[data-ui~='secondary']]:[border-top-color:var(--line)] [&[data-ui~='secondary']]:[border-right-color:var(--line)] [&[data-ui~='secondary']]:[border-bottom-color:var(--line)] [&[data-ui~='secondary']]:[border-left-color:var(--line)] [&[data-ui~='secondary']]:[color:var(--subtle)] [&[data-ui~='secondary']:hover]:[background:var(--soft)] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
             onClick={() => setReview(false)}
           >
             ویرایش
           </button>
           <button
             data-ui="button primary"
-            className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--accent)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--accent-dark)] [&[data-ui~='secondary']]:[background:#fff] [&[data-ui~='secondary']]:[border-top-color:#e4e9ef] [&[data-ui~='secondary']]:[border-right-color:#e4e9ef] [&[data-ui~='secondary']]:[border-bottom-color:#e4e9ef] [&[data-ui~='secondary']]:[border-left-color:#e4e9ef] [&[data-ui~='secondary']]:[color:#657183] [&[data-ui~='secondary']:hover]:[background:#f6f8fa] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
+            className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--action)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--action-hover)] [&[data-ui~='secondary']]:[background:var(--surface)] [&[data-ui~='secondary']]:[border-top-color:var(--line)] [&[data-ui~='secondary']]:[border-right-color:var(--line)] [&[data-ui~='secondary']]:[border-bottom-color:var(--line)] [&[data-ui~='secondary']]:[border-left-color:var(--line)] [&[data-ui~='secondary']]:[color:var(--subtle)] [&[data-ui~='secondary']:hover]:[background:var(--soft)] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
             disabled={busy || disabled || !!unavailable}
             onClick={async () => {
               setBusy(true);

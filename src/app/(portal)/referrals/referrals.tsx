@@ -33,22 +33,22 @@ function ReferralCard({ referral }: { referral: Referral }) {
   }
 
   return (
-    <article className="min-w-0 overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-sm">
+    <article className="min-w-0 overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--surface)] shadow-sm">
       <div className="p-5 sm:p-7">
-        <h2 className="mb-4 text-sm font-bold text-slate-700">
+        <h2 className="mb-4 text-sm font-bold text-[var(--text)]">
           {label ?? (is_default ? 'کد دعوت اصلی' : 'کد دعوت')}
         </h2>
         <div className="grid items-center gap-3 rounded-2xl border border-dashed border-emerald-300 bg-[var(--accent-soft)] p-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:p-4">
           <code
             dir="ltr"
-            className="block min-w-0 cursor-text select-all text-center font-mono text-2xl font-bold tracking-wider break-all text-emerald-950 sm:text-start sm:text-3xl"
+            className="block min-w-0 cursor-text select-all text-center font-mono text-2xl font-bold tracking-wider break-all text-[var(--text)] sm:text-start sm:text-3xl"
           >
             {code}
           </code>
           <button
             type="button"
             onClick={() => void copyLink()}
-            className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--accent-dark)] px-4 py-2 text-sm font-bold whitespace-nowrap text-white transition-colors hover:bg-emerald-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+            className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--action)] px-4 py-2 text-sm font-bold whitespace-nowrap text-white transition-colors hover:bg-emerald-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
           >
             {copyStatus === 'copied' ? <Check size={17} aria-hidden /> : <Link2 size={17} aria-hidden />}
             {copyStatus === 'copied' ? 'لینک کپی شد' : 'کپی لینک دعوت'}
@@ -59,21 +59,21 @@ function ReferralCard({ referral }: { referral: Referral }) {
           {copyStatus === 'error' && 'کپی خودکار انجام نشد. می‌توانید کد دعوت را انتخاب و کپی کنید.'}
         </p>
       </div>
-      <div className="border-t border-slate-100 bg-slate-50/70 px-5 py-4 sm:px-7">
+      <div className="border-t border-[var(--line)] bg-[var(--soft)] px-5 py-4 sm:px-7">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm">
-          <p className="flex items-center gap-2 font-medium text-slate-600">
+          <p className="flex items-center gap-2 font-medium text-[var(--subtle)]">
             <Users size={16} className="text-[var(--accent-dark)]" aria-hidden />
             ثبت‌نام‌های تکمیل‌شده
           </p>
-          <p className="text-slate-600">
-            <strong className="font-bold text-slate-900">{number(completed_signups)}</strong>
+          <p className="text-[var(--subtle)]">
+            <strong className="font-bold text-[var(--text)]">{number(completed_signups)}</strong>
             {hasGoal && <> از {number(signup_goal)}</>}
           </p>
         </div>
         {hasGoal && (
           <progress
             aria-label="پیشرفت هدف ثبت‌نام"
-            className="mt-3 block h-1.5 w-full appearance-none overflow-hidden rounded-full bg-slate-200 [&::-moz-progress-bar]:rounded-full [&::-moz-progress-bar]:bg-[var(--accent)] [&::-webkit-progress-bar]:bg-slate-200 [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-[var(--accent)]"
+            className="mt-3 block h-1.5 w-full appearance-none overflow-hidden rounded-full bg-[var(--line)] [&::-moz-progress-bar]:rounded-full [&::-moz-progress-bar]:bg-[var(--accent)] [&::-webkit-progress-bar]:bg-[var(--line)] [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-[var(--accent)]"
             value={progress}
             max={signup_goal}
           />
@@ -111,26 +111,26 @@ export function Referrals() {
       </header>
 
       {query.isPending && (
-        <div role="status" className="rounded-3xl border border-slate-200 bg-white p-5 text-slate-600 sm:p-7">
+        <div role="status" className="rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-5 text-[var(--subtle)] sm:p-7">
           <p>در حال بارگیری کدهای دعوت…</p>
-          <div aria-hidden className="mt-4 h-16 rounded-2xl bg-slate-100 motion-safe:animate-pulse" />
+          <div aria-hidden className="mt-4 h-16 rounded-2xl bg-[var(--soft)] motion-safe:animate-pulse" />
         </div>
       )}
       {query.isError && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-100 bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-100 bg-[var(--surface)] p-5">
           <p role="alert" className="text-[var(--error-text)]">{errorText(query.error)}</p>
           <button
             type="button"
             onClick={() => void query.refetch()}
             disabled={query.isFetching}
-            className="min-h-11 cursor-pointer rounded-xl bg-[var(--accent-soft)] px-4 font-bold text-[var(--accent-dark)] hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 disabled:cursor-default disabled:opacity-60"
+            className="min-h-11 cursor-pointer rounded-xl bg-[var(--accent-soft)] px-4 font-bold text-[var(--accent-dark)] hover:bg-[var(--soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 disabled:cursor-default disabled:opacity-60"
           >
             تلاش دوباره
           </button>
         </div>
       )}
       {!query.isError && referrals?.length === 0 && (
-        <p className="rounded-3xl border border-slate-200 bg-white p-6 text-slate-600">
+        <p className="rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6 text-[var(--subtle)]">
           کد دعوتی برای این حساب پیدا نشد.
         </p>
       )}
