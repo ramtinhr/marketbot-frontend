@@ -1,0 +1,83 @@
+/* Shared by the public page, customer panel and portalled dialogs. */
+:root:has([data-design]) {
+  --surface: light-dark(#fff, #151f2c);
+  --page: light-dark(#f6f8fa, #0c131d);
+  --soft: light-dark(#f4f7fa, #1e2b3b);
+  --line: light-dark(#e4e9ef, #2a384a);
+  --text: light-dark(#1c2738, #eef4fb);
+  --muted: light-dark(#66758a, #a2b3c8);
+  --subtle: light-dark(#526175, #bac9da);
+  --accent: light-dark(#07866d, #46d9ba);
+  --accent-dark: light-dark(#066d58, #72e6cd);
+  --action: #067c65;
+  --action-hover: #05634f;
+  --accent-soft: color-mix(in srgb, var(--accent) 11%, var(--surface));
+  --tint: color-mix(in srgb, var(--accent) 4%, var(--surface));
+  --positive: light-dark(#08795e, #4ddab1);
+  --negative: light-dark(#b43e54, #ff899c);
+  --warning: light-dark(#926000, #ffca61);
+  --purple: light-dark(#7651bd, #c2a8ff);
+  --blue: light-dark(#3864bd, #8eb6ff);
+  --positive-soft: color-mix(in srgb, var(--positive) 10%, var(--surface));
+  --negative-soft: color-mix(in srgb, var(--negative) 10%, var(--surface));
+  --warning-soft: color-mix(in srgb, var(--warning) 12%, var(--surface));
+  --purple-soft: color-mix(in srgb, var(--purple) 12%, var(--surface));
+  --blue-soft: color-mix(in srgb, var(--blue) 12%, var(--surface));
+  --error-text: var(--negative);
+}
+:root:has([data-mode='dark']) {
+  color-scheme: dark;
+}
+:root:has([data-mode='system']) {
+  color-scheme: light dark;
+}
+:root:has([data-design='classic']) {
+  --page: light-dark(#f5f3ee, #101825);
+  --surface: light-dark(#fffefa, #192335);
+  --accent: light-dark(#8a6324, #e8ba72);
+  --accent-dark: light-dark(#73501c, #f4cf90);
+  --action: #815d25;
+  --action-hover: #624414;
+  --radius: 6px;
+}
+:root:has([data-design='aurora']) {
+  --page: light-dark(#f3f2fc, #101022);
+  --surface: light-dark(#fff, #1d1d35);
+  --soft: light-dark(#f5f3ff, #292944);
+  --line: light-dark(#e6e3f5, #363653);
+  --accent: light-dark(#7150c9, #b69aff);
+  --accent-dark: light-dark(#5834ae, #cfbcff);
+  --action: #6842bd;
+  --action-hover: #54329e;
+  --radius: 23px;
+}
+:root:has([data-design='compact']) {
+  --page: light-dark(#edf2f7, #080f19);
+  --surface: light-dark(#fff, #111d2b);
+  --accent: light-dark(#166ba8, #64befe);
+  --accent-dark: light-dark(#155689, #92d2ff);
+  --action: #1368a3;
+  --action-hover: #125284;
+  --radius: 7px;
+  --space-5: 16px;
+  --space-4: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-changing-appearance]::view-transition-old(root) {
+    animation: none;
+  }
+  :root[data-changing-appearance]::view-transition-new(root) {
+    animation: reveal-appearance 420ms cubic-bezier(0.22, 0.75, 0.22, 1) both;
+    mix-blend-mode: normal;
+  }
+  @keyframes reveal-appearance {
+    from {
+      clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+    }
+    to {
+      clip-path: circle(145vmax at var(--reveal-x) var(--reveal-y));
+    }
+  }
+}

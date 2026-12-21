@@ -152,17 +152,32 @@ export function PortalShell({ children }: { children: ReactNode }) {
         <Link
           href="/dashboard"
           data-ui="brand"
+          aria-label="پارس کریپتو اکسچنج"
           className="flex items-center [gap:11px] [padding-top:0] [padding-right:14px] [padding-bottom:0] [padding-left:14px] [font-size:16px] [font-weight:850] [letter-spacing:-0.5px] [color:var(--text)] [line-height:1.5] [@media(width<=1250px)]:[padding-right:10px] [@media(width<=1250px)]:[padding-left:10px] [@media(width<=1250px)]:[font-size:15px] [&_small]:block [&_small]:[letter-spacing:2.7px] [&_small]:[font-size:var(--text-xs)] [&_small]:font-semibold [&_small]:[color:var(--muted)] [&_small]:[margin-top:2px]"
         >
           <span
             data-ui="brand-mark"
             className="[width:37px] [height:37px] [border-radius:11px] [background:var(--action)] [color:white] grid place-items-center [box-shadow:0_5px_12px_#079a7c15] [@media(width<=1000px)]:[width:32px] [@media(width<=1000px)]:[height:32px]"
           >
+            <svg
+              data-ui="compact-logo"
+              className="hidden"
+              width="26"
+              height="14"
+              viewBox="0 0 34 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.6"
+              aria-hidden="true"
+            >
+              <path d="M2 14V3h5a3 3 0 0 1 0 6H2M21 3h-3a5 5 0 0 0 0 10h3" />
+              <path d="M24 3h9M24 8h7M24 13h9" stroke="#92e7ff" />
+            </svg>
             <span dir="ltr" className="text-xs font-extrabold tracking-tight">
               PCE
             </span>
           </span>
-          <span>
+          <span data-ui="brand-name">
             پارس کریپتو اکسچنج<small>PCE</small>
           </span>
         </Link>
@@ -237,6 +252,7 @@ export function PortalShell({ children }: { children: ReactNode }) {
           </div>
           <button
             data-ui="sidebar-profile"
+            aria-label={`خروج از حساب ${name}`}
             className="[width:calc(100%_+_36px)] [margin-right:-18px] [margin-left:-18px] flex items-center [gap:9px] [padding-top:17px] [padding-right:23px] [padding-bottom:17px] [padding-left:23px] [border-top-width:1px] [border-top-style:solid] [border-top-color:var(--line)] text-right [@media(width<=1250px)]:[width:calc(100%_+_26px)] [@media(width<=1250px)]:[margin-right:-13px] [@media(width<=1250px)]:[margin-left:-13px] [@media(width<=1250px)]:[padding-right:17px] [@media(width<=1250px)]:[padding-left:17px] [&_>_span:nth-child(2)]:flex [&_>_span:nth-child(2)]:flex-col [&_>_span:nth-child(2)]:[flex:1] [&_strong]:[font-size:var(--text-sm)] [&_small]:[font-size:var(--text-xs)] [&_small]:[color:var(--muted)] [&_small]:[margin-top:2px] [&_>_svg]:[color:var(--muted)]"
             onClick={() => setLogout(true)}
           >
