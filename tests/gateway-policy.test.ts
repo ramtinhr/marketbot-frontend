@@ -9,6 +9,7 @@ test('customer gateway allows documented operations and excludes admin and arbit
     ['POST', 'auth/web/verify'],
     ['GET', 'market/USDT_IRT'],
     ['GET', 'trade/pairs'],
+    ['GET', 'trade/candles'],
     ['POST', 'orders/0a0b-1/cancel'],
     ['DELETE', 'bank-accounts/123'],
   ])
@@ -19,6 +20,7 @@ test('customer gateway allows documented operations and excludes admin and arbit
     ['POST', 'users/1'],
     ['GET', 'admin'],
     ['POST', 'market/USDT_IRT'],
+    ['POST', 'trade/candles'],
     ['PUT', 'wallet'],
     ['GET', 'market/%2e%2e'],
     ['GET', 'auth/web/verify'],

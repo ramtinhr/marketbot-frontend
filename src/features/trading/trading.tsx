@@ -1,6 +1,7 @@
 'use client';
 import styles from './terminal.module.css';
-import { TerminalChart, MarketActivity } from './terminal';
+import { midpoint, priceDigits } from './candles';
+import { TerminalChart, MarketActivity, useCandleHistory } from './terminal';
 import type { Market, Wallet } from '@/lib/types';
 import { AuctionOffers } from './auction-offers';
 import { useTradingLive } from '@/lib/use-trading-live';
@@ -63,8 +64,21 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
   const [type, setType] = useState<'limit' | 'market' | 'auction'>('limit');
   const orders = type === 'auction' ? auctionOrders : normalOrders;
   const base = symbol.split('_')[0];
-  const summary = market.data?.summary;
+  const chartHistory = useCandleHistory(symbol, pro && type !== 'auction');
   const depth = type === 'auction' ? auction.data?.book : market.data?.depth;
+  const day = pro && type !== 'auction' ? chartHistory.query.data?.summary : null;
+  const live = midpoint(depth);
+  const digits = pro ? priceDigits(live ?? day?.close ?? 0) : 0;
+  const summary =
+    day && live
+      ? {
+          ...day,
+          close: live,
+          high: Math.max(day.high, live),
+          low: Math.min(day.low, live),
+          change_pct: day.open ? (live / day.open - 1) * 100 : 0,
+        }
+      : (day ?? market.data?.summary);
   const trades = type === 'auction' ? auction.data?.trades : market.data?.trades;
   function bookRows(direction: 'asks' | 'bids') {
     let cumulative = 0;
@@ -139,7 +153,7 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
           data-ui="market-stat primary-stat"
           className="flex flex-row [gap:10px] items-center ml-auto [@media(width<=640px)]:[margin-left:0] [@media(width<=640px)]:[width:100%] [@media(width<=640px)]:[margin-top:0] [@media(width<=640px)]:[margin-right:0] [@media(width<=640px)]:[margin-bottom:0] [@media(width<=640px)]:[border-bottom-width:1px] [@media(width<=640px)]:[border-bottom-style:solid] [@media(width<=640px)]:[border-bottom-color:var(--line)] [@media(width<=640px)]:[padding-bottom:15px] [@media(width<=640px)]:justify-between [&_>_span]:[font-size:var(--text-xs)] [&_>_span]:[color:#66758a] [&_>_strong]:[font-size:22px] [&_>_strong]:font-semibold [&_[data-ui~='money']_small]:[font-size:var(--text-xs)]"
         >
-          <strong>{summary ? <Money value={summary.close} /> : '—'}</strong>
+          <strong>{summary ? <Money value={summary.close} decimals={digits} /> : '—'}</strong>
           {summary && <Change value={summary.change_pct} />}
         </div>
         <div
@@ -147,14 +161,14 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
           className="flex flex-col [gap:5px] [&_>_span]:[font-size:var(--text-xs)] [&_>_span]:[color:#66758a] [&_>_strong]:[font-size:var(--text-sm)] [&_>_strong]:font-semibold"
         >
           <span>بالاترین ۲۴ ساعت</span>
-          <strong>{summary ? number(summary.high) : '—'}</strong>
+          <strong>{summary ? number(summary.high, digits) : '—'}</strong>
         </div>
         <div
           data-ui="market-stat"
           className="flex flex-col [gap:5px] [&_>_span]:[font-size:var(--text-xs)] [&_>_span]:[color:#66758a] [&_>_strong]:[font-size:var(--text-sm)] [&_>_strong]:font-semibold"
         >
           <span>پایین‌ترین ۲۴ ساعت</span>
-          <strong>{summary ? number(summary.low) : '—'}</strong>
+          <strong>{summary ? number(summary.low, digits) : '—'}</strong>
         </div>
         <div
           data-ui="market-stat"
@@ -169,7 +183,11 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
         className="grid [grid-template-columns:minmax(0,_1fr)_230px_280px] [gap:16px] [align-items:start] [@media(width<=640px)]:flex [@media(width<=640px)]:flex-col [@media(width<=1250px)]:[grid-template-columns:minmax(0,_1fr)_240px] [@media(width>1650px)]:[grid-template-columns:minmax(0,_1fr)_260px_300px] [@media(width<=640px)]:[&_>_[data-ui~='panel']]:[width:100%]"
       >
         {pro ? (
-          <TerminalChart trades={trades ?? []} depth={depth} />
+          <TerminalChart
+            history={chartHistory}
+            depth={depth}
+            auctionTrades={type === 'auction' ? (trades ?? []) : undefined}
+          />
         ) : (
           <Panel appearance="trading-chart">
             <PanelTitle
@@ -246,7 +264,7 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
                   }}
                   aria-label={`قیمت ${l.price}`}
                 >
-                  <bdi>{number(l.price)}</bdi>
+                  <bdi>{number(l.price, digits)}</bdi>
                   <bdi>{number(l.quantity, 5)}</bdi>
                   {pro && <bdi>{number(Number(l.price) * Number(l.quantity))}</bdi>}
                 </button>
@@ -260,7 +278,7 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
                 {type === 'auction'
                   ? number(auction.data?.book.last_price || 0)
                   : summary
-                    ? number(summary.close)
+                    ? number(summary.close, digits)
                     : '—'}
               </strong>
               <ArrowLeftRight size={15} />
@@ -285,7 +303,7 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
                   }}
                   aria-label={`قیمت ${l.price}`}
                 >
-                  <bdi>{number(l.price)}</bdi>
+                  <bdi>{number(l.price, digits)}</bdi>
                   <bdi>{number(l.quantity, 5)}</bdi>
                   {pro && <bdi>{number(Number(l.price) * Number(l.quantity))}</bdi>}
                 </button>
@@ -327,7 +345,7 @@ export function Trading({ symbol, initialPro }: { symbol: string; initialPro: bo
                 symbol={symbol}
                 base={base}
                 depth={depth}
-                summary={summary}
+                summary={market.data?.summary}
                 wallet={wallet.data}
                 price={prices[direction]}
                 setPrice={(value) => setPrices((old) => ({ ...old, [direction]: value }))}
@@ -491,7 +509,7 @@ function Ticket({
             disabled={!reference}
             onClick={() => reference && setPrice(formatAmountInput(reference))}
           >
-            بهترین قیمت · {reference ? number(reference, 8) : '—'}
+            بهترین قیمت · {reference ? number(reference, priceDigits(Number(reference))) : '—'}
           </button>
         )}
         <div
@@ -515,7 +533,11 @@ function Ticket({
                 inputMode="decimal"
                 aria-label="قیمت واحد"
                 value={price}
-                placeholder={String(reference ?? summary?.close ?? '')}
+                placeholder={
+                  pro && reference
+                    ? number(reference, priceDigits(Number(reference)))
+                    : String(reference ?? summary?.close ?? '')
+                }
                 onChange={(e) => {
                   setPrice(formatAmountInput(e.target.value));
                   setFormError('');

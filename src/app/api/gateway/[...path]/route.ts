@@ -47,7 +47,7 @@ async function handle(request: NextRequest, context: { params: Promise<{ path: s
       cache: 'no-store',
       redirect: 'error',
       signal: AbortSignal.timeout(
-        path === 'orders'
+        path === 'orders' || path === 'trade/candles'
           ? 90000
           : path.startsWith('crypto/') || path.startsWith('payments')
             ? 40000
