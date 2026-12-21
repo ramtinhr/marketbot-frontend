@@ -272,3 +272,14 @@
     margin-bottom: 16px;
   }
 }
+
+.preview[data-preview='compact'] .rail {
+  width: 12%;
+  gap: 6px;
+  padding-top: 6px;
+}
+.preview[data-preview='compact'] .rail i {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+}

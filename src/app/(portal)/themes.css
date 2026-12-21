@@ -1,45 +1,3 @@
-/* The portal owns the palette. Radix dialogs and menus render under body. */
-:root:has([data-design]) {
-  --surface: light-dark(#fff, #151f2c);
-  --page: light-dark(#f6f8fa, #0c131d);
-  --soft: light-dark(#f4f7fa, #1e2b3b);
-  --line: light-dark(#e4e9ef, #2a384a);
-  --text: light-dark(#1c2738, #eef4fb);
-  --muted: light-dark(#66758a, #a2b3c8);
-  --subtle: light-dark(#526175, #bac9da);
-  --accent: light-dark(#07866d, #46d9ba);
-  --accent-dark: light-dark(#066d58, #72e6cd);
-  --action: #067c65;
-  --action-hover: #05634f;
-  --accent-soft: color-mix(in srgb, var(--accent) 11%, var(--surface));
-  --tint: color-mix(in srgb, var(--accent) 4%, var(--surface));
-  --positive: light-dark(#08795e, #4ddab1);
-  --negative: light-dark(#b43e54, #ff899c);
-  --warning: light-dark(#926000, #ffca61);
-  --purple: light-dark(#7651bd, #c2a8ff);
-  --blue: light-dark(#3864bd, #8eb6ff);
-  --positive-soft: color-mix(in srgb, var(--positive) 10%, var(--surface));
-  --negative-soft: color-mix(in srgb, var(--negative) 10%, var(--surface));
-  --warning-soft: color-mix(in srgb, var(--warning) 12%, var(--surface));
-  --purple-soft: color-mix(in srgb, var(--purple) 12%, var(--surface));
-  --blue-soft: color-mix(in srgb, var(--blue) 12%, var(--surface));
-  --error-text: var(--negative);
-}
-:root:has([data-mode='dark']) {
-  color-scheme: dark;
-}
-:root:has([data-mode='system']) {
-  color-scheme: light dark;
-}
-:root:has([data-design='classic']) {
-  --page: light-dark(#f5f3ee, #101825);
-  --surface: light-dark(#fffefa, #192335);
-  --accent: light-dark(#8a6324, #e8ba72);
-  --accent-dark: light-dark(#73501c, #f4cf90);
-  --action: #815d25;
-  --action-hover: #624414;
-  --radius: 6px;
-}
 [data-design='classic'] [data-ui~='sidebar'] {
   --surface: #192b44;
   --soft: #253a56;
@@ -68,17 +26,6 @@
 }
 [data-design='classic'] [data-ui~='topbar'] {
   border-bottom: 2px solid var(--accent);
-}
-:root:has([data-design='aurora']) {
-  --page: light-dark(#f3f2fc, #101022);
-  --surface: light-dark(#fff, #1d1d35);
-  --soft: light-dark(#f5f3ff, #292944);
-  --line: light-dark(#e6e3f5, #363653);
-  --accent: light-dark(#7150c9, #b69aff);
-  --accent-dark: light-dark(#5834ae, #cfbcff);
-  --action: #6842bd;
-  --action-hover: #54329e;
-  --radius: 23px;
 }
 [data-design='aurora'] [data-ui='portal'] {
   background:
@@ -110,19 +57,6 @@
 [data-design='aurora'] [data-ui~='portfolio-card'] {
   background: linear-gradient(120deg, var(--surface), var(--accent-soft));
 }
-:root:has([data-design='compact']) {
-  --page: light-dark(#edf2f7, #080f19);
-  --surface: light-dark(#fff, #111d2b);
-  --accent: light-dark(#166ba8, #64befe);
-  --accent-dark: light-dark(#155689, #92d2ff);
-  --action: #1368a3;
-  --action-hover: #125284;
-  --radius: 7px;
-  --space-5: 16px;
-  --space-4: 12px;
-  --text-sm: 13px;
-  --text-base: 15px;
-}
 [data-design='compact'] [data-ui~='nav-link'] {
   padding-block: 6px;
   margin-block: 1px;
@@ -150,9 +84,50 @@
 [data-design='compact'] [data-ui='main-content'] {
   padding-top: 18px;
 }
+
+[data-design='compact'] [data-ui='brand'] {
+  flex: none;
+  padding: 0 6px;
+  gap: 12px;
+  height: 40px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: normal;
+}
+[data-design='compact'] [data-ui='brand-mark'] {
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(140deg, #198dd4, #124583);
+  box-shadow:
+    inset 0 1px 0 #ffffff35,
+    0 3px 8px #12458321;
+}
+[data-design='compact'] [data-ui='brand-mark'] span,
+[data-design='compact'] [data-ui='brand-name'] small {
+  display: none;
+}
+[data-design='compact'] [data-ui='compact-logo'] {
+  display: block;
+}
+
+@media (max-width: 800px) {
+  [data-design='compact'] [data-ui='brand'] {
+    font-size: 12px;
+    gap: 8px;
+    padding: 0 2px;
+    width: fit-content;
+  }
+  [data-design='compact'] [data-ui~='mobile-close'] {
+    left: 4px;
+    top: 28px;
+  }
+}
+
 @media (min-width: 801px) {
   :root:has([data-design='compact']) {
-    --sidebar: 190px;
+    --sidebar: 68px;
   }
   [data-design='compact'] [data-ui='main-content'] {
     padding-inline: 18px;
@@ -161,6 +136,121 @@
   [data-design='compact'] [data-ui='topbar'] {
     height: 60px;
     padding-inline: 18px;
+  }
+}
+
+/* The workspace reserves only the rail. Labels slide over the page without moving the icons. */
+@media (min-width: 801px) {
+  [data-design='compact'] [data-ui~='sidebar'] {
+    --expanded-width: 228px;
+    padding: 10px 12px 0 11px;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    white-space: nowrap;
+    transition:
+      width 210ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 180ms;
+  }
+  [data-design='compact'] [data-ui~='sidebar']:is(:hover, :has(:focus-visible)) {
+    width: var(--expanded-width);
+    box-shadow: -12px 0 32px #071a3421;
+  }
+  [data-design='compact'] [data-ui~='sidebar'] nav {
+    margin-top: 16px;
+  }
+  [data-design='compact'] [data-ui~='sidebar'] [role='group'] {
+    margin-top: 0;
+  }
+  [data-design='compact'] [data-ui='nav-caption'] {
+    position: relative;
+    height: 28px;
+    line-height: 28px;
+    margin: 0;
+    padding-inline-start: 44px;
+    font-size: 11px;
+  }
+  [data-design='compact'] [data-ui='nav-caption']::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 11px;
+    top: 50%;
+    width: 22px;
+    height: 1px;
+    background: var(--line);
+  }
+  [data-design='compact'] [data-ui~='sidebar'] ul {
+    border: 0;
+    padding: 0;
+  }
+  [data-design='compact'] [data-ui~='nav-link'] {
+    min-height: 42px;
+    padding: 0 12px;
+    margin-block: 2px;
+    gap: 14px;
+    border-radius: 11px;
+  }
+  [data-design='compact'] [data-ui~='nav-link'] > svg {
+    width: 20px;
+    height: 20px;
+  }
+  [data-design='compact'] [data-ui~='nav-link'][aria-current='page'] {
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 15%, transparent);
+  }
+  [data-design='compact'] [data-ui='sidebar-bottom'] {
+    padding-top: 16px;
+  }
+  [data-design='compact'] [data-ui='help-card'] {
+    display: none;
+  }
+  [data-design='compact'] [data-ui='sidebar-profile'] {
+    width: 100%;
+    margin: 0;
+    padding: 12px 6px;
+    gap: 14px;
+  }
+  [data-design='compact'] [data-ui='sidebar-profile'] [data-ui='avatar'] {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    box-shadow: none;
+  }
+  [data-design='compact'] [data-ui='sidebar-profile'] > span:nth-child(2) {
+    min-width: 0;
+  }
+  [data-design='compact'] [data-ui='sidebar-profile'] strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (min-width: 801px) and (not (pointer: coarse)) {
+  [data-design='compact']
+    [data-ui~='sidebar']
+    :is(
+      [data-ui='brand-name'],
+      [data-ui~='nav-link'] > span,
+      [data-ui='sidebar-profile'] > span:nth-child(2),
+      [data-ui='sidebar-profile'] > svg
+    ) {
+    transition: opacity 130ms ease 60ms;
+  }
+  [data-design='compact'] [data-ui~='sidebar']:not(:hover, :has(:focus-visible)) {
+    & [data-ui='brand-name'],
+    & [data-ui~='nav-link'] > span,
+    & [data-ui='sidebar-profile'] > span:nth-child(2),
+    & [data-ui='sidebar-profile'] > svg {
+      opacity: 0;
+      transition-delay: 0ms;
+    }
+    & [data-ui='nav-caption'] {
+      color: transparent;
+    }
+  }
+}
+@media (min-width: 801px) and (pointer: coarse) {
+  :root:has([data-design='compact']) {
+    --sidebar: 228px;
   }
 }
 :root:has([data-design]) .recharts-default-tooltip {
@@ -173,21 +263,4 @@
 }
 :root:has([data-design]) select {
   background-color: var(--surface);
-}
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-changing-appearance]::view-transition-old(root) {
-    animation: none;
-  }
-  :root[data-changing-appearance]::view-transition-new(root) {
-    animation: reveal-appearance 420ms cubic-bezier(0.22, 0.75, 0.22, 1) both;
-    mix-blend-mode: normal;
-  }
-  @keyframes reveal-appearance {
-    from {
-      clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
-    }
-    to {
-      clip-path: circle(145vmax at var(--reveal-x) var(--reveal-y));
-    }
-  }
 }

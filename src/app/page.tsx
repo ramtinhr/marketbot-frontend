@@ -16,6 +16,8 @@ import {
   MousePointer2,
 } from 'lucide-react';
 import s from './landing.module.css';
+import { ThemedPage } from '@/components/themed-page';
+import { AppearancePicker } from '@/components/appearance';
 import {
   LandingMotion,
   MarketDiscovery,
@@ -85,6 +87,13 @@ const faqs = [
 ];
 export default function LandingPage() {
   return (
+    <ThemedPage>
+      <LandingContent />
+    </ThemedPage>
+  );
+}
+function LandingContent() {
+  return (
     <LandingMotion>
       <div className={s.page}>
         <a className={s.skip} href="#main">
@@ -106,9 +115,12 @@ export default function LandingPage() {
               <a href="#start">مسیر شروع</a>
               <a href="#questions">پرسش‌های متداول</a>
             </nav>
-            <a href={login} className={s.navCta}>
-              ورود به پنل <ArrowUpLeft size={17} />
-            </a>
+            <div className={s.navActions}>
+              <AppearancePicker landing />
+              <a href={login} className={s.navCta}>
+                ورود به پنل <ArrowUpLeft size={17} />
+              </a>
+            </div>
           </div>
         </header>
         <div className={s.announcement}>
@@ -170,8 +182,8 @@ export default function LandingPage() {
                 <svg viewBox="0 0 500 180" preserveAspectRatio="none">
                   <defs>
                     <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
-                      <stop stopColor="#079a7c" stopOpacity=".17" />
-                      <stop offset="1" stopColor="#079a7c" stopOpacity="0" />
+                      <stop stopColor="var(--accent)" stopOpacity=".17" />
+                      <stop offset="1" stopColor="var(--accent)" stopOpacity="0" />
                     </linearGradient>
                   </defs>
                   <path
@@ -181,7 +193,7 @@ export default function LandingPage() {
                   <path
                     d="M0 150L25 138L48 145L75 112L100 123L130 91L151 103L180 80L202 96L229 65L253 76L282 44L305 67L332 53L359 64L389 34L414 46L447 18L470 28L500 8"
                     fill="none"
-                    stroke="#079a7c"
+                    stroke="var(--accent)"
                     strokeWidth="3"
                     strokeLinejoin="round"
                   />

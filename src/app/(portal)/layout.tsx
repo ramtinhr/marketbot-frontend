@@ -1,13 +1,11 @@
-import { cookies } from 'next/headers';
-import { AppearanceProvider } from '@/components/appearance';
-import { readAppearance, appearanceCookie } from '@/lib/appearance';
+import { ThemedPage } from '@/components/themed-page';
 import { PortalShell } from '@/components/portal-shell';
 import './themes.css';
-export default async function Layout({ children }: { children: React.ReactNode }) {
-  const initial = readAppearance((await cookies()).get(appearanceCookie)?.value);
+
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <AppearanceProvider initial={initial}>
+    <ThemedPage>
       <PortalShell>{children}</PortalShell>
-    </AppearanceProvider>
+    </ThemedPage>
   );
 }

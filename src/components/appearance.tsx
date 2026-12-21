@@ -3,7 +3,7 @@ import { createContext, useContext, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { Check, Monitor, Moon, Palette, RotateCcw, Sun } from 'lucide-react';
 import {
-  appearanceCookie,
+  appearanceCookieValue,
   defaultAppearance,
   designs,
   modes,
@@ -47,14 +47,11 @@ export function AppearanceProvider({
         root.style.removeProperty('--reveal-y');
       });
     }
-    document.cookie =
-      appearanceCookie +
-      '=' +
-      value.design +
-      '.' +
-      value.mode +
-      '; Path=/; Max-Age=31536000; SameSite=Lax' +
-      (location.protocol === 'https:' ? '; Secure' : '');
+    document.cookie = appearanceCookieValue(
+      value,
+      location.hostname,
+      location.protocol === 'https:',
+    );
   }
   return (
     <AppearanceContext.Provider value={{ current, update }}>
@@ -69,6 +66,12 @@ export function useAppearance() {
 }
 
 const icons = { light: Sun, dark: Moon, system: Monitor };
+const landingDetails = {
+  modern: 'سبز و مینیمال',
+  classic: 'سرمه‌ای و طلایی',
+  aurora: 'طیف بنفش و کارت‌های گرد',
+  compact: 'چیدمان متراکم و آبی',
+};
 const details = {
   modern: 'کارت‌های نرم و رنگ سبز',
   classic: 'منوی سرمه‌ای و خطوط ظریف',
@@ -121,7 +124,8 @@ function Preview({ design }: { design: Appearance['design'] }) {
     </span>
   );
 }
-export function AppearancePicker() {
+export function AppearancePicker({ landing = false }: { landing?: boolean }) {
+  const title = landing ? 'ظاهر سایت' : 'ظاهر پنل';
   const [open, setOpen] = useState(false);
   const { current, update } = useContext(AppearanceContext);
   return (
@@ -129,8 +133,8 @@ export function AppearancePicker() {
       <button
         type="button"
         className={styles.trigger}
-        aria-label="ظاهر پنل"
-        title="ظاهر پنل"
+        aria-label={title}
+        title={title}
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen(true)}
@@ -140,7 +144,7 @@ export function AppearancePicker() {
       <Modal
         open={open}
         onOpenChange={setOpen}
-        title="ظاهر پنل"
+        title={title}
         description="رنگ و سبک دلخواهتان را انتخاب کنید. تغییرات در این مرورگر ذخیره می‌شوند."
       >
         <fieldset className={styles.group}>
@@ -167,7 +171,7 @@ export function AppearancePicker() {
           </div>
         </fieldset>
         <fieldset className={styles.group}>
-          <legend>سبک پنل</legend>
+          <legend>{landing ? 'سبک سایت' : 'سبک پنل'}</legend>
           <div className={styles.cards}>
             {(Object.keys(designs) as Appearance['design'][]).map((design) => (
               <label key={design}>
@@ -186,7 +190,7 @@ export function AppearancePicker() {
                       {current.design === design && <Check size={13} strokeWidth={3} />}
                     </span>
                   </span>
-                  <small>{details[design]}</small>
+                  <small>{landing ? landingDetails[design] : details[design]}</small>
                 </span>
               </label>
             ))}

@@ -1,4 +1,4 @@
-export const appearanceCookie = 'pce_appearance';
+export const appearanceCookie = 'pce_theme';
 export const designs = {
   modern: 'مدرن',
   classic: 'کلاسیک',
@@ -13,4 +13,24 @@ export function readAppearance(raw?: string): Appearance {
   if (extra.length || !Object.hasOwn(designs, design) || !Object.hasOwn(modes, mode))
     return defaultAppearance;
   return { design, mode } as Appearance;
+}
+
+export function appearanceCookieValue(value: Appearance, hostname: string, secure: boolean) {
+  const shared =
+    secure &&
+    [
+      'parscryptoexchange.com',
+      'www.parscryptoexchange.com',
+      'portal.parscryptoexchange.com',
+    ].includes(hostname);
+  return (
+    appearanceCookie +
+    '=' +
+    value.design +
+    '.' +
+    value.mode +
+    '; Path=/; Max-Age=31536000; SameSite=Lax' +
+    (secure ? '; Secure' : '') +
+    (shared ? '; Domain=parscryptoexchange.com' : '')
+  );
 }
