@@ -19,6 +19,7 @@ import {
 import { number } from '@/lib/format';
 import { api } from '@/lib/api';
 import { demoCandles } from '@/lib/demo';
+import { useAppearance } from '@/components/appearance';
 import { useApp } from '@/providers/app-provider';
 import type { Market, Wallet, Fill } from '@/lib/types';
 import {
@@ -58,6 +59,8 @@ export function useCandleHistory(symbol: string, enabled: boolean) {
 }
 
 function Candles({ bars }: { bars: Bar[] }) {
+  const appearance = useAppearance();
+  const refreshPalette = useRef<(() => void) | null>(null);
   const host = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<Bar | null>(null);
   const current = hover ?? bars.at(-1);
@@ -67,18 +70,22 @@ function Candles({ bars }: { bars: Bar[] }) {
     const chart = createChart(host.current!, {
       autoSize: true,
       layout: {
-        textColor: '#66758a',
+        background: { color: 'transparent' },
+        textColor: getComputedStyle(host.current!).color,
         fontFamily: getComputedStyle(host.current!).fontFamily,
         fontSize: 11,
       },
       crosshair: { mode: CrosshairMode.Normal },
-      grid: { vertLines: { color: '#f1f3f6' }, horzLines: { color: '#f1f3f6' } },
+      grid: {
+        vertLines: { color: 'rgba(130,150,175,0.13)' },
+        horzLines: { color: 'rgba(130,150,175,0.13)' },
+      },
       timeScale: {
         timeVisible: true,
         secondsVisible: false,
         rightOffset: 6,
         barSpacing: 8,
-        borderColor: '#edf0f4',
+        borderColor: 'rgba(130,150,175,0.24)',
         tickMarkFormatter: (t: number, kind: number) =>
           new Date(t * 1000).toLocaleString('fa-IR', {
             timeZone: 'Asia/Tehran',
@@ -87,12 +94,17 @@ function Candles({ bars }: { bars: Bar[] }) {
               : { month: 'short', day: 'numeric' }),
           }),
       },
-      rightPriceScale: { borderColor: '#edf0f4' },
+      rightPriceScale: { borderColor: 'rgba(130,150,175,0.24)' },
       localization: {
         priceFormatter: (p: number) => number(p, digits),
         timeFormatter: (t: unknown) => timeLabel.format(Number(t) * 1000),
       },
     });
+    const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+    const refresh = () =>
+      chart.applyOptions({ layout: { textColor: getComputedStyle(host.current!).color } });
+    refreshPalette.current = refresh;
+    scheme.addEventListener('change', refresh);
     const price = chart.addSeries(CandlestickSeries, {
       upColor: green,
       downColor: red,
@@ -137,9 +149,12 @@ function Candles({ bars }: { bars: Bar[] }) {
     };
     return () => {
       render.current = null;
+      refreshPalette.current = null;
+      scheme.removeEventListener('change', refresh);
       chart.remove();
     };
   }, [digits]);
+  useEffect(() => refreshPalette.current?.(), [appearance]);
   useEffect(() => render.current?.(bars), [bars, digits]);
   return (
     <div className={styles.plot}>
@@ -147,7 +162,7 @@ function Candles({ bars }: { bars: Bar[] }) {
       {current && (
         <div
           className={styles.legend}
-          style={{ color: current.close >= current.open ? green : red }}
+          style={{ color: current.close >= current.open ? 'var(--positive)' : 'var(--negative)' }}
         >
           <time>{timeLabel.format(current.time * 1000)}</time>
           {(
@@ -187,7 +202,7 @@ function Depth({ depth }: { depth: Market['depth'] | undefined }) {
     <div dir="ltr" className={styles.plot}>
       <ResponsiveContainer>
         <AreaChart data={data} margin={{ top: 16, left: 10, right: 10, bottom: 6 }}>
-          <CartesianGrid stroke="#eef1f5" vertical={false} />
+          <CartesianGrid stroke="var(--line)" vertical={false} />
           <XAxis
             type="number"
             domain={['dataMin', 'dataMax']}
@@ -326,7 +341,9 @@ export function MarketActivity({
           .sort((a, b) => Date.parse(b.executed_at) - Date.parse(a.executed_at))
           .map((t) => (
             <div key={t.id}>
-              <bdi style={{ color: t.taker_side === 'buy' ? green : red }}>
+              <bdi
+                style={{ color: t.taker_side === 'buy' ? 'var(--positive)' : 'var(--negative)' }}
+              >
                 {number(t.price, priceDigits(Number(t.price)))}
               </bdi>
               <bdi>{number(t.quantity, 6)}</bdi>

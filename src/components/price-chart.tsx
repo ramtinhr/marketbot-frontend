@@ -28,12 +28,12 @@ export function PriceChart({
       {!compact && (
         <div
           data-ui="chart-tools"
-          className="flex items-center justify-between [padding-top:0] [padding-right:22px] [padding-bottom:12px] [padding-left:22px] [gap:10px] [@media(width<=640px)]:[padding-right:16px] [@media(width<=640px)]:[padding-left:16px] [&_>_[data-ui~='muted']]:[font-size:var(--text-xs)] [&_>_[data-ui~='muted']]:[color:#66758a]"
+          className="flex items-center justify-between [padding-top:0] [padding-right:22px] [padding-bottom:12px] [padding-left:22px] [gap:10px] [@media(width<=640px)]:[padding-right:16px] [@media(width<=640px)]:[padding-left:16px] [&_>_[data-ui~='muted']]:[font-size:var(--text-xs)] [&_>_[data-ui~='muted']]:[color:var(--muted)]"
           dir="rtl"
         >
           <div
             data-ui="segmented"
-            className="inline-flex [background:#f5f7f9] [padding-top:3px] [padding-right:3px] [padding-bottom:3px] [padding-left:3px] [border-radius:7px] [gap:3px] [&_button]:[font-size:var(--text-xs)] [&_button]:[color:#66758a] [&_button]:[padding-top:4px] [&_button]:[padding-right:9px] [&_button]:[padding-bottom:4px] [&_button]:[padding-left:9px] [&_button]:[border-radius:5px] [&_button[data-ui~='active']]:[background:white] [&_button[data-ui~='active']]:[box-shadow:0_1px_4px_#1829380d] [&_button[data-ui~='active']]:[color:#5e6c7d]"
+            className="inline-flex [background:var(--soft)] [padding-top:3px] [padding-right:3px] [padding-bottom:3px] [padding-left:3px] [border-radius:7px] [gap:3px] [&_button]:[font-size:var(--text-xs)] [&_button]:[color:var(--muted)] [&_button]:[padding-top:4px] [&_button]:[padding-right:9px] [&_button]:[padding-bottom:4px] [&_button]:[padding-left:9px] [&_button]:[border-radius:5px] [&_button[data-ui~='active']]:[background:var(--surface)] [&_button[data-ui~='active']]:[box-shadow:0_1px_4px_#1829380d] [&_button[data-ui~='active']]:[color:var(--subtle)]"
           >
             <button
               onClick={() => setPeriod('recent')}
@@ -61,12 +61,12 @@ export function PriceChart({
             >
               <defs>
                 <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#10a88a" stopOpacity={0.19} />
-                  <stop offset="100%" stopColor="#10a88a" stopOpacity={0.01} />
+                  <stop offset="0%" stopColor="var(--accent)" stopOpacity={0.19} />
+                  <stop offset="100%" stopColor="var(--accent)" stopOpacity={0.01} />
                 </linearGradient>
               </defs>
               {!compact && (
-                <CartesianGrid stroke="#edf0f3" vertical={false} strokeDasharray="4 4" />
+                <CartesianGrid stroke="var(--line)" vertical={false} strokeDasharray="4 4" />
               )}
               <XAxis
                 dataKey="label"
@@ -74,12 +74,12 @@ export function PriceChart({
                 tickLine={false}
                 axisLine={false}
                 minTickGap={60}
-                tick={{ fontSize: 11, fill: '#929ba8' }}
+                tick={{ fontSize: 11, fill: 'var(--muted)' }}
               />
               <YAxis hide domain={['dataMin', 'dataMax']} />
               <Tooltip
                 contentStyle={{
-                  border: '1px solid #e8edf0',
+                  border: '1px solid var(--line)',
                   borderRadius: 12,
                   fontFamily: 'Vazirmatn',
                   fontSize: 12,
@@ -89,7 +89,7 @@ export function PriceChart({
               <Area
                 type="monotone"
                 dataKey="value"
-                stroke="#10a88a"
+                stroke="var(--accent)"
                 strokeWidth={compact ? 1.7 : 2.2}
                 fill={`url(#${id})`}
                 isAnimationActive={false}

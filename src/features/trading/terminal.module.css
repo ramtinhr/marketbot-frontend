@@ -1,10 +1,96 @@
+.modeSwitch {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: min(100%, 248px);
+  margin-block: -8px 14px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 2px 5px #1d334509;
+}
+.modeSwitch::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: 4px;
+  inset-inline-start: 4px;
+  width: calc(50% - 4px);
+  border-radius: 12px;
+  background: linear-gradient(115deg, #112b36, #16433f);
+  box-shadow:
+    inset 0 1px 0 #ffffff21,
+    0 2px 5px #122e3824;
+}
+.modeSwitch[data-pro='true']::before {
+  transform: translateX(-100%);
+}
+.modeSwitch label {
+  position: relative;
+  cursor: pointer;
+}
+.modeSwitch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+}
+.modeSwitch span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 40px;
+  border-radius: 12px;
+  font: 600 14px/1.5 var(--font);
+  color: var(--subtle);
+}
+.modeSwitch label:hover input:not(:checked) + span {
+  color: var(--accent-dark);
+  background: #079a7c0d;
+}
+.modeSwitch input:checked + span {
+  color: white;
+}
+.modeSwitch input:checked + span svg {
+  color: #66edc4;
+}
+.modeSwitch input:focus-visible + span {
+  outline: 3px solid #37bda0;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .modeSwitch::before {
+    transition: transform 230ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .modeSwitch span {
+    transition:
+      color 150ms,
+      background-color 150ms;
+  }
+}
+@media (max-width: 640px) {
+  .modeSwitch {
+    width: 100%;
+    margin-block: -7px 12px;
+  }
+  .modeSwitch span {
+    height: 44px;
+  }
+}
+
 .modes {
   display: flex;
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
   margin-bottom: 12px;
-  color: #66758a;
+  color: var(--muted);
   font-size: 13px;
 }
 .modes button {
@@ -12,7 +98,7 @@
   border-bottom: 3px solid transparent;
 }
 .modes [aria-pressed='true'] {
-  color: #1e2329;
+  color: var(--text);
   font-weight: 700;
   border-color: #f0b90b;
 }
@@ -21,7 +107,7 @@
   font-variant-numeric: tabular-nums;
   font-size: 12px;
   line-height: 1.55;
-  color: #1e2836;
+  color: var(--text);
 }
 .terminal [data-ui='trading-market-header'] {
   margin-bottom: 4px;
@@ -41,7 +127,7 @@
 }
 .terminal [data-ui='trading-grid'] > section {
   min-width: 0;
-  background: white;
+  background: var(--surface);
   border: none;
   border-radius: 8px;
   margin: 0;
@@ -62,7 +148,7 @@
 }
 .terminal [data-ui~='order-type-tabs'] button[data-ui~='active'] {
   border-color: #f0b90b;
-  color: #1e2329;
+  color: var(--text);
 }
 .forms {
   display: grid;
@@ -73,7 +159,7 @@
   min-width: 0;
 }
 .forms form > button:first-child {
-  color: #966d00;
+  color: var(--warning);
 }
 .forms form button[type='submit'] {
   background: #029b69;
@@ -86,7 +172,7 @@
   opacity: 0.5;
 }
 .notice {
-  color: #a24537;
+  color: var(--negative);
   margin-top: 8px;
   font-size: 12px;
 }
@@ -109,14 +195,14 @@
   grid-area: assets;
 }
 .assets > div {
-  border-top: 1px solid #edf0f3;
+  border-top: 1px solid var(--line);
   padding: 12px 0;
 }
 .assets p {
   display: flex;
   justify-content: space-between;
   margin-top: 6px;
-  color: #66758a;
+  color: var(--muted);
 }
 @container (max-width:480px) {
   .forms {
@@ -134,10 +220,6 @@
 .terminal button,
 .modes button {
   font: inherit;
-}
-.terminal > .modes {
-  font-size: 14px;
-  margin-bottom: 10px;
 }
 .terminal [data-ui~='market-stat'] {
   gap: 3px;
@@ -190,19 +272,19 @@
   line-height: 20px;
   padding: 3px 7px;
   border-radius: 4px;
-  color: #66758a;
+  color: var(--muted);
 }
 .intervals button:hover,
 .intervals button[aria-pressed='true'] {
-  background: #f5f7fa;
-  color: #946d00;
+  background: var(--soft);
+  color: var(--warning);
   font-weight: 650;
 }
 .plot {
   position: relative;
   min-width: 0;
   font-size: 11px;
-  color: #66758a;
+  color: var(--muted);
 }
 .host {
   position: absolute;
@@ -226,12 +308,12 @@
 }
 .legend em,
 .legend time {
-  color: #66758a;
+  color: var(--muted);
   font-style: normal;
 }
 .empty {
   margin: auto;
-  color: #66758a;
+  color: var(--muted);
   text-align: center;
 }
 .terminal [data-ui~='orderbook'] .modes {
@@ -257,7 +339,7 @@
 .terminal [data-ui='book-columns'],
 .trades > div:first-of-type {
   font-size: 11px;
-  color: #66758a;
+  color: var(--muted);
   margin: 0;
   padding-bottom: 6px;
   line-height: 18px;
@@ -292,7 +374,7 @@
   text-overflow: ellipsis;
 }
 .assets bdi {
-  color: #253245;
+  color: var(--text);
 }
 .terminal [data-ui~='order-type-tabs'] {
   justify-content: flex-start;
@@ -325,7 +407,7 @@
   align-items: center;
   gap: 8px;
   border: 1px solid transparent;
-  background: #f5f7fa;
+  background: var(--soft);
   border-radius: 6px;
   padding-inline: 10px;
   font-size: 12px;
@@ -368,7 +450,7 @@
 .forms [data-ui='available-row'] strong,
 .forms [data-ui='order-summary'] strong {
   font-size: 12px;
-  color: #283544;
+  color: var(--text);
 }
 .forms [data-ui='amount-presets'] button {
   font-size: 11px;
@@ -476,7 +558,7 @@
   appearance: none;
   display: block;
   height: 4px;
-  background: #e6eaf0;
+  background: var(--line);
   border-radius: 4px;
   margin: 8px 0;
   cursor: pointer;
@@ -487,7 +569,7 @@
   height: 12px;
   border: 2px solid #bd9100;
   transform: rotate(45deg);
-  background: white;
+  background: var(--surface);
   border-radius: 2px;
 }
 .slider::-moz-range-thumb {
@@ -495,7 +577,7 @@
   height: 9px;
   border: 2px solid #bd9100;
   transform: rotate(45deg);
-  background: white;
+  background: var(--surface);
   border-radius: 2px;
 }
 .forms [data-ui='input-unit'] input {

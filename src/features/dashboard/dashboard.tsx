@@ -72,7 +72,7 @@ export function Dashboard() {
             <Link
               href="/wallet?action=withdraw"
               data-ui="button secondary"
-              className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--accent)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--accent-dark)] [&[data-ui~='secondary']]:[background:#fff] [&[data-ui~='secondary']]:[border-top-color:#e4e9ef] [&[data-ui~='secondary']]:[border-right-color:#e4e9ef] [&[data-ui~='secondary']]:[border-bottom-color:#e4e9ef] [&[data-ui~='secondary']]:[border-left-color:#e4e9ef] [&[data-ui~='secondary']]:[color:#657183] [&[data-ui~='secondary']:hover]:[background:#f6f8fa] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
+              className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--action)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--action-hover)] [&[data-ui~='secondary']]:[background:var(--surface)] [&[data-ui~='secondary']]:[border-top-color:var(--line)] [&[data-ui~='secondary']]:[border-right-color:var(--line)] [&[data-ui~='secondary']]:[border-bottom-color:var(--line)] [&[data-ui~='secondary']]:[border-left-color:var(--line)] [&[data-ui~='secondary']]:[color:var(--subtle)] [&[data-ui~='secondary']:hover]:[background:var(--soft)] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
             >
               <ArrowUpLeft size={17} />
               برداشت
@@ -80,7 +80,7 @@ export function Dashboard() {
             <Link
               href="/wallet?action=deposit"
               data-ui="button primary"
-              className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--accent)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--accent-dark)] [&[data-ui~='secondary']]:[background:#fff] [&[data-ui~='secondary']]:[border-top-color:#e4e9ef] [&[data-ui~='secondary']]:[border-right-color:#e4e9ef] [&[data-ui~='secondary']]:[border-bottom-color:#e4e9ef] [&[data-ui~='secondary']]:[border-left-color:#e4e9ef] [&[data-ui~='secondary']]:[color:#657183] [&[data-ui~='secondary']:hover]:[background:#f6f8fa] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
+              className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--action)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--action-hover)] [&[data-ui~='secondary']]:[background:var(--surface)] [&[data-ui~='secondary']]:[border-top-color:var(--line)] [&[data-ui~='secondary']]:[border-right-color:var(--line)] [&[data-ui~='secondary']]:[border-bottom-color:var(--line)] [&[data-ui~='secondary']]:[border-left-color:var(--line)] [&[data-ui~='secondary']]:[color:var(--subtle)] [&[data-ui~='secondary']:hover]:[background:var(--soft)] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
             >
               <Plus size={17} />
               افزایش موجودی
@@ -96,14 +96,14 @@ export function Dashboard() {
           <div data-ui="portfolio-topline" className="flex items-center justify-between">
             <span
               data-ui="eyebrow"
-              className="flex items-center [gap:7px] [color:#738377] [font-size:var(--text-sm)]"
+              className="flex items-center [gap:7px] [color:var(--muted)] [font-size:var(--text-sm)]"
             >
               <Wallet size={17} />
               ارزش کل دارایی‌ها
             </span>
             <button
               data-ui="icon-button"
-              className="inline-flex items-center justify-center [width:30px] [height:30px] [border-radius:7px] [color:#8d99a7] [padding-top:0] [padding-right:0] [padding-bottom:0] [padding-left:0] [@media(width<=640px)]:[min-width:44px] [@media(width<=640px)]:[min-height:44px] [@media(width>640px)]:[@media(width<=800px)]:[min-width:34px] [@media(width>640px)]:[@media(width<=800px)]:[min-height:34px] [&:hover]:[background:#f3f6f7] [&:hover]:[color:var(--text)]"
+              className="inline-flex items-center justify-center [width:30px] [height:30px] [border-radius:7px] [color:var(--muted)] [padding-top:0] [padding-right:0] [padding-bottom:0] [padding-left:0] [@media(width<=640px)]:[min-width:44px] [@media(width<=640px)]:[min-height:44px] [@media(width>640px)]:[@media(width<=800px)]:[min-width:34px] [@media(width>640px)]:[@media(width<=800px)]:[min-height:34px] [&:hover]:[background:var(--soft)] [&:hover]:[color:var(--text)]"
               onClick={() => setVisible(!visible)}
               aria-label={visible ? 'پنهان کردن موجودی' : 'نمایش موجودی'}
             >
@@ -112,19 +112,19 @@ export function Dashboard() {
           </div>
           <div
             data-ui="portfolio-total"
-            className="[margin-top:22px] [font-size:37px] font-bold [letter-spacing:-1.5px] [line-height:1.5] [@media(width<=640px)]:[font-size:36px] [@media(width>640px)]:[@media(width<=1000px)]:[font-size:27px] [@media(width>1000px)]:[@media(width<=1250px)]:[font-size:31px] [@media(width>1650px)]:[font-size:42px] [&_[data-ui~='money']]:[gap:9px] [&_small]:[font-size:var(--text-sm)] [&_small]:[letter-spacing:0] [&_small]:[color:#8b9d93]"
+            className="[margin-top:22px] [font-size:37px] font-bold [letter-spacing:-1.5px] [line-height:1.5] [@media(width<=640px)]:[font-size:36px] [@media(width>640px)]:[@media(width<=1000px)]:[font-size:27px] [@media(width>1000px)]:[@media(width<=1250px)]:[font-size:31px] [@media(width>1650px)]:[font-size:42px] [&_[data-ui~='money']]:[gap:9px] [&_small]:[font-size:var(--text-sm)] [&_small]:[letter-spacing:0] [&_small]:[color:var(--muted)]"
           >
             {wallet.isPending ? '…' : visible ? <Money value={total} /> : <span>••••••••</span>}
           </div>
           <p
             data-ui="portfolio-caption"
-            className="[font-size:var(--text-xs)] [color:#66758a] [margin-top:4px]"
+            className="[font-size:var(--text-xs)] [color:var(--muted)] [margin-top:4px]"
           >
             برآورد دارایی‌ها بر اساس قیمت فعلی بازار
           </p>
           <div
             data-ui="portfolio-details"
-            className="grid [grid-template-columns:1fr_1fr] [gap:20px] [margin-top:25px] [padding-top:21px] [border-top-width:1px] [border-top-style:solid] [border-top-color:#e9efeb] [@media(width>640px)]:[@media(width<=1000px)]:[gap:10px] [@media(width<=640px)]:[margin-top:23px] [@media(width>1650px)]:[margin-top:30px] [&_>_div]:flex [&_>_div]:flex-col [&_>_div]:[gap:5px] [&_>_div_+_div]:[border-right-width:1px] [&_>_div_+_div]:[border-right-style:solid] [&_>_div_+_div]:[border-right-color:#e5ede8] [&_>_div_+_div]:[padding-right:27px] [&_span]:[font-size:var(--text-xs)] [&_span]:[color:#66758a] [&_strong]:[font-size:var(--text-base)] [&_strong]:font-semibold [&_small]:[font-size:var(--text-xs)] [&_small]:[color:#66758a] [&_small]:font-normal [@media(width<=640px)]:[&_>_div_+_div]:[padding-right:23px] [@media(width>640px)]:[@media(width<=1000px)]:[&_>_div_+_div]:[padding-right:15px]"
+            className="grid [grid-template-columns:1fr_1fr] [gap:20px] [margin-top:25px] [padding-top:21px] [border-top-width:1px] [border-top-style:solid] [border-top-color:var(--line)] [@media(width>640px)]:[@media(width<=1000px)]:[gap:10px] [@media(width<=640px)]:[margin-top:23px] [@media(width>1650px)]:[margin-top:30px] [&_>_div]:flex [&_>_div]:flex-col [&_>_div]:[gap:5px] [&_>_div_+_div]:[border-right-width:1px] [&_>_div_+_div]:[border-right-style:solid] [&_>_div_+_div]:[border-right-color:var(--line)] [&_>_div_+_div]:[padding-right:27px] [&_span]:[font-size:var(--text-xs)] [&_span]:[color:var(--muted)] [&_strong]:[font-size:var(--text-base)] [&_strong]:font-semibold [&_small]:[font-size:var(--text-xs)] [&_small]:[color:var(--muted)] [&_small]:font-normal [@media(width<=640px)]:[&_>_div_+_div]:[padding-right:23px] [@media(width>640px)]:[@media(width<=1000px)]:[&_>_div_+_div]:[padding-right:15px]"
           >
             <div>
               <span>موجودی تومان</span>
@@ -142,7 +142,7 @@ export function Dashboard() {
           {wallet.error && (
             <p
               data-ui="inline-error"
-              className="[font-size:var(--text-xs)] [color:var(--error-text)] [background:#fff1f3] [padding-top:10px] [padding-right:12px] [padding-bottom:10px] [padding-left:12px] [border-radius:7px] [line-height:1.9] [&_[data-ui~='text-link']]:[color:var(--error-text)]"
+              className="[font-size:var(--text-xs)] [color:var(--error-text)] [background:var(--negative-soft)] [padding-top:10px] [padding-right:12px] [padding-bottom:10px] [padding-left:12px] [border-radius:7px] [line-height:1.9] [&_[data-ui~='text-link']]:[color:var(--error-text)]"
               role="alert"
             >
               دریافت موجودی انجام نشد.{' '}
@@ -186,7 +186,7 @@ export function Dashboard() {
           )}
           <div
             data-ui="chart-footnote"
-            className="flex justify-between [border-top-width:1px] [border-top-style:solid] [border-top-color:#f0f3f5] [padding-top:var(--space-3)] [padding-right:var(--space-5)] [padding-bottom:var(--space-3)] [padding-left:var(--space-5)] [font-size:var(--text-xs)] [color:#66758a]"
+            className="flex justify-between [border-top-width:1px] [border-top-style:solid] [border-top-color:var(--line)] [padding-top:var(--space-3)] [padding-right:var(--space-5)] [padding-bottom:var(--space-3)] [padding-left:var(--space-5)] [font-size:var(--text-xs)] [color:var(--muted)]"
           >
             <span>روند معاملات اخیر</span>
             <span
@@ -206,7 +206,7 @@ export function Dashboard() {
         <Panel appearance="metric">
           <span
             data-ui="metric-icon teal"
-            className="inline-flex items-center justify-center [width:41px] [height:41px] [border-radius:12px] shrink-0 [color:#19a488] [background:#effaf5] [@media(width<=640px)]:[width:31px] [@media(width<=640px)]:[height:31px] [@media(width>640px)]:[@media(width<=1000px)]:[width:30px] [@media(width>640px)]:[@media(width<=1000px)]:[height:30px] [@media(width>1000px)]:[@media(width<=1250px)]:[width:35px] [@media(width>1000px)]:[@media(width<=1250px)]:[height:35px] [@media(width<=1250px)]:[border-radius:10px]"
+            className="inline-flex items-center justify-center [width:41px] [height:41px] [border-radius:12px] shrink-0 [color:var(--positive)] [background:var(--accent-soft)] [@media(width<=640px)]:[width:31px] [@media(width<=640px)]:[height:31px] [@media(width>640px)]:[@media(width<=1000px)]:[width:30px] [@media(width>640px)]:[@media(width<=1000px)]:[height:30px] [@media(width>1000px)]:[@media(width<=1250px)]:[width:35px] [@media(width>1000px)]:[@media(width<=1250px)]:[height:35px] [@media(width<=1250px)]:[border-radius:10px]"
           >
             <ArrowLeftRight size={20} />
           </span>
@@ -219,7 +219,7 @@ export function Dashboard() {
           <Link
             href="/orders"
             data-ui="icon-button"
-            className="inline-flex items-center justify-center [width:30px] [height:30px] [border-radius:7px] [color:#8d99a7] [padding-top:0] [padding-right:0] [padding-bottom:0] [padding-left:0] [@media(width<=640px)]:[min-width:44px] [@media(width<=640px)]:[min-height:44px] [@media(width>640px)]:[@media(width<=800px)]:[min-width:34px] [@media(width>640px)]:[@media(width<=800px)]:[min-height:34px] [&:hover]:[background:#f3f6f7] [&:hover]:[color:var(--text)]"
+            className="inline-flex items-center justify-center [width:30px] [height:30px] [border-radius:7px] [color:var(--muted)] [padding-top:0] [padding-right:0] [padding-bottom:0] [padding-left:0] [@media(width<=640px)]:[min-width:44px] [@media(width<=640px)]:[min-height:44px] [@media(width>640px)]:[@media(width<=800px)]:[min-width:34px] [@media(width>640px)]:[@media(width<=800px)]:[min-height:34px] [&:hover]:[background:var(--soft)] [&:hover]:[color:var(--text)]"
             aria-label="مشاهده سفارش‌ها"
           >
             <ChevronLeft size={18} />
@@ -228,7 +228,7 @@ export function Dashboard() {
         <Panel appearance="metric">
           <span
             data-ui="metric-icon blue"
-            className="inline-flex items-center justify-center [width:41px] [height:41px] [border-radius:12px] shrink-0 [color:#5e83d5] [background:#f0f4fe] [@media(width<=640px)]:[width:31px] [@media(width<=640px)]:[height:31px] [@media(width>640px)]:[@media(width<=1000px)]:[width:30px] [@media(width>640px)]:[@media(width<=1000px)]:[height:30px] [@media(width>1000px)]:[@media(width<=1250px)]:[width:35px] [@media(width>1000px)]:[@media(width<=1250px)]:[height:35px] [@media(width<=1250px)]:[border-radius:10px]"
+            className="inline-flex items-center justify-center [width:41px] [height:41px] [border-radius:12px] shrink-0 [color:var(--blue)] [background:var(--blue-soft)] [@media(width<=640px)]:[width:31px] [@media(width<=640px)]:[height:31px] [@media(width>640px)]:[@media(width<=1000px)]:[width:30px] [@media(width>640px)]:[@media(width<=1000px)]:[height:30px] [@media(width>1000px)]:[@media(width<=1250px)]:[width:35px] [@media(width>1000px)]:[@media(width<=1250px)]:[height:35px] [@media(width<=1250px)]:[border-radius:10px]"
           >
             <Wallet size={20} />
           </span>
@@ -246,7 +246,7 @@ export function Dashboard() {
           <Link
             href="/wallet"
             data-ui="icon-button"
-            className="inline-flex items-center justify-center [width:30px] [height:30px] [border-radius:7px] [color:#8d99a7] [padding-top:0] [padding-right:0] [padding-bottom:0] [padding-left:0] [@media(width<=640px)]:[min-width:44px] [@media(width<=640px)]:[min-height:44px] [@media(width>640px)]:[@media(width<=800px)]:[min-width:34px] [@media(width>640px)]:[@media(width<=800px)]:[min-height:34px] [&:hover]:[background:#f3f6f7] [&:hover]:[color:var(--text)]"
+            className="inline-flex items-center justify-center [width:30px] [height:30px] [border-radius:7px] [color:var(--muted)] [padding-top:0] [padding-right:0] [padding-bottom:0] [padding-left:0] [@media(width<=640px)]:[min-width:44px] [@media(width<=640px)]:[min-height:44px] [@media(width>640px)]:[@media(width<=800px)]:[min-width:34px] [@media(width>640px)]:[@media(width<=800px)]:[min-height:34px] [&:hover]:[background:var(--soft)] [&:hover]:[color:var(--text)]"
             aria-label="مشاهده دارایی‌ها"
           >
             <ChevronLeft size={18} />
@@ -255,7 +255,7 @@ export function Dashboard() {
         <Panel appearance="metric">
           <span
             data-ui="metric-icon purple"
-            className="inline-flex items-center justify-center [width:41px] [height:41px] [border-radius:12px] shrink-0 [color:#9a7fd2] [background:#f6f2fe] [@media(width<=640px)]:[width:31px] [@media(width<=640px)]:[height:31px] [@media(width>640px)]:[@media(width<=1000px)]:[width:30px] [@media(width>640px)]:[@media(width<=1000px)]:[height:30px] [@media(width>1000px)]:[@media(width<=1250px)]:[width:35px] [@media(width>1000px)]:[@media(width<=1250px)]:[height:35px] [@media(width<=1250px)]:[border-radius:10px]"
+            className="inline-flex items-center justify-center [width:41px] [height:41px] [border-radius:12px] shrink-0 [color:var(--purple)] [background:var(--purple-soft)] [@media(width<=640px)]:[width:31px] [@media(width<=640px)]:[height:31px] [@media(width>640px)]:[@media(width<=1000px)]:[width:30px] [@media(width>640px)]:[@media(width<=1000px)]:[height:30px] [@media(width>1000px)]:[@media(width<=1250px)]:[width:35px] [@media(width>1000px)]:[@media(width<=1250px)]:[height:35px] [@media(width<=1250px)]:[border-radius:10px]"
           >
             <ShieldCheck size={20} />
           </span>
@@ -268,7 +268,7 @@ export function Dashboard() {
           <Link
             href="/settings"
             data-ui="icon-button"
-            className="inline-flex items-center justify-center [width:30px] [height:30px] [border-radius:7px] [color:#8d99a7] [padding-top:0] [padding-right:0] [padding-bottom:0] [padding-left:0] [@media(width<=640px)]:[min-width:44px] [@media(width<=640px)]:[min-height:44px] [@media(width>640px)]:[@media(width<=800px)]:[min-width:34px] [@media(width>640px)]:[@media(width<=800px)]:[min-height:34px] [&:hover]:[background:#f3f6f7] [&:hover]:[color:var(--text)]"
+            className="inline-flex items-center justify-center [width:30px] [height:30px] [border-radius:7px] [color:var(--muted)] [padding-top:0] [padding-right:0] [padding-bottom:0] [padding-left:0] [@media(width<=640px)]:[min-width:44px] [@media(width<=640px)]:[min-height:44px] [@media(width>640px)]:[@media(width<=800px)]:[min-width:34px] [@media(width>640px)]:[@media(width<=800px)]:[min-height:34px] [&:hover]:[background:var(--soft)] [&:hover]:[color:var(--text)]"
             aria-label="مشاهده امنیت حساب"
           >
             <ChevronLeft size={18} />
@@ -316,12 +316,12 @@ export function Dashboard() {
                 {entries.data?.entries.slice(0, 3).map((e) => (
                   <div
                     data-ui="activity-row"
-                    className="flex items-center [gap:11px] [padding-top:16px] [padding-right:0] [padding-bottom:16px] [padding-left:0] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:#f0f2f5] [@media(width<=640px)]:grid [@media(width<=640px)]:[gap:var(--space-2)_var(--space-3)] [@media(width<=640px)]:[grid-template-columns:auto_minmax(0,_1fr)] [&:last-child]:[border-bottom-width:0] [&:last-child]:[border-bottom-style:none] [&:last-child]:[border-bottom-color:currentColor] [&_>_div]:flex [&_>_div]:flex-col [&_>_div]:[gap:3px] [&_>_div]:[flex:1] [&_strong]:[font-size:var(--text-sm)] [&_strong]:font-semibold [&_small]:[font-size:var(--text-xs)] [&_small]:[color:#66758a] [&_>_[data-ui~='money']]:[font-size:var(--text-sm)] [&_>_[data-ui~='money']]:[color:#5c6a7b] [&_>_[data-ui~='money']]:[margin-left:12px] [@media(width<=640px)]:[&_>_[data-ui~='money']]:[margin-left:0] [@media(width<=640px)]:[&_>_[data-ui~='money']]:[margin-top:0] [@media(width<=640px)]:[&_>_[data-ui~='money']]:[margin-right:0] [@media(width<=640px)]:[&_>_[data-ui~='money']]:[margin-bottom:0] [@media(width<=640px)]:[&_>_[data-ui~='money']]:[grid-column:2] [@media(width<=640px)]:[&_>_[data-ui~='money']]:[justify-self:start] [@media(width<=640px)]:[&_>_[data-ui~='status-badge']]:hidden"
+                    className="flex items-center [gap:11px] [padding-top:16px] [padding-right:0] [padding-bottom:16px] [padding-left:0] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:var(--line)] [@media(width<=640px)]:grid [@media(width<=640px)]:[gap:var(--space-2)_var(--space-3)] [@media(width<=640px)]:[grid-template-columns:auto_minmax(0,_1fr)] [&:last-child]:[border-bottom-width:0] [&:last-child]:[border-bottom-style:none] [&:last-child]:[border-bottom-color:currentColor] [&_>_div]:flex [&_>_div]:flex-col [&_>_div]:[gap:3px] [&_>_div]:[flex:1] [&_strong]:[font-size:var(--text-sm)] [&_strong]:font-semibold [&_small]:[font-size:var(--text-xs)] [&_small]:[color:var(--muted)] [&_>_[data-ui~='money']]:[font-size:var(--text-sm)] [&_>_[data-ui~='money']]:[color:var(--subtle)] [&_>_[data-ui~='money']]:[margin-left:12px] [@media(width<=640px)]:[&_>_[data-ui~='money']]:[margin-left:0] [@media(width<=640px)]:[&_>_[data-ui~='money']]:[margin-top:0] [@media(width<=640px)]:[&_>_[data-ui~='money']]:[margin-right:0] [@media(width<=640px)]:[&_>_[data-ui~='money']]:[margin-bottom:0] [@media(width<=640px)]:[&_>_[data-ui~='money']]:[grid-column:2] [@media(width<=640px)]:[&_>_[data-ui~='money']]:[justify-self:start] [@media(width<=640px)]:[&_>_[data-ui~='status-badge']]:hidden"
                     key={e.id}
                   >
                     <span
                       data-ui="activity-icon"
-                      className="[width:32px] [height:32px] [background:#eff8f4] [border-radius:9px] [color:#49a98e] grid place-items-center"
+                      className="[width:32px] [height:32px] [background:var(--accent-soft)] [border-radius:9px] [color:var(--positive)] grid place-items-center"
                     >
                       <ArrowDownLeft size={17} />
                     </span>
@@ -358,7 +358,7 @@ export function Dashboard() {
           >
             <div
               data-ui="allocation-donut"
-              className="[width:148px] [height:148px] [border-radius:50%] [margin-top:14px] mr-auto [margin-bottom:23px] ml-auto grid place-items-center [transform:rotate(-90deg)] [@media(width>1650px)]:[width:170px] [@media(width>1650px)]:[height:170px] [@media(width>1650px)]:[margin-top:23px] [@media(width>1650px)]:[margin-bottom:30px] [@media(width<=640px)]:[margin-top:5px] [@media(width<=640px)]:[margin-bottom:22px] [&_>_span]:flex [&_>_span]:items-center [&_>_span]:justify-center [&_>_span]:flex-col [&_>_span]:[background:white] [&_>_span]:[width:117px] [&_>_span]:[height:117px] [&_>_span]:[border-radius:50%] [&_>_span]:[transform:rotate(90deg)] [&_strong]:[font-size:27px] [&_strong]:font-semibold [&_strong]:[line-height:1.5] [&_small]:[font-size:var(--text-xs)] [&_small]:[color:#66758a] [@media(width>1650px)]:[&_>_span]:[width:137px] [@media(width>1650px)]:[&_>_span]:[height:137px]"
+              className="[width:148px] [height:148px] [border-radius:50%] [margin-top:14px] mr-auto [margin-bottom:23px] ml-auto grid place-items-center [transform:rotate(-90deg)] [@media(width>1650px)]:[width:170px] [@media(width>1650px)]:[height:170px] [@media(width>1650px)]:[margin-top:23px] [@media(width>1650px)]:[margin-bottom:30px] [@media(width<=640px)]:[margin-top:5px] [@media(width<=640px)]:[margin-bottom:22px] [&_>_span]:flex [&_>_span]:items-center [&_>_span]:justify-center [&_>_span]:flex-col [&_>_span]:[background:var(--surface)] [&_>_span]:[width:117px] [&_>_span]:[height:117px] [&_>_span]:[border-radius:50%] [&_>_span]:[transform:rotate(90deg)] [&_strong]:[font-size:27px] [&_strong]:font-semibold [&_strong]:[line-height:1.5] [&_small]:[font-size:var(--text-xs)] [&_small]:[color:var(--muted)] [@media(width>1650px)]:[&_>_span]:[width:137px] [@media(width>1650px)]:[&_>_span]:[height:137px]"
               style={{
                 background: `conic-gradient(${(wallet.data?.balances ?? [])
                   .filter((b) => Number(b.available) + Number(b.frozen) + Number(b.locked) > 0)
@@ -381,7 +381,7 @@ export function Dashboard() {
             </div>
             <div
               data-ui="allocation-list"
-              className="[padding-top:0] [padding-right:var(--space-5)] [padding-bottom:0] [padding-left:var(--space-5)] [@media(width<=640px)]:grid [@media(width<=640px)]:[grid-template-columns:1fr_1fr] [@media(width<=640px)]:[gap:10px_25px] [&_>_div]:flex [&_>_div]:items-center [&_>_div]:[gap:7px] [&_>_div]:[font-size:var(--text-sm)] [&_>_div]:[margin-bottom:16px] [&_>_div]:[color:#66758a] [&_strong]:mr-auto [&_strong]:[font-size:var(--text-sm)] [&_strong]:font-medium [&_strong]:[color:#596878] [@media(width<=640px)]:[&_>_div]:[margin-bottom:6px] [@media(width>1650px)]:[&_>_div]:[margin-bottom:19px]"
+              className="[padding-top:0] [padding-right:var(--space-5)] [padding-bottom:0] [padding-left:var(--space-5)] [@media(width<=640px)]:grid [@media(width<=640px)]:[grid-template-columns:1fr_1fr] [@media(width<=640px)]:[gap:10px_25px] [&_>_div]:flex [&_>_div]:items-center [&_>_div]:[gap:7px] [&_>_div]:[font-size:var(--text-sm)] [&_>_div]:[margin-bottom:16px] [&_>_div]:[color:var(--muted)] [&_strong]:mr-auto [&_strong]:[font-size:var(--text-sm)] [&_strong]:font-medium [&_strong]:[color:var(--subtle)] [@media(width<=640px)]:[&_>_div]:[margin-bottom:6px] [@media(width>1650px)]:[&_>_div]:[margin-bottom:19px]"
             >
               {wallet.data?.balances
                 .filter((b) => Number(b.available) + Number(b.frozen) + Number(b.locked) > 0)
@@ -410,7 +410,7 @@ export function Dashboard() {
           <Link
             href="/wallet"
             data-ui="allocation-link"
-            className="flex items-center justify-center [gap:7px] [margin-top:19px] [margin-right:20px] [margin-bottom:9px] [margin-left:20px] [padding-top:12px] [padding-right:12px] [padding-bottom:12px] [padding-left:12px] [border-top-width:1px] [border-top-style:solid] [border-top-color:var(--line)] [color:#66758a] [font-size:var(--text-sm)] [@media(width<=640px)]:[margin-top:20px]"
+            className="flex items-center justify-center [gap:7px] [margin-top:19px] [margin-right:20px] [margin-bottom:9px] [margin-left:20px] [padding-top:12px] [padding-right:12px] [padding-bottom:12px] [padding-left:12px] [border-top-width:1px] [border-top-style:solid] [border-top-color:var(--line)] [color:var(--muted)] [font-size:var(--text-sm)] [@media(width<=640px)]:[margin-top:20px]"
           >
             مدیریت دارایی‌ها <ArrowUpLeft size={15} />
           </Link>
