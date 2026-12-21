@@ -264,3 +264,64 @@
 :root:has([data-design]) select {
   background-color: var(--surface);
 }
+
+/* Submenu rows align with the parent label rather than adding another icon column. */
+[data-ui~='sidebar'] [data-ui='trading-submenu'] {
+  list-style: none;
+  margin: 2px 0 10px;
+  margin-inline-start: 22px;
+  padding: 0;
+  border: 0;
+  border-inline-start: 1px solid var(--line);
+}
+[data-ui='trading-submenu-link'] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  margin: 3px 0;
+  padding: 6px 8px;
+  border-radius: 7px;
+  color: var(--subtle);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+[data-ui='trading-submenu-dot'] {
+  width: 4px;
+  height: 4px;
+  flex: 0 0 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+}
+[data-ui='trading-submenu-link']:hover {
+  background: var(--soft);
+  color: var(--text);
+}
+[data-ui='trading-submenu-link'][aria-current='page'] {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+[data-ui='trading-submenu-link'][aria-current='page'] [data-ui='trading-submenu-dot'] {
+  opacity: 1;
+}
+[data-ui='trading-submenu-link']:focus-visible,
+[data-trading-trigger]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+[data-design='classic'] [data-ui='trading-submenu-link'] {
+  border-radius: 5px;
+}
+[data-design='aurora'] [data-ui='trading-submenu-link'] {
+  border-radius: 18px;
+}
+@media (min-width: 801px) and (not (pointer: coarse)) {
+  [data-design='compact'] [data-ui~='sidebar']:not(:hover, :has(:focus-visible)) {
+    & [data-ui='trading-submenu'],
+    & [data-ui='trading-chevron'] {
+      display: none;
+    }
+  }
+}
