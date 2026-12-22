@@ -28,79 +28,92 @@ export function AssetAllocation({
     .filter(({ value }) => Number.isFinite(value) && value > 0)
     .sort((a, b) => b.value - a.value);
   const total = priced.reduce((sum, { value }) => sum + value, 0);
-  let cumulative = 0;
-  const slices = priced.map((asset, index) => {
-    const start = cumulative;
-    cumulative += asset.value;
+  let offset = 0;
+  const allocations = priced.map((asset, index) => {
+    const start = offset;
+    offset += asset.value / total;
     return {
+      start,
+      end: offset,
       ...asset,
       color: colors[index % colors.length],
-      start: (start / total) * 100,
-      end: (cumulative / total) * 100,
+      share: (asset.value / total) * 100,
     };
   });
 
   return (
-    <div className="mb-4">
-      <Panel>
-        <PanelTitle title="ترکیب دارایی‌ها" subtitle="سهم هر دارایی از ارزش سبد به تومان" />
-        {!loading && hidden ? (
-          <p className="px-6 pb-6 text-sm text-[var(--muted)]">موجودی‌ها پنهان هستند.</p>
-        ) : (
-          <State loading={loading} error={error} retry={retry}>
-            {slices.length ? (
-              <div className="grid items-center gap-6 px-5 pb-6 sm:grid-cols-[200px_minmax(0,1fr)]">
-                <div
+    <Panel>
+      <PanelTitle title="ترکیب دارایی‌ها" />
+      {!loading && hidden ? (
+        <p className="px-6 pb-6 text-sm text-[var(--muted)]">موجودی‌ها پنهان هستند.</p>
+      ) : (
+        <State loading={loading} error={error} retry={retry}>
+          {allocations.length ? (
+            <div className="@container px-[var(--space-5)] pb-5 max-sm:px-[var(--space-4)]">
+              <div className="flex flex-col items-center gap-5 @min-[320px]:flex-row">
+                <svg
                   aria-hidden="true"
-                  className="mx-auto grid size-44 place-items-center rounded-full sm:size-48"
-                  style={{
-                    background: `conic-gradient(${slices.map(({ color, start, end }) => `${color} ${start}% ${end}%`).join(', ')})`,
-                  }}
+                  viewBox="-54 -54 108 108"
+                  className="size-32 shrink-0 @min-[320px]:size-[30%] max-w-36"
                 >
-                  <span className="grid size-3/4 place-content-center rounded-full bg-[var(--surface)] text-center">
-                    <strong className="text-xl">{number(slices.length)}</strong>
-                    <span className="text-xs text-[var(--muted)]">دارایی در نمودار</span>
-                  </span>
-                </div>
-                <ul aria-label="سهم دارایی‌ها" className="divide-y divide-[var(--line)]">
-                  {slices.map(({ asset, value, color }) => (
-                    <li
-                      key={asset}
-                      className="flex flex-wrap items-center justify-between gap-2 py-2"
-                    >
-                      <div className="flex items-center gap-2">
-                        <span
-                          aria-hidden="true"
-                          className="size-2.5 rounded-full"
-                          style={{ background: color }}
-                        />
-                        <AssetLabel asset={asset} />
-                      </div>
-                      <div className="flex items-center gap-3 text-sm">
+                  {allocations.map(({ asset, color, start, end, share }) => {
+                    if (allocations.length === 1) return <circle key={asset} r="50" fill={color} />;
+                    const angle = (start + end) * Math.PI;
+                    const point = (fraction: number) =>
+                      [
+                        50 * Math.sin(fraction * 2 * Math.PI),
+                        -50 * Math.cos(fraction * 2 * Math.PI),
+                      ].join(' ');
+                    return (
+                      <path
+                        key={asset}
+                        fill={color}
+                        stroke="var(--surface)"
+                        strokeWidth="1.5"
+                        strokeLinejoin="round"
+                        transform={`translate(${2 * Math.sin(angle)} ${-2 * Math.cos(angle)})`}
+                        d={`M0 0 L${point(start)} A50 50 0 ${share > 50 ? 1 : 0} 1 ${point(end)} Z`}
+                      />
+                    );
+                  })}
+                </svg>
+                <ul
+                  aria-label="سهم دارایی‌ها"
+                  className="w-full min-w-0 max-h-52 overflow-y-auto divide-y divide-[var(--line)]"
+                >
+                  {allocations.map(({ asset, value, color, share }) => (
+                    <li key={asset} className="flex flex-wrap items-center gap-2 py-1.5">
+                      <span
+                        aria-hidden="true"
+                        className="size-2 rounded-full"
+                        style={{ backgroundColor: color }}
+                      />
+                      <AssetLabel asset={asset} />
+                      <div className="ms-auto flex flex-col items-end gap-1 text-sm tabular-nums">
                         <Money value={value} />
-                        <bdi className="min-w-12 text-end font-semibold">
-                          {number((value / total) * 100, 1)}٪
+                        <bdi className="min-w-14 rounded-md bg-[var(--soft)] px-2 py-1 text-center text-xs font-semibold">
+                          {number(share, 1)}٪
                         </bdi>
                       </div>
                     </li>
                   ))}
                 </ul>
               </div>
-            ) : (
-              <p className="px-6 pb-6 text-sm text-[var(--muted)]">
-                {funded.length
-                  ? 'قیمت بازار برای دارایی‌های شما در دسترس نیست.'
-                  : 'هنوز دارایی با موجودی مثبت ندارید.'}
-              </p>
-            )}
-            {slices.length > 0 && funded.length > slices.length && (
-              <p className="px-6 pb-5 text-xs text-[var(--muted)]">
-                سهم‌ها بر اساس دارایی‌هایی محاسبه شده‌اند که قیمت بازار دارند.
-              </p>
-            )}
-          </State>
-        )}
-      </Panel>
-    </div>
+            </div>
+          ) : (
+            <p className="px-6 pb-6 text-sm text-[var(--muted)]">
+              {funded.length
+                ? 'قیمت بازار برای دارایی‌های شما در دسترس نیست.'
+                : 'هنوز دارایی با موجودی مثبت ندارید.'}
+            </p>
+          )}
+          {allocations.length > 0 && funded.length > allocations.length && (
+            <p className="px-6 pb-5 text-xs text-[var(--muted)]">
+              سهم‌ها بر اساس دارایی‌هایی محاسبه شده‌اند که قیمت بازار دارند.
+            </p>
+          )}
+        </State>
+      )}
+    </Panel>
   );
 }
