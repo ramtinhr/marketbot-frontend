@@ -43,7 +43,7 @@ export function AuctionOffers({
                 <span>آگهی من · برای حذف از فهرست سفارش‌های باز استفاده کنید.</span>
               ) : (
                 <button
-                  className="text-emerald-700"
+                  className="text-[var(--accent-dark)]"
                   onClick={() => {
                     setSelected(offer);
                     setQuantity('');

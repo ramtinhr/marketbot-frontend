@@ -77,7 +77,7 @@ export function Account() {
           >
             <span
               data-ui="metric-icon teal"
-              className="inline-flex items-center justify-center [width:41px] [height:41px] [border-radius:12px] shrink-0 [color:var(--positive)] [background:var(--accent-soft)] [@media(width<=640px)]:[width:31px] [@media(width<=640px)]:[height:31px] [@media(width>640px)]:[@media(width<=1000px)]:[width:30px] [@media(width>640px)]:[@media(width<=1000px)]:[height:30px] [@media(width>1000px)]:[@media(width<=1250px)]:[width:35px] [@media(width>1000px)]:[@media(width<=1250px)]:[height:35px] [@media(width<=1250px)]:[border-radius:10px]"
+              className="inline-flex items-center justify-center [width:41px] [height:41px] [border-radius:12px] shrink-0 [color:var(--accent-dark)] [background:var(--accent-soft)] [@media(width<=640px)]:[width:31px] [@media(width<=640px)]:[height:31px] [@media(width>640px)]:[@media(width<=1000px)]:[width:30px] [@media(width>640px)]:[@media(width<=1000px)]:[height:30px] [@media(width>1000px)]:[@media(width<=1250px)]:[width:35px] [@media(width>1000px)]:[@media(width<=1250px)]:[height:35px] [@media(width<=1250px)]:[border-radius:10px]"
             >
               <ShieldCheck size={22} />
             </span>
