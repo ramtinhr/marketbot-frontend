@@ -5,7 +5,7 @@ import { ui } from '@/lib/ui-styles';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
-import { Plus, ArrowUpLeft, Search, Eye, EyeOff, Landmark } from 'lucide-react';
+import { ArrowDownRight, ArrowUpLeft, ArrowLeftRight, Search, Eye, EyeOff, Landmark } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useWallet, useEntries, useResource } from '@/lib/use-data';
 import { balanceValue, date, number, statusLabel, entryLabel } from '@/lib/format';
@@ -64,6 +64,12 @@ export function WalletPage() {
     setAsset(asset);
     setAction(next);
   };
+  const total = balanceValue(wallet.data);
+  const available = wallet.data?.balances.reduce((sum, balance) => {
+    const price = balance.asset === 'IRT' ? 1 : (wallet.data?.prices[balance.asset] ?? 0);
+    return sum + Number(balance.available) * price;
+  }, 0) ?? 0;
+  const breakdown = tab === 'assets' && total > 0 && !wallet.error;
   const allocation = (
     <AssetAllocation wallet={wallet.data} hidden={!show} loading={wallet.isPending}
       error={wallet.error} retry={() => void wallet.refetch()} />
@@ -76,20 +82,34 @@ export function WalletPage() {
       </header>
       <div className={styles.overview}>
         <div className={tab === 'assets' ? styles.top : undefined}>
-          <section className={styles.summary}>
-            <div className={styles.caption}>
-              ارزش تقریبی دارایی‌ها
-              <button onClick={() => setShow(!show)} aria-label={show ? 'پنهان کردن موجودی' : 'نمایش موجودی'}>
-                {show ? <Eye size={18} /> : <EyeOff size={18} />}
-              </button>
+          <section className={styles.summary} data-compact={!breakdown}>
+            <div className={styles.balance}>
+              <div className={styles.caption}>
+                ارزش تقریبی دارایی‌ها
+                <button onClick={() => setShow(!show)} aria-label={show ? 'پنهان کردن موجودی' : 'نمایش موجودی'}>
+                  {show ? <Eye size={18} /> : <EyeOff size={18} />}
+                </button>
+              </div>
+              <div className={styles.total}>
+                {wallet.isPending ? '…' : wallet.error ? '—' : show ? <Money value={total} /> : '••••••••'}
+              </div>
             </div>
-            <div className={styles.total}>
-              {wallet.isPending ? '…' : wallet.error ? '—' : show ? <Money value={balanceValue(wallet.data)} /> : '••••••••'}
-            </div>
+            {breakdown && (
+              <dl className={styles.breakdown}>
+                <div>
+                  <dt>قابل استفاده</dt>
+                  <dd>{show ? <Money value={available} /> : '••••••'}</dd>
+                </div>
+                <div>
+                  <dt>مسدود و قفل‌شده</dt>
+                  <dd>{show ? <Money value={Math.max(0, total - available)} /> : '••••••'}</dd>
+                </div>
+              </dl>
+            )}
             <div className={styles.actions}>
-              <button className={styles.primary} onClick={() => start('deposit')}><Plus size={18} />واریز</button>
+              <button className={styles.primary} onClick={() => start('deposit')}><ArrowDownRight size={18} />واریز</button>
               <button onClick={() => start('withdraw')}><ArrowUpLeft size={18} />برداشت</button>
-              <Link href="/p2p">حساب گردان بازار</Link>
+              <Link href="/p2p"><ArrowLeftRight size={18} />حساب گردان بازار</Link>
             </div>
           </section>
           {tab === 'assets' && <div className={styles.chart}>{allocation}</div>}

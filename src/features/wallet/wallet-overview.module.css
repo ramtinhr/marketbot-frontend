@@ -14,11 +14,11 @@
   border-radius: 20px;
 }
 .summary {
-  padding: clamp(20px, 3cqw, 34px);
+  padding: 18px 22px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 12px;
+  justify-content: space-evenly;
+  gap: 14px;
   min-width: 0;
   background:
     radial-gradient(
@@ -51,16 +51,75 @@
   place-items: center;
 }
 .total {
-  font-size: clamp(25px, 4cqw, 40px);
+  font-size: clamp(24px, 3cqw, 34px);
   font-weight: 750;
-  line-height: 1.6;
+  line-height: 1.4;
   overflow-x: auto;
   overflow-y: hidden;
-  padding-block: 4px;
+  padding-bottom: 2px;
 }
 .actions {
-  flex-wrap: wrap;
-  margin-top: 12px;
+  display: grid;
+  align-items: stretch;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  gap: 10px;
+}
+.balance {
+  min-width: 0;
+}
+.breakdown {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding-block: 12px;
+  border-block: 1px solid var(--line);
+}
+.breakdown dt {
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+.breakdown dd {
+  font-weight: 600;
+  overflow-x: auto;
+  margin-top: 4px;
+}
+.summary .actions :is(a, button) {
+  padding: 10px 6px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--accent-dark);
+  transition: background 150ms, transform 150ms;
+}
+.actions :is(a, button):active {
+  transform: scale(0.98);
+}
+.summary .actions .primary {
+  background: var(--action);
+  color: white;
+  border-color: transparent;
+}
+@container (min-width: 1250px) {
+  .summary[data-compact="true"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(420px, 62%);
+    align-items: center;
+  }
+}
+@container (max-width: 520px) {
+  .summary {
+    padding: 16px;
+  }
+  .actions {
+    grid-template-columns: 1fr 1fr 1.5fr;
+    gap: 6px;
+  }
+  .summary .actions :is(a, button) {
+    flex-direction: column;
+    font-size: var(--text-xs);
+    gap: 5px;
+    padding: 10px 2px;
+  }
 }
 .actions a,
 .actions button,
@@ -193,13 +252,7 @@
   .metric strong {
     font-size: var(--text-sm);
   }
-  .actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .actions a {
-    grid-column: 1/-1;
-  }
+
 }
 @media (max-width: 640px) {
   .assets table {
@@ -276,6 +329,9 @@
 .heading h1 {
   font-weight: 750;
   font-size: clamp(22px, 3vw, 28px);
+}
+.chart > section {
+  height: 100%;
 }
 .chart {
   display: none;
