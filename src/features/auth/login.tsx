@@ -33,6 +33,7 @@ export function Login() {
   const [phone, setPhone] = useState('');
   const [challenge, setChallenge] = useState('');
   const [code, setCode] = useState('');
+  const [factor, setFactor] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const verifying = useRef(false);
@@ -60,6 +61,7 @@ export function Login() {
         },
       );
       setChallenge(result.challenge_id);
+      setFactor(null);
       setCode('');
       setNow(Date.now());
       setResendAt(Date.now() + result.resend_in * 1000);
@@ -76,6 +78,10 @@ export function Login() {
       setError('کد تأیید باید ۶ رقم باشد.');
       return;
     }
+    if (factor !== null && !/^\d{6}$/.test(digits(factor))) {
+      setError('کد برنامه احراز هویت باید ۶ رقم باشد.');
+      return;
+    }
     verifying.current = true;
     setBusy(true);
     setError('');
@@ -84,7 +90,7 @@ export function Login() {
         signup ? '/auth/signup/phone/verify' : '/auth/web/verify',
         {
           method: 'POST',
-          body: { challenge_id: challenge, code: completedCode },
+          body: { challenge_id: challenge, code: completedCode, authenticator_code: factor === null ? undefined : digits(factor) },
         },
       );
       if (signup) {
@@ -95,9 +101,13 @@ export function Login() {
       await client.invalidateQueries({ queryKey: ['session'] });
       router.replace(destination);
     } catch (e) {
-      if (e instanceof ApiError && ['signup_required', 'account_exists'].includes(e.code)) {
+      if (e instanceof ApiError && ['authenticator_required', 'authenticator_invalid'].includes(e.code)) {
+        setFactor('');
+        setError(e.code === 'authenticator_invalid' ? 'کد برنامه احراز هویت معتبر نیست. کد جدید را وارد کنید.' : '');
+      } else if (e instanceof ApiError && ['signup_required', 'account_exists'].includes(e.code)) {
         setSignup(e.code === 'signup_required');
         setChallenge('');
+        setFactor(null);
         setCode('');
         setError(
           e.code === 'signup_required'
@@ -154,6 +164,7 @@ export function Login() {
               restart={() => {
                 setFlow('');
                 setChallenge('');
+        setFactor(null);
                 setCode('');
                 setError('');
               }}
@@ -210,6 +221,7 @@ export function Login() {
                         disabled={busy}
                         onClick={() => {
                           setChallenge('');
+        setFactor(null);
                           setCode('');
                           setError('');
                         }}
@@ -254,6 +266,11 @@ export function Login() {
                     />
                   </Field>
                 )}
+                {challenge && factor !== null && <label className="grid gap-2">
+                  کد Google Authenticator
+                  <input autoFocus dir="ltr" inputMode="numeric" autoComplete="one-time-code" maxLength={6}
+                    value={factor} onChange={(event) => setFactor(event.target.value)} />
+                </label>}
                 {error && (
                   <p
                     id="login-error"
@@ -268,7 +285,7 @@ export function Login() {
                   data-ui="button primary full"
                   className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--action)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--action-hover)] [&[data-ui~='secondary']]:[background:var(--surface)] [&[data-ui~='secondary']]:[border-top-color:var(--line)] [&[data-ui~='secondary']]:[border-right-color:var(--line)] [&[data-ui~='secondary']]:[border-bottom-color:var(--line)] [&[data-ui~='secondary']]:[border-left-color:var(--line)] [&[data-ui~='secondary']]:[color:var(--subtle)] [&[data-ui~='secondary']:hover]:[background:var(--soft)] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
                   disabled={
-                    busy || (!challenge && wait > 0) || (Boolean(challenge) && code.length !== 6)
+                    busy || (!challenge && wait > 0) || (Boolean(challenge) && code.length !== 6) || (factor !== null && digits(factor).length !== 6)
                   }
                   type="submit"
                 >

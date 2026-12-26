@@ -1,4 +1,6 @@
 'use client';
+import { AppearancePicker } from '@/components/appearance';
+import { AuthenticatorSettings } from './authenticator-settings';
 import { useSession } from '@/lib/use-data';
 import { ShieldCheck, Smartphone, CalendarDays, UserRound, LockKeyhole, Globe } from 'lucide-react';
 import { PageHeading, Panel, PanelTitle, StatusBadge } from '@/components/ui';
@@ -68,6 +70,10 @@ export function Account() {
               <dd>{user?.telegram_id ? 'متصل' : 'متصل نشده'}</dd>
             </div>
           </dl>
+          <div className="flex items-center justify-between gap-3 border-t border-[var(--line)] p-6">
+            <strong>ظاهر برنامه</strong>
+            <AppearancePicker />
+          </div>
         </Panel>
         <Panel>
           <PanelTitle title="امنیت و دسترسی" subtitle="تأییدهای لازم برای دسترسی به دارایی‌ها" />
@@ -103,6 +109,7 @@ export function Account() {
             </div>
             <StatusBadge good>فعال</StatusBadge>
           </div>
+          <AuthenticatorSettings />
           <div
             data-ui="security-explainer"
             className="flex items-start [gap:10px] [background:var(--soft)] [color:var(--muted)] [margin-top:10px] [margin-right:24px] [margin-bottom:24px] [margin-left:24px] [padding-top:15px] [padding-right:15px] [padding-bottom:15px] [padding-left:15px] [border-radius:9px] [font-size:var(--text-xs)] [line-height:2] [@media(width<=640px)]:[margin-right:20px] [@media(width<=640px)]:[margin-left:20px]"
