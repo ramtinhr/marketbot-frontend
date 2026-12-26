@@ -55,6 +55,7 @@ const navigationGroups = [
     label: 'مدیریت حساب',
     links: [
       { href: '/settings', label: 'حساب و امنیت', icon: Settings2 },
+      { href: '/kyc', label: 'احراز هویت', icon: ShieldCheck },
       { href: '/referrals', label: 'دعوت از دوستان', icon: Gift },
     ],
   },
