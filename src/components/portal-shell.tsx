@@ -15,6 +15,8 @@ import {
   Handshake,
   Gift,
   CircleHelp,
+  ChevronDown,
+  ChevronLeft,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -327,13 +329,12 @@ export function PortalShell({ children }: { children: ReactNode }) {
             >
               <CircleHelp size={19} />
             </Link>
-            <span
-              data-ui="avatar small"
-              className="inline-grid place-items-center shrink-0 [width:35px] [height:35px] [border-radius:50%] [font-size:var(--text-base)] font-semibold [color:var(--accent-dark)] [background:var(--accent-soft)] [border-top-width:3px] [border-top-style:solid] [border-top-color:white] [border-right-width:3px] [border-right-style:solid] [border-right-color:white] [border-bottom-width:3px] [border-bottom-style:solid] [border-bottom-color:white] [border-left-width:3px] [border-left-style:solid] [border-left-color:white] [box-shadow:0_0_0_1px_#e7eeeb] [&[data-ui~='small']]:[width:31px] [&[data-ui~='small']]:[height:31px] [&[data-ui~='small']]:[font-size:var(--text-sm)] [&[data-ui~='large']]:[width:56px] [&[data-ui~='large']]:[height:56px] [&[data-ui~='large']]:[font-size:25px]"
-              title={name}
-            >
-              {name.charAt(0)}
-            </span>
+            <AccountMenu
+              key={pathname}
+              name={name}
+              phone={user.phone}
+              onLogout={() => setLogout(true)}
+            />
           </div>
         </header>
         {demo && (
@@ -409,6 +410,104 @@ export function PortalShell({ children }: { children: ReactNode }) {
           </button>
         </div>
       </Modal>
+    </div>
+  );
+}
+
+function AccountMenu({
+  name,
+  phone,
+  onLogout,
+}: {
+  name: string;
+  phone: string;
+  onLogout: () => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    function outside(event: PointerEvent) {
+      if (!root.current?.contains(event.target as Node)) setOpen(false);
+    }
+    document.addEventListener('pointerdown', outside);
+    return () => document.removeEventListener('pointerdown', outside);
+  }, [open]);
+  function close() {
+    setOpen(false);
+    trigger.current?.focus();
+  }
+  return (
+    <div
+      ref={root}
+      className="relative"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (open && event.key === 'Escape') close();
+      }}
+    >
+      <button
+        ref={trigger}
+        aria-label={`فهرست حساب ${name}`}
+        aria-expanded={open}
+        aria-controls="account-links"
+        onClick={() => setOpen(!open)}
+        className="flex h-11 cursor-pointer items-center gap-1.5 rounded-full px-1 text-[var(--subtle)] hover:bg-[var(--soft)] aria-expanded:bg-[var(--soft)]"
+      >
+        <span
+          data-ui="avatar small"
+          className="grid size-8 place-items-center rounded-full bg-[var(--accent-soft)] font-bold text-[var(--accent-dark)]"
+        >
+          {name.charAt(0)}
+        </span>
+        <ChevronDown size={16} className={open ? 'rotate-180' : ''} />
+      </button>
+      <nav
+        hidden={!open}
+        id="account-links"
+        aria-label="مدیریت حساب"
+        className="absolute left-0 top-full z-50 mt-2 w-72 max-w-[calc(100vw-32px)] rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-2 shadow-xl"
+      >
+        <div className="mb-2 flex items-center gap-3 rounded-xl bg-[var(--tint)] p-3">
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[var(--accent-soft)] text-lg font-bold text-[var(--accent-dark)]">
+            {name.charAt(0)}
+          </span>
+          <div className="min-w-0">
+            <strong className="block truncate">{name}</strong>
+            <bdi dir="ltr" className="text-xs text-[var(--subtle)]">
+              {phone}
+            </bdi>
+          </div>
+        </div>
+        {navigationGroups
+          .find((group) => group.id === 'account')
+          ?.links.map(({ href, label, icon: Icon }) => (
+            <Link
+              key={href}
+              href={href}
+              onClick={close}
+              className="flex items-center gap-3 rounded-xl px-3 py-3 hover:bg-[var(--soft)]"
+            >
+              <Icon size={18} className="text-[var(--accent-dark)]" />
+              {label}
+              <ChevronLeft size={15} className="ms-auto text-[var(--muted)]" />
+            </Link>
+          ))}
+        <hr className="my-1 border-[var(--line)]" />
+        <button
+          onClick={() => {
+            close();
+            onLogout();
+          }}
+          className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-[var(--negative)] hover:bg-[var(--negative-soft)]"
+        >
+          <LogOut size={18} />
+          خروج از حساب
+        </button>
+      </nav>
     </div>
   );
 }
