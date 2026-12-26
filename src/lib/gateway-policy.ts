@@ -6,6 +6,7 @@ export function allowedRoute(method: string, path: string): boolean {
       /^p2p\/(orders|payments|market)$/,
       /^crypto\/(assets|deposits|withdrawals)$/,
       /^me$/,
+      /^settings\/security$/,
       /^kyc$/,
       /^account-policy$/,
       /^referrals$/,
@@ -24,6 +25,7 @@ export function allowedRoute(method: string, path: string): boolean {
       /^auction\/orders$/,
     ],
     POST: [
+      /^settings\/security\/(setup|enable|disable)$/,
       /^kyc\/requests$/,
       /^secured-credit\/requests(\/[a-fA-F0-9-]{36}\/cancel)?$/,
       /^payments$/,
