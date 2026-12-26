@@ -9,6 +9,7 @@ export const demoUser: User = {
   created_at: '2025-08-12T10:00:00Z',
 };
 export const demoWallet: Wallet = {
+  secured_credit: { collateral: [], credit: [] },
   assets: ['IRT', 'USDT', 'BTC', 'ETH', 'TON'],
   prices: { USDT: 108450, BTC: 7568230000, ETH: 287540000, TON: 324800 },
   balances: [
