@@ -1,4 +1,5 @@
 'use client';
+import { FundingTerms } from './account-limits';
 import { walletAddressError } from '@/lib/wallet-address';
 import { Select, SelectOption } from '@/components/select';
 import { useRef, useState, type FormEvent } from 'react';
@@ -182,7 +183,8 @@ function CryptoForm({
           { asset: asset.asset, network: asset.network, tx_id: tx.trim() },
         );
         setCredited(result.deposit);
-        void client.invalidateQueries({ queryKey: ['wallet'] });
+        void client.invalidateQueries({ queryKey: ['account-policy'] });
+      void client.invalidateQueries({ queryKey: ['wallet'] });
         void client.invalidateQueries({ queryKey: ['entries'] });
         void client.invalidateQueries({ queryKey: ['crypto-deposits'] });
       });
@@ -221,6 +223,7 @@ function CryptoForm({
         destination: destination.trim(),
         ...(tag ? { destination_tag: tag } : {}),
       });
+      void client.invalidateQueries({ queryKey: ['account-policy'] });
       void client.invalidateQueries({ queryKey: ['wallet'] });
       void client.invalidateQueries({ queryKey: ['entries'] });
       void client.invalidateQueries({ queryKey: ['crypto-withdrawals'] });
@@ -246,7 +249,7 @@ function CryptoForm({
         <CheckCircle2 size={30} />
         <strong>واریز تأیید و به کیف پول اضافه شد.</strong>
         <bdi>
-          {credited.amount} {credited.asset}
+          {credited.net_amount ?? credited.amount} {credited.asset}
         </bdi>
         <p
           data-ui="crypto-code"
@@ -266,6 +269,7 @@ function CryptoForm({
     );
   return (
     <form noValidate data-ui="form-stack" className="flex flex-col [gap:19px]" onSubmit={submit}>
+      <FundingTerms amount={amount} asset={asset.asset} action={action} />
       {!enabled && (
         <p
           data-ui="form-note"
@@ -477,7 +481,7 @@ function CryptoForm({
                 data-ui="form-note"
                 className="[background:var(--soft)] [border-radius:7px] [padding-top:11px] [padding-right:11px] [padding-bottom:11px] [padding-left:11px] [font-size:var(--text-xs)] [color:var(--muted)] [margin-top:14px]"
               >
-                کارمزد برداشت: {asset.withdrawal_fee} {asset.asset} · هزینهٔ شبکه با مجموعه است.
+                هزینهٔ شبکه با مجموعه است.
               </p>
             </>
           )}

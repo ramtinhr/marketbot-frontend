@@ -7,6 +7,7 @@ export function allowedRoute(method: string, path: string): boolean {
       /^crypto\/(assets|deposits|withdrawals)$/,
       /^me$/,
       /^kyc$/,
+      /^account-policy$/,
       /^referrals$/,
       /^wallet$/,
       /^secured-credit\/requests$/,

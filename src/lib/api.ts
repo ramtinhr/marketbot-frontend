@@ -33,6 +33,8 @@ export async function api<T>(
   return body;
 }
 const messages: Record<string, string> = {
+  account_restricted: 'این عملیات برای سطح حساب شما فعال نیست.',
+  account_limit: 'این عملیات غیرفعال است یا مبلغ از سقف مجاز حساب بیشتر است. سقف‌ها را در کیف پول بررسی کنید.',
   payment_rate_limit: 'تعداد درخواست‌های پرداخت زیاد است؛ کمی بعد دوباره تلاش کنید.',
   gateway_unavailable: 'درگاه پرداخت در دسترس نیست؛ کمی بعد دوباره تلاش کنید.',
   market_short: 'درخواست کافی برای این مبلغ موجود نیست؛ مبلغ کمتری وارد کنید.',

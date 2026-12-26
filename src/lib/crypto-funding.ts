@@ -18,6 +18,7 @@ export interface CryptoDeposit {
   tx_id: string;
   address: string;
   amount: string;
+  net_amount?: string;
   status: 'credited';
   created_at: string;
 }
@@ -40,6 +41,7 @@ export interface DepositAddress {
   destination_tag: string | null;
 }
 export function depositDisabledText(reason?: string | null): string {
+  if (reason === 'account_limit') return 'واریز برای سطح حساب شما غیرفعال است یا سقف مجاز تکمیل شده است.';
   if (reason === 'network_not_configured') return 'اتصال این شبکه هنوز توسط مجموعه فعال نشده است.';
   if (reason === 'wallet_not_enabled' || reason === 'wallet_registration_unavailable')
     return 'کیف پول واریز هنوز توسط مجموعه فعال نشده است. لطفاً کمی بعد دوباره بررسی کنید.';
@@ -89,6 +91,7 @@ export async function fundingRequest<T>(userId: string, path: string, body?: unk
 }
 export function fundingError(error: unknown, operation: 'deposit' | 'withdraw'): string {
   if (error instanceof ApiError) {
+    if (error.code === 'account_limit') return errorText(error);
     if (error.status === 503)
       return 'این شبکه هنوز فعال نیست یا ارتباط با شبکه برقرار نشد. کمی بعد دوباره تلاش کنید.';
     if (error.status === 429) return 'تعداد درخواست‌ها زیاد است؛ یک دقیقه صبر کنید.';

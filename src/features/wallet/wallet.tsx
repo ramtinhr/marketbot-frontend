@@ -19,6 +19,7 @@ import { sumDecimals } from '@/lib/crypto-funding';
 import { PaymentHistory } from './payment-history';
 import { AssetAllocation } from './asset-allocation';
 import { WalletActions } from './wallet-actions';
+import { AccountLimits } from './account-limits';
 import { SecuredWallets } from './secured-wallets';
 export function WalletPage() {
   const params = useSearchParams();
@@ -78,6 +79,7 @@ export function WalletPage() {
     <>
       <header className={styles.heading}>
         <h1>کیف پول</h1>
+        <AccountLimits />
         <Link href="/bank-accounts" className={styles.link}><Landmark size={17} />حساب‌های بانکی</Link>
       </header>
       <div className={styles.overview}>

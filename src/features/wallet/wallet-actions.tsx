@@ -1,4 +1,6 @@
 'use client';
+import { useQueryClient } from '@tanstack/react-query';
+import { FundingTerms } from './account-limits';
 import { walletAddressError } from '@/lib/wallet-address';
 import { VerificationCodeInput } from '@/components/verification-code-input';
 import { Select, SelectOption } from '@/components/select';
@@ -34,6 +36,7 @@ function FiatWalletActions({
 }) {
   const { demo, notify } = useApp();
   const wallet = useWallet();
+  const client = useQueryClient();
   const session = useSession();
   const [provider, setProvider] = useState('');
   const banks = useBanks();
@@ -207,6 +210,7 @@ function FiatWalletActions({
         },
       });
       notify('درخواست برداشت ثبت شد و برای بررسی در انتظار است.');
+      void client.invalidateQueries({ queryKey: ['account-policy'] });
       await wallet.refetch();
       await withdrawals.refetch();
       onClose();
@@ -228,6 +232,7 @@ function FiatWalletActions({
       }
     >
       <form noValidate data-ui="form-stack" className="flex flex-col [gap:19px]" onSubmit={submit}>
+      <FundingTerms amount={amount} asset={asset} action={action} />
         {step === 1 ? (
           <>
             {
