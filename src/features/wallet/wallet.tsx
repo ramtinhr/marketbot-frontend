@@ -1,4 +1,5 @@
 'use client';
+import styles from './wallet-overview.module.css';
 import { ui } from '@/lib/ui-styles';
 
 import Link from 'next/link';
@@ -8,7 +9,7 @@ import { Plus, ArrowUpLeft, Search, Eye, EyeOff, Landmark } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useWallet, useEntries, useResource } from '@/lib/use-data';
 import { balanceValue, date, number, statusLabel, entryLabel } from '@/lib/format';
-import { AssetLabel, Money, PageHeading, Panel, State, StatusBadge, Modal } from '@/components/ui';
+import { AssetLabel, Money, Panel, State, StatusBadge, Modal } from '@/components/ui';
 import { api, errorText } from '@/lib/api';
 import { useApp } from '@/providers/app-provider';
 import type { Withdrawal } from '@/lib/types';
@@ -63,101 +64,42 @@ export function WalletPage() {
     setAsset(asset);
     setAction(next);
   };
+  const allocation = (
+    <AssetAllocation wallet={wallet.data} hidden={!show} loading={wallet.isPending}
+      error={wallet.error} retry={() => void wallet.refetch()} />
+  );
   return (
     <>
-      <PageHeading
-        title="کیف پول"
-        description="موجودی، واریزها و برداشت‌های خود را در یک فضای واحد مدیریت کنید."
-        actions={
-          <Link
-            href="/bank-accounts"
-            data-ui="button secondary"
-            className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--action)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--action-hover)] [&[data-ui~='secondary']]:[background:var(--surface)] [&[data-ui~='secondary']]:[border-top-color:var(--line)] [&[data-ui~='secondary']]:[border-right-color:var(--line)] [&[data-ui~='secondary']]:[border-bottom-color:var(--line)] [&[data-ui~='secondary']]:[border-left-color:var(--line)] [&[data-ui~='secondary']]:[color:var(--subtle)] [&[data-ui~='secondary']:hover]:[background:var(--soft)] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
-          >
-            <Landmark size={17} />
-            حساب‌های بانکی
-          </Link>
-        }
-      />
-      <div className="@container mb-6">
-        <div
-          className={
-            tab === 'assets'
-              ? 'grid gap-4 @min-[920px]:grid-cols-[minmax(0,1fr)_min(42%,480px)]'
-              : ''
-          }
-        >
-          <Panel appearance="wallet-summary">
-            <div>
-              <span
-                data-ui="eyebrow"
-                className="flex items-center [gap:7px] [color:var(--muted)] [font-size:var(--text-sm)]"
-              >
-                ارزش کل دارایی‌ها{' '}
-                <button
-                  data-ui="icon-button"
-                  className="inline-flex items-center justify-center [width:30px] [height:30px] [border-radius:7px] [color:var(--muted)] [padding-top:0] [padding-right:0] [padding-bottom:0] [padding-left:0] [@media(width<=640px)]:[min-width:44px] [@media(width<=640px)]:[min-height:44px] [@media(width>640px)]:[@media(width<=800px)]:[min-width:34px] [@media(width>640px)]:[@media(width<=800px)]:[min-height:34px] [&:hover]:[background:var(--soft)] [&:hover]:[color:var(--text)]"
-                  onClick={() => setShow(!show)}
-                  aria-label="نمایش یا پنهان کردن موجودی"
-                >
-                  {show ? <Eye size={17} /> : <EyeOff size={17} />}
-                </button>
-              </span>
-              <div
-                data-ui="wallet-total"
-                className="[font-size:34px] font-bold [letter-spacing:-1px] [margin-top:8px] [@media(width<=640px)]:[font-size:33px] [@media(width>640px)]:[@media(width<=1000px)]:[font-size:29px] [&_small]:[font-size:var(--text-sm)] [&_small]:[letter-spacing:0]"
-              >
-                {wallet.isPending ? (
-                  '…'
-                ) : show ? (
-                  <Money value={balanceValue(wallet.data)} />
-                ) : (
-                  '••••••••'
-                )}
-              </div>
-              <p>ارزش تقریبی بر اساس قیمت فعلی بازار</p>
-            </div>
-            <div
-              data-ui="wallet-summary-actions"
-              className="flex flex-wrap [gap:9px] [@media(width<=640px)]:grid [@media(width<=640px)]:[grid-template-columns:1fr_1fr] [@media(width<=640px)]:flex-wrap"
-            >
-              <Link
-                href="/p2p"
-                data-ui="button secondary"
-                className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--action)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--action-hover)] [&[data-ui~='secondary']]:[background:var(--surface)] [&[data-ui~='secondary']]:[border-top-color:var(--line)] [&[data-ui~='secondary']]:[border-right-color:var(--line)] [&[data-ui~='secondary']]:[border-bottom-color:var(--line)] [&[data-ui~='secondary']]:[border-left-color:var(--line)] [&[data-ui~='secondary']]:[color:var(--subtle)] [&[data-ui~='secondary']:hover]:[background:var(--soft)] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
-              >
-                حساب گردان بازار
-              </Link>
-              <button
-                data-ui="button primary"
-                className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--action)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--action-hover)] [&[data-ui~='secondary']]:[background:var(--surface)] [&[data-ui~='secondary']]:[border-top-color:var(--line)] [&[data-ui~='secondary']]:[border-right-color:var(--line)] [&[data-ui~='secondary']]:[border-bottom-color:var(--line)] [&[data-ui~='secondary']]:[border-left-color:var(--line)] [&[data-ui~='secondary']]:[color:var(--subtle)] [&[data-ui~='secondary']:hover]:[background:var(--soft)] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
-                onClick={() => start('deposit')}
-              >
-                <Plus size={17} />
-                افزایش موجودی
-              </button>
-              <button
-                data-ui="button secondary"
-                className="inline-flex items-center justify-center [gap:8px] [border-radius:8px] [padding-top:10px] [padding-right:16px] [padding-bottom:10px] [padding-left:16px] [border-top-width:1px] [border-top-style:solid] [border-top-color:transparent] [border-right-width:1px] [border-right-style:solid] [border-right-color:transparent] [border-bottom-width:1px] [border-bottom-style:solid] [border-bottom-color:transparent] [border-left-width:1px] [border-left-style:solid] [border-left-color:transparent] [font-size:var(--text-sm)] font-semibold [min-height:44px] whitespace-nowrap [transition:background_0.15s,_box-shadow_0.15s] [&[data-ui~='primary']]:[background:var(--action)] [&[data-ui~='primary']]:[color:#fff] [&[data-ui~='primary']]:[box-shadow:0_3px_5px_#079a7c08] [&[data-ui~='primary']:hover]:[background:var(--action-hover)] [&[data-ui~='secondary']]:[background:var(--surface)] [&[data-ui~='secondary']]:[border-top-color:var(--line)] [&[data-ui~='secondary']]:[border-right-color:var(--line)] [&[data-ui~='secondary']]:[border-bottom-color:var(--line)] [&[data-ui~='secondary']]:[border-left-color:var(--line)] [&[data-ui~='secondary']]:[color:var(--subtle)] [&[data-ui~='secondary']:hover]:[background:var(--soft)] [&[data-ui~='danger']]:[background:var(--red)] [&[data-ui~='danger']]:[color:#fff] [&[data-ui~='full']]:[width:100%]"
-                onClick={() => start('withdraw')}
-              >
-                <ArrowUpLeft size={17} />
-                برداشت
+      <header className={styles.heading}>
+        <h1>کیف پول</h1>
+        <Link href="/bank-accounts" className={styles.link}><Landmark size={17} />حساب‌های بانکی</Link>
+      </header>
+      <div className={styles.overview}>
+        <div className={tab === 'assets' ? styles.top : undefined}>
+          <section className={styles.summary}>
+            <div className={styles.caption}>
+              ارزش تقریبی دارایی‌ها
+              <button onClick={() => setShow(!show)} aria-label={show ? 'پنهان کردن موجودی' : 'نمایش موجودی'}>
+                {show ? <Eye size={18} /> : <EyeOff size={18} />}
               </button>
             </div>
-          </Panel>
-          {tab === 'assets' && (
-            <AssetAllocation
-              wallet={wallet.data}
-              hidden={!show}
-              loading={wallet.isPending}
-              error={wallet.error}
-              retry={() => void wallet.refetch()}
-            />
-          )}
+            <div className={styles.total}>
+              {wallet.isPending ? '…' : wallet.error ? '—' : show ? <Money value={balanceValue(wallet.data)} /> : '••••••••'}
+            </div>
+            <div className={styles.actions}>
+              <button className={styles.primary} onClick={() => start('deposit')}><Plus size={18} />واریز</button>
+              <button onClick={() => start('withdraw')}><ArrowUpLeft size={18} />برداشت</button>
+              <Link href="/p2p">حساب گردان بازار</Link>
+            </div>
+          </section>
+          {tab === 'assets' && <div className={styles.chart}>{allocation}</div>}
         </div>
+        {wallet.data && <SecuredWallets wallet={wallet.data} hidden={!show} />}
+        {tab === 'assets' && <details className={styles.mobileChart}>
+          <summary>ترکیب دارایی‌ها</summary>
+          {allocation}
+        </details>}
       </div>
-      {wallet.data && <SecuredWallets wallet={wallet.data} hidden={!show} />}
       <Panel>
         <div
           data-ui="table-toolbar"
@@ -219,7 +161,7 @@ export function WalletPage() {
             retry={() => wallet.refetch()}
             empty={!balances.length}
           >
-            <div data-ui="table-scroll" className="[overflow-x:auto]">
+            <div data-ui="table-scroll" className={styles.assets}>
               <table
                 data-ui="data-table"
                 className="[border-collapse:collapse] [width:100%] whitespace-nowrap text-right [@media(width<=640px)]:[min-width:520px] [&_th]:[font-size:var(--text-xs)] [&_th]:font-semibold [&_th]:[color:var(--muted)] [&_th]:[padding-top:12px] [&_th]:[padding-right:19px] [&_th]:[padding-bottom:12px] [&_th]:[padding-left:19px] [&_th]:[background:var(--soft)] [&_th]:[border-top-width:1px] [&_th]:[border-top-style:solid] [&_th]:[border-top-color:var(--line)] [&_th]:[border-bottom-width:1px] [&_th]:[border-bottom-style:solid] [&_th]:[border-bottom-color:var(--line)] [&_td]:[padding-top:var(--space-4)] [&_td]:[padding-right:var(--space-5)] [&_td]:[padding-bottom:var(--space-4)] [&_td]:[padding-left:var(--space-5)] [&_td]:[font-size:var(--text-sm)]! [&_td]:[border-bottom-width:1px] [&_td]:[border-bottom-style:solid] [&_td]:[border-bottom-color:var(--line)] [&_td]:[color:var(--subtle)] [&_tbody_tr:last-child_td]:[border-bottom-width:0] [&_tbody_tr:last-child_td]:[border-bottom-style:none] [&_tbody_tr:last-child_td]:[border-bottom-color:currentColor] [&_tbody_tr:hover]:[background:var(--soft)] [&_td_[data-ui~='money']]:[color:var(--text)] [&_td_[data-ui~='money']]:[font-size:var(--text-sm)]! [&_td_[data-ui~='money']]:font-medium [&_td_small]:[font-size:var(--text-xs)] [&_td_small]:[color:var(--muted)] [@media(width>1650px)]:[&_td]:[padding-top:20px] [@media(width>1650px)]:[&_td]:[padding-bottom:20px]"
