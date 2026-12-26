@@ -32,6 +32,7 @@ export default function Verification() {
   const { demo, notify } = useApp();
   const status = useResource<Status>('kyc', '/kyc', demoStatus);
   const [target, setTarget] = useState<number | null>(null);
+  const [image, setImage] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const current = status.data?.kyc_level ?? 0;
@@ -39,11 +40,45 @@ export default function Verification() {
   const pending = latest?.status === 'pending';
   const rejected = latest?.status === 'rejected' && latest.target_level === current + 1;
 
-  async function submit() {
-    if (busy || demo || pending || target !== current + 1) return;
+  async function prepare(file: File) {
+    setImage('');
+    setError('');
+    if (!['image/jpeg', 'image/png'].includes(file.type) || file.size > 10 * 1024 * 1024) {
+      setError('تصویر باید JPG یا PNG و حداکثر ۱۰ مگابایت باشد.');
+      return;
+    }
     setBusy(true);
     try {
-      await api('/kyc/requests', { method: 'POST', body: { target_level: target } });
+      const bitmap = await createImageBitmap(file);
+      const canvas = document.createElement('canvas');
+      const scale = Math.min(1, 1800 / Math.max(bitmap.width, bitmap.height));
+      canvas.width = Math.round(bitmap.width * scale);
+      canvas.height = Math.round(bitmap.height * scale);
+      const context = canvas.getContext('2d');
+      context?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      bitmap.close();
+      if (!context || Math.min(canvas.width, canvas.height) < 300) throw new Error();
+      for (const quality of [0.9, 0.8, 0.7, 0.6]) {
+        const preview = canvas.toDataURL('image/jpeg', quality);
+        if (preview.length < 960000) {
+          setImage(preview);
+          return;
+        }
+      }
+      throw new Error();
+    } catch {
+      setError('تصویر خوانا نیست یا اندازه مناسب ندارد. عکس دیگری انتخاب کنید.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function submit() {
+    if ((target === 1 && !image) || busy || demo || pending || target !== current + 1) return;
+    setBusy(true);
+    try {
+      await api('/kyc/requests', { method: 'POST', body: { target_level: target, identity_image: target === 1 ? image.split(',')[1] : undefined } });
+      setImage('');
       setTarget(null);
       notify('درخواست بررسی ثبت شد.');
     } catch (failure) {
@@ -94,12 +129,25 @@ export default function Verification() {
         </ol>
       </Panel>
     </State>
-    <Modal open={target !== null} onOpenChange={(open) => { if (!open && !busy) setTarget(null); }}
+    <Modal open={target !== null} onOpenChange={(open) => { if (!open && !busy) { setImage(''); setTarget(null); } }}
       title={titles[target ?? 0]} description="با ارسال درخواست، پرونده شما در صف بررسی کارشناسان قرار می‌گیرد.">
       <div className="grid gap-4">
-        <p>مدارک این مرحله را برای بررسی آماده داشته باشید.</p>
+        {target === 1 ? <>
+          <p>تصویر روی کارت ملی یا مدرک شناسایی معتبر را بارگذاری کنید. هر چهار گوشه و نوشته‌ها باید واضح باشند.</p>
+          <label className="grid cursor-pointer gap-2 rounded-xl border border-dashed border-[var(--accent)] bg-[var(--soft)] p-4 text-center focus-within:ring-2">
+            {image && <img className="mx-auto max-h-56 rounded-lg object-contain" src={image} alt="پیش‌نمایش مدرک هویتی" />}
+            <strong>{image ? 'انتخاب تصویر دیگر' : 'انتخاب تصویر مدرک'}</strong>
+            <small>JPG یا PNG تا ۱۰ مگابایت</small>
+            <input type="file" className="sr-only" disabled={busy} accept="image/jpeg,image/png"
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                event.target.value = '';
+                if (file) void prepare(file);
+              }} />
+          </label>
+        </> : <p>مدارک این مرحله را برای بررسی آماده داشته باشید.</p>}
         {error && <p role="alert">{error}</p>}
-        <button className="min-h-11 rounded-xl bg-[var(--action)] text-white" disabled={busy || pending || target !== current + 1} onClick={() => void submit()}>
+        <button className="min-h-11 rounded-xl bg-[var(--action)] text-white" disabled={(target === 1 && !image) || busy || pending || target !== current + 1} onClick={() => void submit()}>
           {busy ? 'در حال ارسال…' : 'تأیید و ارسال درخواست'}
         </button>
       </div>
