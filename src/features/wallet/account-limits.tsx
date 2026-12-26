@@ -21,6 +21,7 @@ type Rule = {
 type Policy = {
   rules: Rule[];
   kyc_level: number;
+  vip: { manual_group: string | null; volume_irt: string; next_group: string | null; next_threshold_irt: string | null };
   trading: { fee_group_code: string; effective_maker_fee_bps: string; effective_taker_fee_bps: string; fee_discount_bps: number };
   crypto_withdrawal: { max_usdt: string; daily_usdt: string; remaining_usdt: string };
 };
@@ -89,6 +90,19 @@ export function AccountLimits() {
         {data && <div className="grid gap-4">
           <strong>سطح احراز هویت {number(data.kyc_level)} · گروه <bdi>{data.trading.fee_group_code}</bdi></strong>
           <div className="grid gap-2 rounded-xl bg-[var(--soft)] p-4 text-sm">
+            {data.vip && <>
+              <div className="flex items-center justify-between gap-2">
+                <span>حجم معاملات ۳۰ روز اخیر</span>
+                <strong>{number(Number(data.vip.volume_irt))} تومان</strong>
+              </div>
+              {data.vip.manual_group ? <p>گروه شما به‌صورت دستی تعیین شده است.</p> :
+                data.vip.next_threshold_irt && data.vip.next_group ? <>
+                  <progress className="h-2 w-full accent-[var(--accent-dark)]" aria-label="پیشرفت تا گروه بعدی"
+                    value={Number(data.vip.volume_irt)} max={Number(data.vip.next_threshold_irt)} />
+                  <p>تا گروه <bdi>{data.vip.next_group}</bdi> · {number(Math.ceil(Number(data.vip.next_threshold_irt) - Number(data.vip.volume_irt)))} تومان دیگر</p>
+                </> : <p>بالاترین گروه خودکار فعال است.</p>}
+              <small>حجم معاملات نقدی و حراج در ۳۰ روز گذشته ملاک ارتقا و کاهش گروه خودکار است.</small>
+            </>}
             <p>کارمزد سفارش‌گذار {percent(data.trading.effective_maker_fee_bps)} · سفارش‌بردار {percent(data.trading.effective_taker_fee_bps)}</p>
             <p>تخفیف دعوت اعمال‌شده {percent(data.trading.fee_discount_bps)}</p>
             {data.rules.filter(item => item.asset === '*').map(item =>
