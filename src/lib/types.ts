@@ -18,6 +18,10 @@ export interface Wallet {
   balances: Balance[];
   assets: string[];
   prices: Record<string, number>;
+  secured_credit?: {
+    collateral: { asset: string; locked: string }[];
+    credit: { asset: string; approved_limit: string }[];
+  };
 }
 export interface Entry {
   id: number;

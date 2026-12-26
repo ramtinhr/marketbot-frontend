@@ -18,6 +18,7 @@ import { sumDecimals } from '@/lib/crypto-funding';
 import { PaymentHistory } from './payment-history';
 import { AssetAllocation } from './asset-allocation';
 import { WalletActions } from './wallet-actions';
+import { SecuredWallets } from './secured-wallets';
 export function WalletPage() {
   const params = useSearchParams();
   const initial = params.get('action');
@@ -156,6 +157,7 @@ export function WalletPage() {
           )}
         </div>
       </div>
+      {wallet.data && <SecuredWallets wallet={wallet.data} hidden={!show} />}
       <Panel>
         <div
           data-ui="table-toolbar"
